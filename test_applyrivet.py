@@ -9,7 +9,10 @@ import re
 import unittest
 
 BASE = Path(__file__).resolve().parent
-DOC = (BASE / "SKILL.md").read_text(encoding="utf-8")
+CORE = (BASE / "SKILL.md").read_text(encoding="utf-8")
+REFS = sorted((BASE / "references").glob("*.md"))
+# The reviewed policy is SKILL.md followed by every reference file in name order.
+DOC = "\n".join([CORE] + [p.read_text(encoding="utf-8") for p in REFS])
 VERSION = "applyrivet/3.0.1"
 
 
@@ -84,7 +87,7 @@ BODY_RULES = (
     "Never contact employers as part of monitoring.",
 )
 # Pin the reviewed text so changes outside the short list also require review.
-REVIEWED = "98eadc21fe413a5fab4927362e7517fde18766145cc97226af1b4af2e90f541a"
+REVIEWED = "628b07a63ee536ef78c8c2ded272907751915fe02421ac8dad4a5eb9eaf79d37"
 
 
 def check_policy(text):
@@ -116,6 +119,16 @@ class Checks(unittest.TestCase):
                 self.assertIn(clause, DOC)
                 with self.assertRaisesRegex(ValueError, "missing"):
                     check_policy(DOC.replace(clause, ""))
+
+    def test_references_linked(self):
+        linked = set(re.findall(r"references/[\w-]+\.md", CORE))
+        present = {f"references/{p.name}" for p in REFS}
+        self.assertTrue(present)
+        self.assertEqual(linked, present)
+
+    def test_core_rules_in_skill_file(self):
+        for clause in RULES:
+            self.assertIn(clause, CORE)
 
     def test_contradiction(self):
         with self.assertRaises(ValueError):

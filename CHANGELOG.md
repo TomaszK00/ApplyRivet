@@ -5,6 +5,7 @@
 - Require a new preview and explicit approval for each disclosure.
 - Exclude failed essential duties before scoring. Define partial matches per preference.
 - Add pay basis, search ID, last successful scan time, CSV version and location.
+- Split SKILL.md into a short core file with the safety rules and menu, plus five reference files loaded only when needed.
 - Base match labels on the lower bound of the fit interval and explain withheld ratings.
 - Reject invalid ratings and add regression checks for policy changes on pushes and pull requests.
 - Surface the safety rules and use the project icon in the README.
