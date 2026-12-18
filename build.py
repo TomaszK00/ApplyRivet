@@ -6,7 +6,7 @@ import re
 import json
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "3.2.0"
+VERSION = "3.3.0"
 
 
 def sources():
@@ -35,7 +35,7 @@ def examples(refs):
         if ext == "json":
             body = json.dumps(json.loads(body), indent=2)
         result[name + ".example." + ext] = body + "\n"
-    if len(result) != 4:
+    if len(result) != 5:
         raise ValueError("Missing examples")
     return result
 

@@ -11,14 +11,17 @@
 @media(max-width:850px){.hero,.demo,.grid{grid-template-columns:1fr;gap:0}.hero{padding:58px 0 28px}.map{max-width:505px;margin:26px auto 0}.grid{gap:30px}section{padding:48px 0}.profile,.paths{padding:25px}.row,nav{flex-wrap:wrap;gap:16px}.links{gap:16px}h1{font-size:clamp(46px,10vw,74px)}.intro{font-size:17px}}
 @media(max-width:530px){nav .links a:first-child,nav .links a:last-child{display:none}.tabs button{font-size:14px}.cta{gap:16px}.primary{padding:12px 16px}.profile,.paths{padding:21px}blockquote{font-size:22px}.brand{font-size:21px}.demo>*{min-width:0}.links{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.route{animation:none}}
+#dashboard{background:var(--ink);color:white}#dashboard .label{color:var(--green)}#dashboard .row{align-items:center;gap:16px;margin:12px 0 32px}#dashboard h2{margin:0}#dashboard select{background:#15344b;border:1px solid #6d8797;padding:10px 15px;border-radius:8px;font-weight:bold;max-width:100%}.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.meters div{background:#102d45;border-radius:12px;padding:21px;color:#c7d8e6}.meters strong{display:block;color:white;font-size:36px;line-height:1.35}.board{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;margin:36px 0 0}.board p{color:#c7d8e6;margin:10px 0}.board h3{font-size:24px;letter-spacing:-.035em}.board .rate{font-size:31px;line-height:1.15;color:var(--green);font-weight:bold}#dashboard .note{color:#b6cddd}.bar{display:flex;height:14px;background:#25445e;border-radius:8px;overflow:hidden;margin:18px 0}.bar span{background:var(--green)}.board .try{border-color:#ffc635}#dashboard a{color:var(--green)}
+@media(max-width:760px){.meters{grid-template-columns:1fr 1fr;gap:10px}.meters div{padding:14px;font-size:15px;display:flex;flex-direction:column;justify-content:space-between}.board{grid-template-columns:1fr;gap:14px}.meters strong{font-size:31px}#dashboard .row{align-items:start;flex-direction:column}}
+@media(max-width:530px){nav .links a:nth-child(4){display:none}.links{gap:10px}nav{gap:12px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <nav aria-label="Main"><a class="brand" href="#"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M2 40 18 5h6L9 40M10 27h18" stroke="#3df1ce" stroke-width="4" fill="#3df1ce"/><path d="M20 7 35 40M21 12 31 2" stroke="white" stroke-width="5"/><circle cx="21" cy="27" r="3" fill="#ffc635"/></svg>ApplyRivet</a>
-<div class="links"><a href="#demo">Career DNA</a><a href="#install">Install</a><a href="https://github.com/TomaszK00/ApplyRivet">GitHub</a><a href="https://github.com/sponsors/TomaszK00">♡ Sponsor</a></div></nav>
+<div class="links"><a href="#demo">Career DNA</a><a href="#dashboard">Dashboard</a><a href="#install">Install</a><a href="https://github.com/TomaszK00/ApplyRivet">GitHub</a><a href="https://github.com/sponsors/TomaszK00">♡ Sponsor</a></div></nav>
 <div class="hero"><div>
-<div class="label">ApplyRivet &nbsp; / &nbsp; v3.2.0</div>
+<div class="label">ApplyRivet &nbsp; / &nbsp; v3.3.0</div>
 <h1>You are more<br>than your<br><em>job title.</em></h1>
 <p class="intro">Turn everyday experience into career ideas. Explore roles you might never search for, then try a small task before you commit.</p>
 <div class="cta"><a class="primary" href="#demo">Try Career DNA &nbsp; ↓</a><a href="#install">Get the skill</a></div></div>
@@ -42,17 +45,29 @@
 </div></div><p class="note">These are illustrative career ideas. No live vacancies, uploads or personal data entry. This demo runs in your browser without an AI connection.</p>
 <noscript>Enable JavaScript to switch between fictional examples.</noscript>
 </section>
+<section id="dashboard"><div class="wrap">
+<div class="label">Career Dashboard / Fictional data</div>
+<div class="row"><h2>How is the search going?</h2>
+<select id="cvFilter" aria-label="Compare CV versions"><option value="all">All CV versions</option><option value="A">CV A · Concise</option><option value="B">CV B · Project-led</option></select></div>
+<noscript>Enable JavaScript to see this fictional dashboard.</noscript>
+<div id="results" aria-live="polite" aria-atomic="true" hidden>
+<div class="meters"><div>Confirmed sends<strong id="sent"></strong></div><div>Replies to date<strong id="replies"></strong></div><div>Interviews<strong id="interviews"></strong></div><div>Offers<strong id="offers"></strong></div></div>
+<div class="board"><div><h3>Replies within 14 days</h3><p class="rate" id="rate"></p>
+<div class="bar" aria-hidden="true"><span id="portion"></span></div><p id="coverage"></p><p class="note">A later reply counts in total replies. We exclude sends under 14 days old and older ones without enough evidence.</p></div>
+<div><h3>What needs attention?</h3><p class="try" id="action"></p><p id="advice"></p></div></div></div>
+<p class="note">Switch CV versions to compare the same time window. These examples cannot establish which CV caused more responses. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/docs/examples.md#career-dashboard">Use your private tracker</a></p>
+</div></section>
 <section id="install"><div class="wrap"><div class="label">Get started / Personal use</div><h2>Choose your edition.</h2>
-<div class="grid"><article><div class="label">01 / Folder support</div><h3>Modular</h3><p>One short menu and five focused guides. Extract the applyrivet folder into your assistant’s skills directory.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.2.0/ApplyRivet-3.2.0-modular.zip">Download modular ZIP ↓</a></article>
-<article><div class="label">02 / One file</div><h3>Standalone</h3><p>All instructions in one SKILL.md. Extract it, attach it to a fresh chat and ask the assistant to follow it.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.2.0/ApplyRivet-3.2.0-standalone.zip">Download standalone ZIP ↓</a></article>
-<article><div class="label">Optional / Private records</div><h3>Templates</h3><p>Keep your profile, preferences and applications in your own files. Store completed copies outside public repositories.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.2.0/ApplyRivet-3.2.0-templates.zip">Download templates ZIP ↓</a></article></div>
+<div class="grid"><article><div class="label">01 / Folder support</div><h3>Modular</h3><p>One short menu and five focused guides. Extract the applyrivet folder into your assistant’s skills directory.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.3.0/ApplyRivet-3.3.0-modular.zip">Download modular ZIP ↓</a></article>
+<article><div class="label">02 / One file</div><h3>Standalone</h3><p>All instructions in one SKILL.md. Extract it, attach it to a fresh chat and ask the assistant to follow it.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.3.0/ApplyRivet-3.3.0-standalone.zip">Download standalone ZIP ↓</a></article>
+<article><div class="label">Optional / Private records</div><h3>Templates</h3><p>Keep your profile, preferences and applications in your own files. Store completed copies outside public repositories.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.3.0/ApplyRivet-3.3.0-templates.zip">Download templates ZIP ↓</a></article></div>
 <p class="note">Choose one edition. Keep the included licence. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/docs/examples.md">Setup examples</a> · <a href="https://github.com/TomaszK00/ApplyRivet/releases/latest">Latest release and checksums</a></p></div></section>
 <section class="wrap"><div class="label">Using ApplyRivet</div><h2>Before you start.</h2>
 <details><summary>What can I ask after exploring careers?</summary><p>Try “Compare two vacancies against my requirements”, “Tailor my CV using only verified experience” or “Run a practice interview”. Live search, documents and scheduling depend on your assistant’s tools.</p></details>
 <details><summary>Where does my information go?</summary><p>This GitHub Pages demo uses fixed examples with no analytics or form. Your assistant and connected services have their own data policies. Review every preview before approving an upload, remote autosave or submission. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/PRIVACY.md">Privacy guide</a></p></details>
 <details><summary>Can I use it to find paid work?</summary><p>Yes. Personal job searches are covered by the noncommercial licence. Commercial services need separate permission. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/LICENSE">Licence terms</a></p></details>
 </section></main>
-<footer><div class="wrap"><div class="row"><strong>ApplyRivet 3.2.0</strong><div class="links"><a href="https://github.com/TomaszK00/ApplyRivet/discussions">Discussions</a><a href="https://github.com/TomaszK00/ApplyRivet/releases">Release history</a><a href="https://github.com/sponsors/TomaszK00">Sponsor</a></div></div><p>Use fictional examples in public conversations. Never post a CV or private records.</p></div></footer>
+<footer><div class="wrap"><div class="row"><strong>ApplyRivet 3.3.0</strong><div class="links"><a href="https://github.com/TomaszK00/ApplyRivet/discussions">Discussions</a><a href="https://github.com/TomaszK00/ApplyRivet/releases">Release history</a><a href="https://github.com/sponsors/TomaszK00">Sponsor</a></div></div><p>Use fictional examples in public conversations. Never post a CV or private records.</p></div></footer>
 <script>
 const el = id => document.getElementById(id);
 const choices = [...document.querySelectorAll('.tabs button')];
@@ -81,5 +96,36 @@ function render(i) {
 choices.forEach((b,i)=>b.addEventListener('click',()=>render(i)));
 el('story').addEventListener('change',()=>render(0));
 render(0);
+// Fictional records. Days since send, days to reply, interview, offer, review days.
+// A null age is an uncertain submission. A null reply is not proof of a rejection.
+const records=[
+ ['A',42,3,true,true],['A',35,7,true],['A',29,14],['A',23,17],
+ ['A',21,null,false,false,17],['A',19,null],['A',6,2],['A',null,null],
+ ['B',44,4,true],['B',35,9],['B',30,null,false,false,20],
+ ['B',24,null,false,false,20],['B',14,null,false,false,14],['B',8,null],['B',1,null]
+];
+function updateReport(){
+ const chosen=el('cvFilter').value;
+ const rows=records.filter(r=>chosen==='all'||r[0]===chosen);
+ const sent=rows.filter(r=>r[1]!==null);
+ const older=sent.filter(r=>r[1]>=14);
+ const known=older.filter(r=>r[2]!==null||r[5]>=14);
+ const hits=known.filter(r=>r[2]!==null&&r[2]<=14).length;
+ const unknown=older.length-known.length;
+ const uncertain=rows.length-sent.length;
+ el('sent').textContent=sent.length;
+ el('replies').textContent=sent.filter(r=>r[2]!==null).length;
+ el('interviews').textContent=sent.filter(r=>r[3]).length;
+ el('offers').textContent=sent.filter(r=>r[4]).length;
+ const percent=known.length?100*hits/known.length:0;
+ el('rate').textContent=known.length?hits+' of '+known.length+' eligible · '+percent.toFixed(1)+'%':'N/A';
+ el('portion').style.width=percent+'%';
+ el('coverage').textContent=(sent.length-older.length)+' pending · '+unknown+' unknown · '+uncertain+' uncertain';
+ el('action').textContent=uncertain?'Verify the uncertain submission before considering a retry. Check the portal for a receipt.':'Two applications are still inside the response window. Give both the full 14 days.';
+ el('advice').textContent=unknown?'Review the missing response history before comparing versions.':'For the next comparable opening, change one CV section and record the version.';
+ el('results').hidden=false;
+}
+el('cvFilter').addEventListener('change',updateReport);
+updateReport();
 </script>
 </body></html>

@@ -19,6 +19,8 @@ from zipfile import ZipFile
 sys.path.insert(0, str(BASE))
 import build
 import protect
+from dashboard import dashboard
+from records import EXTENDED, DATED
 from records import VERSION, HEADER, number, validate_csv, validate_json
 EXAMPLES = build.examples(build.sources()[1])
 
@@ -98,7 +100,7 @@ BODY_RULES = (
     "Never contact employers as part of monitoring.",
 )
 # Pin the reviewed text so changes outside the short list also require review.
-REVIEWED = "52b78e9abfcc7ed0b5ddabbb2a02e1aabd04a2efb66f386c35c1caa05f71bf5e"
+REVIEWED = "1e4b24c2d6dee0b7d0ca49027d0256fd5798c17ab082b09ec8c989095b681b8e"
 
 
 def check_policy(text):
@@ -201,7 +203,7 @@ class Checks(unittest.TestCase):
 
     def test_templates(self):
         self.assertEqual(VERSION, "applyrivet/3.1.0")
-        self.assertEqual(len(EXAMPLES),4)
+        self.assertEqual(len(EXAMPLES),5)
         for name, body in EXAMPLES.items():
             if name.endswith(".json"):
                 self.assertIsNone(validate_json(body)["candidate_id"])
@@ -275,7 +277,87 @@ class Checks(unittest.TestCase):
         for doc in [BASE/"README.md", *BASE.glob("docs/*.md")]:
             for target in re.findall(r"\]\(([^)]+)\)",doc.read_text(encoding="utf8")):
                 if not target.startswith(("https://","#")):
-                    self.assertTrue((doc.parent/target).exists(), target)
+                    path, _, anchor = target.partition("#")
+                    dest = doc.parent/path
+                    self.assertTrue(dest.exists(), target)
+                    if anchor:
+                        titles = re.findall(r"^#+ (.+)$",dest.read_text("utf8"),re.M)
+                        self.assertIn(anchor,[title.lower().replace(" ","-") for title in titles])
+
+    def tracker(self, *items):
+        rows = [",".join(EXTENDED)]
+        for i, values in enumerate(items):
+            row = dict(schema=DATED, candidate_id="demo", vacancy_id=str(i+1), employer="Studio",
+                       role="Editor", location="Remote", checked="2026-01-01", status="submitted",
+                       submitted_on="2026-01-01", document_version="A")
+            row.update(values)
+            rows.append(",".join(row.get(k,"") for k in EXTENDED))
+        return dashboard("\n".join(rows), "demo", "2026-01-31")
+
+    def test_empty_report(self):
+        for header in (EXTENDED, HEADER):
+            result = dashboard(",".join(header), "demo")
+            self.assertEqual(result["tracked"],0)
+            self.assertIsNone(result["response_window"])
+
+    def test_basic_report(self):
+        text = ",".join(HEADER)+"\n"+VERSION+",demo,1,X,Y,Z,,2025-01-01,,,interview,,,,"
+        result = dashboard(text,"demo")
+        self.assertEqual(result["sent_minimum"],1)
+        self.assertIsNone(result["by_cv"])
+        self.assertNotIn("demo",json.dumps(result))
+
+    def test_window(self):
+        r = self.tracker(dict(reply_on="2026-01-15"),dict(reply_on="2026-01-16"),
+                         dict(reviewed_through="2026-01-15"),dict(reviewed_through="2026-01-14"),
+                         dict(submitted_on="2026-01-18",reply_on="2026-01-18"),
+                         dict(submitted_on="2026-01-17",reply_on="2026-01-17"))
+        self.assertEqual(r["response_window"],dict(replied_in_14_days=2,eligible=4,
+                         pending=1,unknown=1,percent=50.0,small_sample=True))
+        self.assertEqual(r["milestones"]["reply_on"],4)
+
+    def test_outcomes_and_cv(self):
+        r = self.tracker(dict(status="declined",reply_on="2026-01-03",interview_on="2026-01-04"),
+                         dict(status="offer",offer_on="2026-01-24",document_version="B",reviewed_through="2026-01-28"),
+                         dict(document_version="",reviewed_through="2026-01-31"),
+                         dict(status="submission uncertain",submitted_on=""),
+                         dict(status="withdrawn",submitted_on=""))
+        self.assertEqual(r["tracked"],5)
+        self.assertEqual(r["uncertain"],1)
+        self.assertEqual(list(r["milestones"].values()),[3,1,1,1])
+        self.assertEqual(r["by_cv"]["A"]["percent"],100)
+        self.assertIsNone(r["by_cv"]["B"]["percent"])
+        self.assertEqual(r["by_cv"]["(unlabelled)"]["percent"],0)
+        self.assertNotIn("Studio",json.dumps(r))
+
+    def test_next_actions(self):
+        r = self.tracker(*[dict(follow_up_on=d) for d in ("2026-01-29","2026-01-31","2026-02-07","2026-02-08")],
+                         dict(status="withdrawn",follow_up_on="2026-01-01"),
+                         dict(status="prepared",submitted_on="",deadline="2026-02-07"))
+        self.assertEqual((r["overdue"],r["due_next_7_days"],r["deadlines_next_7_days"]),(1,2,1))
+
+    def test_reject_bad_history(self):
+        for bad in [dict(status="offer"),dict(status="interview"),dict(status="submission uncertain"),
+                    dict(status="prepared",submitted_on="",reply_on="2026-01-02"),
+                    dict(reply_on="2025-12-31"),dict(reply_on="2026-02-01"),dict(reviewed_through="2025-11-30"),
+                    dict(interview_on="2026-01-02",reply_on="2026-01-04"),
+                    dict(schema=VERSION),dict(candidate_id="other"),dict(follow_up_on="=1+1"),
+                    dict(submitted_on=""),dict(document_version="private file.pdf")]:
+            with self.assertRaises(ValueError):
+                self.tracker(bad)
+
+    def test_overlap(self):
+        for second in (dict(vacancy_id="1"),dict(vacancy_id=""),dict(url="https://example.org/1/")):
+            with self.assertRaises(ValueError):
+                self.tracker(dict(url="https://example.org/1"),second)
+        self.assertEqual(self.tracker({},dict(vacancy_id="",location="Other"))["tracked"],2)
+
+    def test_report_policy(self):
+        for text in (DOC,build.standalone(*build.sources())):
+            for rule in ("A dashboard is read-only", "including day 14", "Zero denominator means N/A",
+                         "Never initiate it automatically", "Unknown outcomes are never failures"):
+                self.assertIn(rule,text)
+        self.assertEqual(EXAMPLES["applications-dated.example.csv"].strip(), ",".join(EXTENDED))
 
     def test_build(self):
         with TemporaryDirectory() as folder:

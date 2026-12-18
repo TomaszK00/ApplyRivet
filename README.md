@@ -1,4 +1,4 @@
-# <img src="logo.png" alt="" width="48"> ApplyRivet 3.2.0
+# <img src="logo.png" alt="" width="48"> ApplyRivet 3.3.0
 
 [![Checks](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/TomaszK00/ApplyRivet)](https://github.com/TomaszK00/ApplyRivet/releases/latest) [![Licence](https://img.shields.io/badge/licence-noncommercial-205866)](LICENSE) [![Sponsor](https://img.shields.io/badge/Sponsor-ApplyRivet-c74683)](https://github.com/sponsors/TomaszK00)
 
@@ -9,6 +9,10 @@
 ApplyRivet helps you turn everyday experiences into career ideas, assess real vacancies and prepare applications. Start with a conversation, even without a CV. No assumed country, occupation, pay or personal history.
 
 [Get SKILL.md](SKILL.md) · [References](references) · [48-second demo](demo.mp4) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md) · [Noncommercial licence](LICENSE)
+
+## Career Dashboard
+
+Say “Dashboard” or select option 16. Review applications, substantive replies, interviews, offers and upcoming actions. Compare CV versions over the same 14-day window. Uncertain submissions, recent applications and missing outcome evidence stay separate. [Try the fictional dashboard](https://tomaszk00.github.io/ApplyRivet/#dashboard) or [run the offline report](docs/examples.md#career-dashboard).
 
 ## Career DNA
 
@@ -76,7 +80,7 @@ This is an instruction file. Behaviour varies by assistant. Installation starts 
 
 For offline checks use `python3 -I records.py /private/file.csv --candidate demo` or `python3 -I records.py /private/file.json --candidate demo --kind preferences`. Substitute your own private path and pseudonym. The validator checks structure, never imports into an account and never sends data. Manually verify vacancy links, evidence and private content. A conversational installation uses instructions and does not automatically execute Python.
 
-Use the versioned CSV header and put `applyrivet/3.1.0` in the schema column of every row. Preferences store gross/net pay basis and the last successful scan per search. Migrate older data on a separate copy.
+Use `applyrivet/3.1.0` for the basic tracker and JSON. The optional dated tracker uses `applyrivet/3.3.0`. Never mix versions within one file. Preferences store gross/net pay basis and the last successful scan per search. Migrate older data on a separate copy.
 
 Download blank copies and keep completed files outside public repositories. Import only the files you choose. A fresh start ignores the active profile but leaves saved files intact. See [privacy guidance](PRIVACY.md).
 

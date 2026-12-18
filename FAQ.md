@@ -26,4 +26,12 @@ Choose modular for hosts supporting folders. Otherwise choose standalone. Both s
 
 ### Can I keep my 3.1.0 tracker?
 
-Yes. Release 3.2.0 uses the existing 3.1.0 record schema. Keep your files private.
+Yes. Release 3.3.0 reads basic 3.1.0 trackers and adds an optional dated CSV. Keep your files private.
+
+### Why are some sent applications missing from the response rate?
+
+Only applications at least 14 days old with known response timing or enough follow-up evidence enter the denominator. Younger submissions are pending. Older ones with incomplete evidence remain unknown. A late response counts in lifetime totals. Automatic acknowledgements do not count as replies.
+
+### Can Dashboard send reminders or pick a winning CV?
+
+No. It flags upcoming actions and shows counts per CV label. It cannot establish that a CV caused better results. Opening a dashboard never sends a message or starts a schedule.
