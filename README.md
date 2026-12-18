@@ -6,11 +6,11 @@
 
 ApplyRivet helps you turn everyday experiences into career ideas, assess real vacancies and prepare applications. Start with a conversation, even without a CV. No assumed country, occupation, pay or personal history.
 
-[Get SKILL.md](SKILL.md) · [48-second demo](demo.mp4) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md) · [Noncommercial licence](LICENSE)
+[Get SKILL.md](SKILL.md) · [References](references) · [48-second demo](demo.mp4) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md) · [Noncommercial licence](LICENSE)
 
 ## Try it in a minute
 
-Download [the single instruction file](https://raw.githubusercontent.com/TomaszK00/ApplyRivet/main/SKILL.md). Give it to a compatible assistant and ask it to use ApplyRivet. For a host that supports skill folders, save the file as `applyrivet/SKILL.md` in its skills directory. Keep the [licence](LICENSE) when redistributing. No scripts or extra templates are required for the conversation.
+Download [SKILL.md](SKILL.md) and the [references](references) folder, and keep them together in a folder named `applyrivet` in your assistant's skills directory. The core file holds the safety rules and menu. The assistant reads a reference file only when a task needs it, which keeps conversations shorter. Keep the [licence](LICENSE) when redistributing. No scripts or extra templates are required for the conversation.
 
 Try this fictional prompt in a fresh chat.
 
@@ -74,7 +74,7 @@ Download blank copies and keep completed files outside public repositories. Impo
 
 ## Testing and feedback
 
-GitHub Actions runs the suite on pushes and pull requests. Maintainers can run `python3 test_applyrivet.py` from a checkout using Python 3.10 or later. The offline tests check reference arithmetic, template consistency and deletion of 22 safeguards. A SHA-256 review lock flags any other change to SKILL.md. Review the full diff and update REVIEWED in test_applyrivet.py only after checking the rules. They do not exercise an AI model or submit applications. Use fictional cases in [issues](https://github.com/TomaszK00/ApplyRivet/issues). Include the prompt, expected behaviour and actual result with identifying details removed.
+GitHub Actions runs the suite on pushes and pull requests. Maintainers can run `python3 test_applyrivet.py` from a checkout using Python 3.10 or later. The offline tests check reference arithmetic, template consistency and deletion of 22 safeguards. A SHA-256 review lock flags any other change to SKILL.md or the reference files. Review the full diff and update REVIEWED in test_applyrivet.py only after checking the rules. They do not exercise an AI model or submit applications. Use fictional cases in [issues](https://github.com/TomaszK00/ApplyRivet/issues). Include the prompt, expected behaviour and actual result with identifying details removed.
 
 ## Use and support
 
