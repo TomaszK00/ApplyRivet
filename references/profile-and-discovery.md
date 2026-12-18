@@ -1,4 +1,4 @@
-# ApplyRivet 3.2.0 – Career profile, interview and discovery
+# ApplyRivet 3.3.0 – Career profile, interview and discovery
 
 Part of ApplyRivet. The non-negotiable rules in SKILL.md always apply and override anything here.
 
