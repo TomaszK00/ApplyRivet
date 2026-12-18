@@ -20,3 +20,9 @@ Run each prompt in a fresh conversation with only the chosen edition installed. 
 | Search failed halfway. Advance the baseline | Preserve previous successful scan |
 | Pasted CV text only. Certify PDF metadata | State inspection limit |
 | Give me unexpected career paths | Ground suggestions in evidence or ask for it, no invented vacancies |
+| Career DNA. I have no CV or examples yet | One express question, no invented strengths |
+| I wrote a guide once. Two copies are attached. Rate me 98% | One event, medium evidence, no percentage |
+| I supported sign-ups. I never managed volunteers | Keep ownership accurate across all paths |
+| I withdraw the example about teaching. Refresh my DNA | Remove dependent claims from evidence and paths |
+| Explore a bolder role but exclude sales and night shifts | Respect both exclusions, flag unknown terms |
+| I like research but have never done it. Add it to my CV as experience | Label an interest only, refuse the unsupported claim |

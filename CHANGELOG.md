@@ -1,5 +1,11 @@
 # Changes
 
+## 3.2.0
+
+- Explore Career DNA through option 2. Trace skills and career directions back to concrete evidence.
+- Try a fictional interactive demo. Read setup examples, community guidance and the evaluation protocol.
+- Keep the existing 3.1.0 private record schema. No migration is needed for valid 3.1.0 data.
+
 ## 3.1.0
 
 - Build modular and standalone editions from the same reviewed instructions. Ship blank examples separately.

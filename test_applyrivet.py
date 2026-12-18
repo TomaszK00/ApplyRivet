@@ -98,7 +98,7 @@ BODY_RULES = (
     "Never contact employers as part of monitoring.",
 )
 # Pin the reviewed text so changes outside the short list also require review.
-REVIEWED = "f7ebc3fadf6fe8c34c02cf2c0ba3fd86aaa80f8596a62dfc2eecf06f74bcb937"
+REVIEWED = "52b78e9abfcc7ed0b5ddabbb2a02e1aabd04a2efb66f386c35c1caa05f71bf5e"
 
 
 def check_policy(text):
@@ -200,7 +200,7 @@ class Checks(unittest.TestCase):
         self.assertEqual(commute(0,0), 1)
 
     def test_templates(self):
-        self.assertEqual(VERSION, "applyrivet/"+build.VERSION)
+        self.assertEqual(VERSION, "applyrivet/3.1.0")
         self.assertEqual(len(EXAMPLES),4)
         for name, body in EXAMPLES.items():
             if name.endswith(".json"):
@@ -254,6 +254,28 @@ class Checks(unittest.TestCase):
                 data[group] = [changed]
                 with self.assertRaises(ValueError):
                     validate_json(json.dumps(data),"demo")
+
+    def test_career_dna(self):
+        self.assertIn("2. Discover my Career DNA", CORE)
+        section = DOC.split("## Career DNA\n")[1].split("## Career discovery")[0]
+        for clause in ("Safe Move", "Smart Move", "Bold Move", "one event count once",
+                       "Never assign percentage scores", "unsupported direction", "evidence ID", "success criterion",
+                       "Never move an inference", "Do not initiate a search"):
+            self.assertIn(clause, section)
+
+    def test_site_packages(self):
+        page = (BASE/"docs/index.html").read_text(encoding="utf8")
+        for edition in ("modular", "standalone", "templates"):
+            self.assertIn(f"/download/v{build.VERSION}/ApplyRivet-{build.VERSION}-{edition}.zip", page)
+        self.assertIn("default-src 'none'", page)
+        self.assertNotRegex(page, r"(?i)<form|<input|<script [^>]*src=|fetch\(|localStorage|sessionStorage")
+        self.assertIn("prefers-reduced-motion", page)
+
+    def test_community_links(self):
+        for doc in [BASE/"README.md", *BASE.glob("docs/*.md")]:
+            for target in re.findall(r"\]\(([^)]+)\)",doc.read_text(encoding="utf8")):
+                if not target.startswith(("https://","#")):
+                    self.assertTrue((doc.parent/target).exists(), target)
 
     def test_build(self):
         with TemporaryDirectory() as folder:
