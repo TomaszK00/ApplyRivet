@@ -22,7 +22,7 @@ A dispatcher might need to rearrange visits after a cancellation. A research par
 
 | Goal | Prompt |
 | --- | --- |
-| Start fresh | Open the menu. Show which tools are available and ask only what you need. |
+| Start fresh | Open the menu. Show which tools are available and ask only what you need. The main menu has five options; pick 6 for the rest. |
 | Discover | Interview me in three questions, one at a time. Find roles outside my usual field. |
 | Map skills | Map evidence for my skills. Separate work I owned from work I supported. |
 | Close gaps | Which gaps are mandatory? Give me a free, practical exercise for the biggest one. |
