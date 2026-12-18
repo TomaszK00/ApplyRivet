@@ -2,13 +2,30 @@ name: ApplyRivet checks
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+concurrency:
+  group: applyrivet-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   regression:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
-      - name: Verify safety clauses, scoring and data formats
+          fetch-depth: 1
+      - name: Check public files and commit metadata
+        run: python3 -I protect.py --ci
+      - name: Verify safety, scoring, imports and packages
         run: python3 -I test_applyrivet.py -v
+      - name: Build both editions and blank templates
+        run: python3 -I build.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: applyrivet-packages
+          path: |
+            dist/ApplyRivet-3.1.0-*.zip
+            dist/SHA256SUMS
+          retention-days: 7
+          if-no-files-found: error
