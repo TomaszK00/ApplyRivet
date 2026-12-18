@@ -1,12 +1,18 @@
-![ApplyRivet 3.0 — Discover careers. Check the evidence.](banner.png)
+# <img src="logo.png" alt="" width="48"> ApplyRivet 3.2.0
 
-# <img src="logo.png" alt="" width="48"> ApplyRivet 3.1.0
+[![Checks](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/TomaszK00/ApplyRivet)](https://github.com/TomaszK00/ApplyRivet/releases/latest) [![Licence](https://img.shields.io/badge/licence-noncommercial-205866)](LICENSE) [![Sponsor](https://img.shields.io/badge/Sponsor-ApplyRivet-c74683)](https://github.com/sponsors/TomaszK00)
 
-**What job would you search for if you didn’t know its title?**
+**You are more than your job title.**
+
+[Interactive demo](https://tomaszk00.github.io/ApplyRivet/) · [Install](docs/examples.md) · [FAQ](FAQ.md) · [Roadmap](ROADMAP.md) · [Discussions](https://github.com/TomaszK00/ApplyRivet/discussions)
 
 ApplyRivet helps you turn everyday experiences into career ideas, assess real vacancies and prepare applications. Start with a conversation, even without a CV. No assumed country, occupation, pay or personal history.
 
 [Get SKILL.md](SKILL.md) · [References](references) · [48-second demo](demo.mp4) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md) · [Noncommercial licence](LICENSE)
+
+## Career DNA
+
+Try option 2 or say “Career DNA”. Start with one thing you have done. See which claims have support, what you owned and what still needs evidence. Explore a familiar role (Safe Move), an adjacent role (Smart Move) or a different field (Bold Move). Each supported direction includes a small experiment. These are ideas to test before searching for vacancies.
 
 ## Try it in a minute
 
@@ -14,7 +20,7 @@ Download [SKILL.md](SKILL.md) and the [references](references) folder, and keep 
 
 Try this fictional prompt in a fresh chat.
 
-> I organised a book exchange and coordinated twelve volunteers. I enjoyed talking to visitors. I’ve never had a paid job. Suggest two unexpected roles and one experiment for each.
+> Career DNA. I organised a book exchange and coordinated twelve volunteers. I enjoyed talking to visitors. I’ve never had a paid job. Suggest two unexpected roles and one experiment for each.
 
 A dispatcher might need to rearrange visits after a cancellation. A research participant recruiter might need to screen volunteers against eligibility criteria. Try rescheduling a route or running a mock screening call before deciding where to focus.
 
@@ -66,7 +72,7 @@ This is an instruction file. Behaviour varies by assistant. Installation starts 
 
 ## Optional private templates
 
-[Blank templates and schema](references/data-formats.md) · [Download release packages](https://github.com/TomaszK00/ApplyRivet/releases/tag/v3.1.0)
+[Blank templates and schema](references/data-formats.md) · [Download release packages](https://github.com/TomaszK00/ApplyRivet/releases/latest)
 
 For offline checks use `python3 -I records.py /private/file.csv --candidate demo` or `python3 -I records.py /private/file.json --candidate demo --kind preferences`. Substitute your own private path and pseudonym. The validator checks structure, never imports into an account and never sends data. Manually verify vacancy links, evidence and private content. A conversational installation uses instructions and does not automatically execute Python.
 
@@ -85,3 +91,7 @@ GitHub Actions runs the suite on pushes and pull requests. Maintainers can run `
 ## Use and support
 
 Personal job searches, including applications for paid employment, are allowed. Commercial use requires separate permission. Read the [full terms](LICENSE). Use the Sponsor button to support development.
+
+## Community
+
+[Contribute](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Evaluation protocol](docs/benchmarks.md)

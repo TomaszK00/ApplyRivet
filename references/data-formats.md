@@ -1,4 +1,4 @@
-# ApplyRivet 3.1.0 – Tracking and portable private records
+# ApplyRivet 3.2.0 – Tracking and portable private records
 
 Part of ApplyRivet. The non-negotiable rules in SKILL.md always apply and override anything here.
 
@@ -56,6 +56,8 @@ schema,candidate_id,vacancy_id,employer,role,location,url,checked,deadline,pay,s
 - Do not claim deletion of files, host memory or schedules without separate verified action.
 
 ### Version and scan state
+
+- Release 3.2.0 keeps record schema applyrivet/3.1.0 unchanged. Existing valid 3.1.0 records need no conversion.
 
 - Each JSON schema and every CSV row uses applyrivet/3.1.0. Check the exact header even on an empty CSV. Reject unsupported or mixed versions. For legacy 3.0 data, offer an explicit migration on a copy. Never guess missing location or pay basis.
 - pay_basis is gross, net or null. Store one preferences file per candidate and search_id. last_successful_scan_at is an ISO 8601 UTC timestamp or null, including searches with zero results.

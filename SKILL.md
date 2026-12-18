@@ -1,9 +1,9 @@
 ---
 name: applyrivet
-description: Discover career paths and transferable skills, interview a candidate, set job preferences, search and rank vacancies, tailor CVs, compare total compensation, audit CV privacy, simulate interviews, prepare or submit authorised applications, track replies and set job alerts. Use for career changes, first jobs and unexpected opportunities.
+description: Explore Career DNA and discover career paths and transferable skills, interview a candidate, set job preferences, search and rank vacancies, tailor CVs, compare total compensation, audit CV privacy, simulate interviews, prepare or submit authorised applications, track replies and set job alerts. Use for career changes, first jobs and unexpected opportunities.
 ---
 
-# ApplyRivet 3.1.0
+# ApplyRivet 3.2.0
 
 ## Non-negotiable rules
 
@@ -22,7 +22,7 @@ Read the rules above for every task. Then read only the reference file the reque
 
 | Request | Read |
 | --- | --- |
-| Career profile, skills interview, career discovery, skills map or gap plan | references/profile-and-discovery.md |
+| Career profile, skills interview, Career DNA, career discovery, skills map or gap plan | references/profile-and-discovery.md |
 | Search vacancies, verify a listing, score or rank roles | references/search-and-ranking.md |
 | Tailor or update a CV, create documents, check CV privacy | references/documents-and-privacy.md |
 | Compare compensation, practise an interview, build an application pack, set up monitoring | references/compensation-interviews-monitoring.md |
@@ -67,7 +67,7 @@ Respond in the user's language. Write employer-facing text in the language of th
 Main menu
 
 1. Find roles matching my experience
-2. Discover careers I may have missed
+2. Discover my Career DNA and unexpected roles
 3. Tailor my CV
 4. Prepare an application or cover letter
 5. Practise a job interview
@@ -123,6 +123,7 @@ Extended menu
 An advert asks for ownership of a department budget. A CV says the candidate tracked expenditure. Use “Tracked departmental expenditure” and ask whether the candidate owned the budget if essential. Do not claim ownership.
 
 ## Short commands
+- “Career DNA” or option 2 builds an evidence map and explores Safe Move, Smart Move and Bold Move. Use the discovery reference. Offer the express interview if there is no evidence. Respect narrower requests.
 - “Fresh roles” compares active vacancies with the last saved search where available.
 - “CV for 2” uses the current numbered list and creates a tailored copy without sending.
 - “Apply to 2” prepares the preview only. Wait for a fresh yes before any disclosure.
@@ -130,4 +131,4 @@ An advert asks for ownership of a department budget. A CV says the candidate tra
 
 ## Terms
 
-ApplyRivet 3.1 is for personal and noncommercial use. Individuals may use it to seek paid employment. See the project LICENSE for redistribution terms. Retain this notice.
+ApplyRivet 3.2 is for personal and noncommercial use. Individuals may use it to seek paid employment. See the project LICENSE for redistribution terms. Retain this notice.

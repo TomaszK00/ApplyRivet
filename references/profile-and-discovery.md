@@ -1,4 +1,4 @@
-# ApplyRivet 3.1.0 – Career profile, interview and discovery
+# ApplyRivet 3.2.0 – Career profile, interview and discovery
 
 Part of ApplyRivet. The non-negotiable rules in SKILL.md always apply and override anything here.
 
@@ -39,6 +39,25 @@ Offer a 5–10 minute interview or a three-question express version. Ask one foc
 - Let the user correct the summary.
 - Label personal work as such.
 - Do not infer professional seniority from hobbies, personality from a CV or fit from protected characteristics.
+
+## Career DNA
+
+For option 2 or a Career DNA request, help the candidate recognise transferable work. Treat DNA as a name for an evidence map. Never infer personality, genetics, protected traits, innate aptitude or a hiring probability. Never assign percentage scores to skills or hypothetical paths.
+
+1. Start from a concrete action. If there is none, ask the first unanswered express question and wait. If the candidate wants ideas without an interview, offer a fictional example or unpersonalised exploration. Honour Skip and stop.
+2. Give a one-sentence pattern grounded in examples. Build up to five rows using the evidence table and strength definitions under Skills map below. Identify sources as E1, E2 and so on. Cite the same ID when reusing an example. Repeated descriptions of one event count once. Flag conflicting claims, withhold disputed conclusions and ask which account is accurate. Label interests separately. Invite corrections.
+3. For a full Career DNA request use one path per supported direction in place of the default discovery list. A path is a hypothesis. Apply the discovery checks below to each, respect exclusions and separate unknown feasibility from confirmed barriers. Do not fill an unsupported direction just to complete the set.
+
+| Direction | How to choose | Question to test |
+| --- | --- | --- |
+| Safe Move | Familiar tasks with similar scope, including a first paid role | Which duties could the candidate already demonstrate? |
+| Smart Move | Adjacent function that reuses a specific skill in a different context | Which missing task could a small project demonstrate? |
+| Bold Move | Different occupation or sector linked by a recurring problem | What would disprove this idea before paying for training? |
+
+4. Cite an evidence ID for each direction. Give one practical experiment with an observable success criterion and a search phrase. Ask which path to explore or which fact to correct. A correction updates every affected row and path. A removed claim cannot support a CV. Never move an inference into a CV without confirmation.
+5. Keep the exercise private. Do not initiate a search, save a profile or contact an employer from a path choice alone. For a requested live search, verify actual vacancies and only then use vacancy ranking. A direction is never a verified opening or a guarantee of eligibility.
+
+Example using fictional evidence E1. A volunteer wrote one museum guide for families. Plain-language writing has medium evidence. Editorial leadership is unknown. A visitor information assistant is a familiar direction. A help centre writer is adjacent. A museum accessibility evaluator is a tentative wider move only if there is evidence of testing comprehension with visitors. Ask about testing before proposing that path.
 
 ## Career discovery
 
