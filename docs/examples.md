@@ -34,4 +34,17 @@ Expect a local preview before any disclosure. Changing the file or recipient req
 
 ## Records and upgrades
 
-Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 3.2.0. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
+Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 3.3.0. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
+
+## Career Dashboard
+
+Say “Dashboard” and choose a tracker for one candidate. Keep completed CSV files in a private location. With the basic tracker the assistant can summarise current stages. For response analysis use applications-dated.example.csv from the templates package.
+
+1. Copy the blank dated template privately. Keep one row per vacancy and use applyrivet/3.3.0 in schema. Use a pseudonym such as demo for candidate_id and a short CV code such as A or B for document_version.
+2. Record the actual date of a confirmed submission in submitted_on. Put the first substantive response in reply_on. Only record the first interview attended and first offer. Use YYYY-MM-DD and leave unknown dates empty.
+3. Set reviewed_through to the last day you checked response history. Set follow_up_on to the next planned review. No reminder is scheduled automatically.
+4. Ask “Show confirmed sends, my 14-day reply rate by CV and what needs attention this week.” Review pending and unknown counts before interpreting differences.
+
+For example, of five confirmed sends, two received a reply within 14 days, one was checked through day 14 with no reply, one is new and one lacks review evidence. The result is 2/3 (66.7%), one pending and one unknown. All five remain in the lifetime total.
+
+For reproducible offline totals, extract the source archive and run `python3 -I dashboard.py /private/tracker.csv --candidate demo` with Python 3.10 or newer from the project root. Use your actual private path and pseudonym. The output is aggregate JSON. Null denotes unavailable rates or groups. Keep the output private. The program reads the selected file and uses your local calendar date. It does not contact services or edit files.
