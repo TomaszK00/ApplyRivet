@@ -1,0 +1,63 @@
+"""Check the Git index before commit and in CI. Never echo matched data."""
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+MEDIA = {"banner.png": "352e986bb8e9e544c7894255c3a5df36faa7ff06",
+         "logo.png": "4f8433f7cc864f9205e21d52627716c636558abe",
+         "demo.mp4": "e7afdcd87d501c88b827f49489abac6831754e85"}
+PUBLIC = set("""LICENSE .gitignore .github/FUNDING.yml .github/workflows/tests.yml
+SKILL.md README.md PRIVACY.md CHANGELOG.md BEHAVIOR.md
+references/profile-and-discovery.md references/data-formats.md
+references/documents-and-privacy.md references/compensation-interviews-monitoring.md
+references/search-and-ranking.md build.py records.py test_applyrivet.py protect.py""".split())
+RISK = re.compile(r"(?i)[\w.+-]+@[\w.-]+\.[a-z]{2,}|gh[pousr]_[\w]{24,}|github_pat_[\w]{20,}|sk-[\w-]{24,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:\+\d[ -]?)(?:\d[ -]?){9,14}\b|(?:salary|home address|phone|password|api_key)\s*[:=]\s*['\"]?[\w£$€]{4,}")
+NOREPLY = re.compile(r"[\w.+-]+@(?:users\.)?noreply\.github\.com")
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], stderr=subprocess.DEVNULL)
+
+
+def check():
+    for row in git("ls-files", "-s", "-z").decode().split("\0"):
+        if not row:
+            continue
+        meta, name = row.split("\t", 1)
+        mode, oid, stage = meta.split()
+        if mode != "100644" or stage != "0":
+            raise ValueError("unexpected index entry")
+        if MEDIA.get(name) == oid:
+            continue
+        if name not in PUBLIC:
+            raise ValueError("unexpected file or unreviewed media")
+        data = git("cat-file", "blob", oid).decode()
+        if "\0" in data or RISK.search(data):
+            raise ValueError("review file privately")
+    if "--ci" in sys.argv:
+        identities = git("log", "-1", "--format=%ae%n%ce").decode().splitlines()
+        if identities[-1] == "noreply" + "@" + "github.com":
+            identities.pop()
+        message = git("log", "-1", "--format=%B").decode()
+        if RISK.search(NOREPLY.sub("", message)):
+            raise ValueError("review message")
+    else:
+        identities = [git("var", "GIT_" + who + "_IDENT").decode().rsplit("<", 1)[1].split(">")[0]
+                      for who in ("AUTHOR", "COMMITTER")]
+    if not all(NOREPLY.fullmatch(x) for x in identities):
+        raise ValueError("use GitHub noreply")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--install"]:
+        hook = Path(git("rev-parse", "--git-path", "hooks/pre-commit").decode().strip())
+        hook.parent.mkdir(parents=True, exist_ok=True)
+        with hook.open("x") as f:
+            f.write("#!/bin/sh\nexec python3 -I protect.py\n")
+        hook.chmod(0o755)
+    else:
+        try:
+            check()
+        except (ValueError, IndexError, subprocess.CalledProcessError):
+            sys.exit("Privacy check failed. Review staged files, media and noreply identities locally.")

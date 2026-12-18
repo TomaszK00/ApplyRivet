@@ -13,11 +13,14 @@ CORE = (BASE / "SKILL.md").read_text(encoding="utf-8")
 REFS = sorted((BASE / "references").glob("*.md"))
 # The reviewed policy is SKILL.md followed by every reference file in name order.
 DOC = "\n".join([CORE] + [p.read_text(encoding="utf-8") for p in REFS])
-VERSION = "applyrivet/3.0.1"
-
-
-def number(x):
-    return type(x) in (int, float) and (type(x) is int or math.isfinite(x))
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+sys.path.insert(0, str(BASE))
+import build
+import protect
+from records import VERSION, HEADER, number, validate_csv, validate_json
+EXAMPLES = build.examples(build.sources()[1])
 
 
 def fit(duties, preferences, weights=None):
@@ -48,12 +51,20 @@ def fit(duties, preferences, weights=None):
 
 def pay(base, target, floor=None):
     """Soft goals only, after hard checks and currency/basis alignment."""
+    if any(x is not None and (not number(x) or x < 0) for x in (base,target,floor)):
+        raise ValueError("invalid pay")
+    if target is not None and floor is not None and floor > target:
+        raise ValueError("inverted pay band")
     if base is None or target is None:
         return None
     return 1 if base >= target else .5 if floor is not None and base >= floor else 0
 
 
 def commute(minutes, goal, fallback=None):
+    if any(x is not None and (not number(x) or x < 0) for x in (minutes,goal,fallback)):
+        raise ValueError("invalid commute")
+    if goal is not None and fallback is not None and fallback < goal:
+        raise ValueError("inverted commute band")
     if minutes is None or goal is None:
         return None
     return 1 if minutes <= goal else .5 if fallback is not None and minutes <= fallback else 0
@@ -87,7 +98,7 @@ BODY_RULES = (
     "Never contact employers as part of monitoring.",
 )
 # Pin the reviewed text so changes outside the short list also require review.
-REVIEWED = "8c38393182a69f6a0e97aa30b3f0e066dd9c7ba3b8b1c812f0845a54d75b26b2"
+REVIEWED = "f7ebc3fadf6fe8c34c02cf2c0ba3fd86aaa80f8596a62dfc2eecf06f74bcb937"
 
 
 def check_policy(text):
@@ -100,13 +111,6 @@ def check_policy(text):
         raise ValueError("legacy approval bypass")
     if hashlib.sha256(text.encode()).hexdigest() != REVIEWED:
         raise ValueError("Review every SKILL.md change before updating REVIEWED")
-
-
-def validate_csv(text):
-    expected = "schema,candidate_id,vacancy_id,employer,role,location,url,checked,deadline,pay,status,document_version,last_action,receipt,next_action".split(",")
-    rows = list(csv.reader(text.splitlines()))
-    if not rows or rows[0] != expected or any(len(row)!=len(expected) or row[0]!=VERSION for row in rows[1:]):
-        raise ValueError("unknown CSV format")
 
 
 class Checks(unittest.TestCase):
@@ -181,28 +185,103 @@ class Checks(unittest.TestCase):
     def test_compensation(self):
         self.assertEqual(round((48000+2400-1200)/(2000-200+100),2),25.89)
 
+    def test_number_guards(self):
+        for fn, args in [(pay, [9,10,8]), (commute, [10,15,30])]:
+            for i in range(3):
+                for bad in [True, -1, "2", float("nan"), float("inf"), -float("inf")]:
+                    values = args.copy()
+                    values[i] = bad
+                    with self.assertRaises(ValueError):
+                        fn(*values)
+        for fn, args in [(pay, (1,5,6)), (commute,(2,10,9))]:
+            with self.assertRaises(ValueError):
+                fn(*args)
+        self.assertEqual(pay(0,0), 1)
+        self.assertEqual(commute(0,0), 1)
+
     def test_templates(self):
-        pairs = re.findall(r'([\w-]+\.json)\n```json\n([^\n]+)',DOC)
-        self.assertEqual(len(pairs),3)
-        for filename,data in pairs:
-            obj = json.loads((BASE/filename).read_text(encoding='utf-8'))
-            self.assertEqual(obj,json.loads(data))
-            self.assertIsNone(obj["candidate_id"])
-            self.assertEqual(obj["schema"],VERSION)
-            if filename == "preferences.json":
-                for key in ("pay_basis","search_id","last_successful_scan_at"):
-                    self.assertIsNone(obj[key])
-                self.assertTrue(obj["review_only"])
+        self.assertEqual(VERSION, "applyrivet/"+build.VERSION)
+        self.assertEqual(len(EXAMPLES),4)
+        for name, body in EXAMPLES.items():
+            if name.endswith(".json"):
+                self.assertIsNone(validate_json(body)["candidate_id"])
+            else:
+                self.assertEqual(validate_csv(body), [])
 
     def test_csv(self):
-        header = (BASE/"applications.csv").read_text().strip()
-        self.assertEqual(header,DOC.split("```csv\n")[1].split("\n")[0])
-        validate_csv(header)
-        validate_csv(header+"\n"+VERSION+","*14)
-        for broken in (header.replace("location,",""),header+"\nlegacy"+","*14):
+        row = [VERSION,"demo","1","Studio","Writer","Remote","https://example.org/1","2024-02-29","","","prepared","","","",""]
+        header = ",".join(HEADER)+"\n"
+        text = header + ",".join(row)
+        self.assertEqual(len(validate_csv(text, "demo")), 1)
+        for bad in [text+"\n"+",".join(row), text.replace("location,", ""), text+",", text.replace("Writer", '"Writer')]:
             with self.assertRaises(ValueError):
-                validate_csv(broken)
+                validate_csv(bad, "demo")
+        for index, bad in [(0,"old"),(1,""),(1,"red"),(3," "),(5,""),(6,"http://example.org"),
+                           (6,"https://example.org/?key=2"),(7,"2023-02-29"),(8,"today"),(10,"approved")]:
+            changed = row.copy()
+            changed[index] = bad
+            with self.assertRaises(ValueError):
+                validate_csv(header+",".join(changed), "demo")
 
+    def test_formula(self):
+        for prefix in ["=", "+", "-", "@", "  =", "\t", "\u200b=", "＝"]:
+            with self.assertRaises(ValueError):
+                validate_csv(",".join(HEADER)+"\n"+VERSION+",demo,1,A,B,C,,2026-01-01,,,prepared,,,,"+prefix+"1", "demo")
+
+    def test_preferences(self):
+        obj = json.loads(EXAMPLES["preferences.example.json"])
+        obj.update(candidate_id="blue", search_id="one", review_only=False,
+                   last_successful_scan_at="2026-01-01T09:00:00Z")
+        self.assertTrue(validate_json(json.dumps(obj),"blue")["review_only"])
+        for key, val in [("schema","old"),("extra",1),("candidate_id","red"),("currency","aa"),
+                         ("base_min",True),("base_target",5),("required",{}),("pay_basis","unknown"),
+                         ("review_only",1),("weights",{"a":-1}),("weights",{"a":0}),
+                         ("weights",{"a":float("nan")}),("last_successful_scan_at","2026-02-30T09:00:00Z")]:
+            with self.assertRaises(ValueError):
+                validate_json(json.dumps({**obj,key:val}),"blue")
+        with self.assertRaises(ValueError):
+            validate_json('{"kind":"profile",'+json.dumps(obj)[1:],"blue")
+
+    def test_nested(self):
+        for name, group, item in [
+                ("career-profile","experience",dict(dates=["2020-01-01",None],description="Writing",source="CV",confirmed=True)),
+                ("skills-inventory","skills",dict(skill="Writing",source="CV",action="Edit",outcome="Book",ownership="Team",confidence="high",confirmed=True))]:
+            data = json.loads(EXAMPLES[name+".example.json"])
+            data.update(candidate_id="demo")
+            data[group] = [item]
+            validate_json(json.dumps(data),"demo")
+            for changed in [{**item,"confirmed":1}, {**item,"source":""}, {}, None, {**item,"extra":5}]:
+                data[group] = [changed]
+                with self.assertRaises(ValueError):
+                    validate_json(json.dumps(data),"demo")
+
+    def test_build(self):
+        with TemporaryDirectory() as folder:
+            dest = Path(folder)
+            build.build(dest)
+            first = {p.name:p.read_bytes() for p in dest.iterdir()}
+            build.build(dest)
+            self.assertEqual(first,{p.name:p.read_bytes() for p in dest.iterdir()})
+            for edition in ("modular","standalone"):
+                with ZipFile(dest/f"ApplyRivet-{build.VERSION}-{edition}.zip") as z:
+                    text = z.read("applyrivet/SKILL.md").decode()
+                    self.assertIn("applyrivet/LICENSE",z.namelist())
+                    if edition=="modular":
+                        self.assertEqual(text, CORE)
+                        for p in REFS:
+                            self.assertEqual(z.read("applyrivet/references/"+p.name).decode(),p.read_text("utf8"))
+                    else:
+                        self.assertNotIn("references/", text)
+                        for clause in RULES+BODY_RULES:
+                            self.assertIn(clause,text)
+                        for p in REFS:
+                            self.assertIn(p.read_text("utf8"),text)
+
+    def test_private_patterns(self):
+        for value in ["person"+"@"+"example.org","ghp_"+"x"*30,"+44"+"7"*10,"password"+": "+"secret"]:
+            self.assertRegex(value,protect.RISK)
+        self.assertFalse(protect.NOREPLY.fullmatch("name"+"@"+"example.org"))
+        self.assertTrue(protect.NOREPLY.fullmatch("123+user"+"@"+"users.noreply.github.com"))
 
 if __name__ == "__main__":
     unittest.main()

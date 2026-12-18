@@ -1,6 +1,6 @@
 ![ApplyRivet 3.0 — Discover careers. Check the evidence.](banner.png)
 
-# <img src="logo.png" alt="" width="48"> ApplyRivet 3.0.1
+# <img src="logo.png" alt="" width="48"> ApplyRivet 3.1.0
 
 **What job would you search for if you didn’t know its title?**
 
@@ -66,13 +66,19 @@ This is an instruction file. Behaviour varies by assistant. Installation starts 
 
 ## Optional private templates
 
-[Profile](career-profile.json) · [Preferences](preferences.json) · [Skills](skills-inventory.json) · [Applications](applications.csv)
+[Blank templates and schema](references/data-formats.md) · [Download release packages](https://github.com/TomaszK00/ApplyRivet/releases/tag/v3.1.0)
 
-Use the versioned CSV header and put `applyrivet/3.0.1` in the schema column of every row. Preferences store gross/net pay basis and the last successful scan per search. Migrate older data on a separate copy.
+For offline checks use `python3 -I records.py /private/file.csv --candidate demo` or `python3 -I records.py /private/file.json --candidate demo --kind preferences`. Substitute your own private path and pseudonym. The validator checks structure, never imports into an account and never sends data. Manually verify vacancy links, evidence and private content. A conversational installation uses instructions and does not automatically execute Python.
+
+Use the versioned CSV header and put `applyrivet/3.1.0` in the schema column of every row. Preferences store gross/net pay basis and the last successful scan per search. Migrate older data on a separate copy.
 
 Download blank copies and keep completed files outside public repositories. Import only the files you choose. A fresh start ignores the active profile but leaves saved files intact. See [privacy guidance](PRIVACY.md).
 
-## Testing and feedback
+## Build and test
+
+Choose one ZIP from the release. The modular edition uses five references. The standalone edition includes all instructions in one SKILL.md. Each ZIP includes the licence. Extract only the chosen edition into your skills directory. Keep optional templates separate.
+
+Run `python3 -I build.py` for deterministic ZIPs and SHA256SUMS in dist. To verify downloaded archives run `sha256sum -c SHA256SUMS` beside all three ZIPs. See [model scenarios](BEHAVIOR.md) and [local privacy checks](PRIVACY.md).
 
 GitHub Actions runs the suite on pushes and pull requests. Maintainers can run `python3 test_applyrivet.py` from a checkout using Python 3.10 or later. The offline tests check reference arithmetic, template consistency and deletion of 22 safeguards. A SHA-256 review lock flags any other change to SKILL.md or the reference files. Review the full diff and update REVIEWED in test_applyrivet.py only after checking the rules. They do not exercise an AI model or submit applications. Use fictional cases in [issues](https://github.com/TomaszK00/ApplyRivet/issues). Include the prompt, expected behaviour and actual result with identifying details removed.
 
