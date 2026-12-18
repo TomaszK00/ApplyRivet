@@ -2,6 +2,7 @@
 
 ## 3.0.1
 
+- Show a five-option main menu with the rest under More options. Every option still works by number or phrase.
 - Require a new preview and explicit approval for each disclosure.
 - Exclude failed essential duties before scoring. Define partial matches per preference.
 - Add pay basis, search ID, last successful scan time, CSV version and location.
