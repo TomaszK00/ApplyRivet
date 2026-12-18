@@ -1,0 +1,16 @@
+{
+  "schema": "applyrivet/3.0",
+  "kind": "preferences",
+  "candidate_id": null,
+  "required": [],
+  "preferred": [],
+  "excluded": [],
+  "region": null,
+  "currency": null,
+  "pay_period": null,
+  "base_min": null,
+  "base_target": null,
+  "work_pattern": null,
+  "weights": {},
+  "review_only": true
+}

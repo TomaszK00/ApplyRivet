@@ -1,73 +1,73 @@
-# ApplyRivet 2.1
+![ApplyRivet 3.0 — Discover careers. Check the evidence.](banner.png)
+
+# ApplyRivet 3.0
 
 **What job would you search for if you didn’t know its title?**
 
-ApplyRivet is a single-file AI skill for exploring careers, finding vacancies and preparing applications. Start with something you have done, even if you have never had a formal job.
+ApplyRivet helps you turn everyday experiences into career ideas, assess real vacancies and prepare applications. Start with a conversation, even without a CV. No assumed country, occupation, pay or personal history.
+
+[Get SKILL.md](SKILL.md) · [48-second demo](demo.mp4) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md) · [Noncommercial licence](LICENSE)
 
 ## Try it in a minute
 
-Open [SKILL.md](SKILL.md), give the file to a compatible assistant and paste this fictional example. No personal data needed.
+Download [the single instruction file](https://raw.githubusercontent.com/TomaszK00/ApplyRivet/main/SKILL.md). Give it to a compatible assistant and ask it to use ApplyRivet. For a host that supports skill folders, save the file as `applyrivet/SKILL.md` in its skills directory. Keep the [licence](LICENSE) when redistributing. No scripts or extra templates are required for the conversation.
 
-> I manage a café, made a spreadsheet to forecast stock and wrote guides to train eight starters. I enjoy explaining things but want to leave hospitality and avoid shifts. Suggest two unexpected careers. Give me a way to test each idea this week.
+Try this fictional prompt in a fresh chat.
 
-| Possible path | Why it came up | What to test |
-| --- | --- | --- |
-| University timetabling officer | Forecasting demand and fitting work around limited resources | Schedule six classes in two rooms with conflicting requirements. Check whether the role involves evening cover. |
-| Software instructional designer | Turning a process into a guide for new starters | Record a two-minute spreadsheet lesson and see whether a beginner can follow it unaided. |
+> I organised a book exchange and coordinated twelve volunteers. I enjoyed talking to visitors. I’ve never had a paid job. Suggest two unexpected roles and one experiment for each.
 
-These are leads to investigate. Actual vacancies and working hours need checking.
+A dispatcher might need to rearrange visits after a cancellation. A research participant recruiter might need to screen volunteers against eligibility criteria. Try rescheduling a route or running a mock screening call before deciding where to focus.
 
-## A fresh start for every candidate
+## Choose your starting point
 
-ApplyRivet starts without a preset occupation, salary, region, currency or interests. Choose what to share for this task. You can skip questions, explicitly select a saved profile or say “start fresh” to switch candidates. A fresh start leaves saved files intact.
-
-The skill instructs the assistant to ignore unrelated history and account data. It cannot change the host assistant’s privacy or storage settings.
-
-## Features
-
-- **Career interview.** Choose three quick questions or a longer conversation. Skip any question.
-- **Career discovery.** Explore familiar, adjacent and unexpected roles. See evidence, gaps and a practical experiment for each.
-- **Personal preferences.** Separate hard limits from preferences for pay, location, schedule, travel and more.
-- **Nine search modes.** Exact Match, Career Upgrade, Salary Boost, Hidden Opportunities, Career Change, Work-Life Balance, Global Search, Surprise Me and Quick Apply.
-- **Transparent scoring.** Adjust the weights and see how much information is available. A fit score is not the probability of getting hired.
-- **Application pack.** Prepare documents, messages, screening answers, interview questions and negotiation notes. Optional tracking and alerts depend on the host assistant.
-
-### How preferences work
-
-A required condition rules out a confirmed mismatch. If the advert leaves that condition unclear, the role goes on a separate list for verification. Optional preferences affect ranking. Skipped criteria carry no weight.
-
-## Get started
-
-1. [Download SKILL.md](https://raw.githubusercontent.com/TomaszK00/ApplyRivet/main/SKILL.md) and save it in a folder named `applyrivet` in your agent's skills directory. Alternatively, give the file to a compatible assistant and ask it to install ApplyRivet.
-2. Give the assistant a private CV or describe a project, course or everyday task. You can start without a target title.
-3. Try the prompts below. You can also paste one vacancy and skip the search.
-
-| Task | Example prompt |
+| Goal | Prompt |
 | --- | --- |
-| Start | Open the ApplyRivet menu. |
-| Interview | Ask me three questions, one at a time, to find skills I overlook. |
-| Discover | Suggest three roles outside my sector. Explain what would make each a poor fit. |
-| Preferences | I need fixed hours. Treat remote work as a preference. |
-| Find | Find current openings in my chosen field and region. Show the closing dates. |
-| Compare | Which requirements for job 2 are missing from my CV? |
-| Tailor | Create a two-page CV for job 2 in DOCX and PDF. Keep the original. |
-| Prepare | Draft answers for job 2. Wait for approval before uploading or sending. |
-| Track | Show pending applications and deadlines from my private tracker. |
+| Start fresh | Open the menu. Show which tools are available and ask only what you need. |
+| Discover | Interview me in three questions, one at a time. Find roles outside my usual field. |
+| Map skills | Map evidence for my skills. Separate work I owned from work I supported. |
+| Close gaps | Which gaps are mandatory? Give me a free, practical exercise for the biggest one. |
+| Find work | Check current vacancies in my chosen region. Separate hard limits from preferences. |
+| Compare | Compare guaranteed compensation, annual costs and time spent commuting. |
+| Check a listing | Verify the employer and recruiter. Flag anything you cannot confirm. |
+| Prepare | Tailor a CV and letter for role 2. Check for leftover personal data. Do not upload anything. |
+| Practise | Simulate a panel interview. Ask one question at a time and give feedback at the end. |
+| Track | Export my private tracker, excluding contact details and credentials. |
 
-## What happens when you apply?
+Search modes include Exact Match, Career Upgrade, Salary Boost, Hidden Opportunities, Career Change, Work-Life Balance, Global Search, Surprise Me and Quick Apply.
 
-ApplyRivet checks the vacancy, looks for previous submissions and flags unanswered questions. It only submits within your explicit permission. A missing confirmation means the result remains uncertain until checked.
+## How ranking changed
 
-This is a standalone instruction file for an AI assistant. Live search, document export, scheduling, private storage and form submission depend on the tools your assistant can access and what the employer's site permits. Installation alone starts no background tasks.
+Scores describe fit against selected criteria. They cannot predict hiring outcomes. Unknown information widens the range. Skipped preferences carry no weight. A confirmed hard failure excludes a role. An unresolved essential requirement blocks a final rating even with high overall coverage.
 
-## Privacy
+| Fictional case with six equal criteria | Coverage | Outcome |
+| --- | --- | --- |
+| Four perfect categories, two unknown | 66.7% | Provisional range of 66.7–100%. Check the gaps first. |
+| Five perfect categories and partial growth | 100% | 91.7% if all required duties are directly supported. |
+| Only one of ten duties verified, other five categories fully known | 85% overall, 10% of duties | No final rating. Verify the other nine duties. |
 
-Keep your CV, contact details and application history out of this repository, public forks and issues. Use fictional examples in bug reports. Check the privacy settings of the assistant you use before sharing documents.
+## Compatibility and privacy
 
-## Feedback
+| Host capability | Available workflow |
+| --- | --- |
+| Text assistant with enough context | Interview, pasted adverts, evidence mapping, calculations and drafts |
+| Web access | Current vacancies, local research and independent checks |
+| File inspection and export tools | DOCX/PDF generation and checks supported by the available tools |
+| Authorised private storage | Profile reuse, exports and tracking |
+| Scheduler | Verified recurring searches after configuration |
+| Authorised browser or mail integration | Selected applications where the destination permits it |
 
-[Share a fictional test case](https://github.com/TomaszK00/ApplyRivet/issues). What role did you start with, what unexpected path came up, and what evidence did the assistant miss? Please remove identifying details.
+This is an instruction file. Behaviour varies by assistant. Installation starts no tasks and grants no permissions. Pasted text cannot establish that PDF metadata is clean. Uploads and autosave may disclose information before submission. Ask for draft-only mode to keep preparation in chat.
 
-## Support
+## Optional private templates
 
-Use the Sponsor button on this repository to support development.
+[Profile](career-profile.json) · [Preferences](preferences.json) · [Skills](skills-inventory.json) · [Applications](applications.csv)
+
+Download blank copies and keep completed files outside public repositories. Import only the files you choose. A fresh start ignores the active profile but leaves saved files intact. See [privacy guidance](PRIVACY.md).
+
+## Testing and feedback
+
+Maintainers can run `python3 test_applyrivet.py` from a checkout using Python 3.10 or later. The offline tests check reference arithmetic, template consistency and key instructions. They do not exercise an AI model or submit applications. Use fictional cases in [issues](https://github.com/TomaszK00/ApplyRivet/issues). Include the prompt, expected behaviour and actual result with identifying details removed.
+
+## Use and support
+
+Personal job searches, including applications for paid employment, are allowed. Commercial use requires separate permission. Read the [full terms](LICENSE). Use the Sponsor button to support development.
