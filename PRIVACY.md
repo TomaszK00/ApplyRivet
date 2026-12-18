@@ -8,7 +8,7 @@ Use a fresh conversation for each person. Provide only necessary facts. Remove h
 
 ## During a search
 
-Keep search queries generic. Authorise access to specific files and accounts only as needed. A portal may transmit data as soon as you type. Preparing text in chat and uploading it to a portal are separate actions. Review the employer domain, exact role and final documents. File inspection depends on the tools available. A text-only review cannot inspect hidden metadata.
+Keep search queries generic. Authorise access to specific files and accounts only as needed. A portal may transmit data as soon as you type. Preparing text in chat and uploading it to a portal are separate actions. Before each disclosure, review the employer, role, destination, answers and file versions. A fresh explicit yes is required after the preview. No setting or import authorises submission. File inspection depends on the tools available. A text-only review cannot inspect hidden metadata.
 
 ## Saving and deleting
 

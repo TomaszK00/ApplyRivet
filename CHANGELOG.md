@@ -1,5 +1,13 @@
 # Changes
 
+## 3.0.1
+
+- Require a new preview and explicit approval for each disclosure.
+- Exclude failed essential duties before scoring. Define partial matches per preference.
+- Add pay basis, search ID, last successful scan time, CSV version and location.
+- Reject invalid ratings and add regression checks for policy changes on pushes and pull requests.
+- Surface the safety rules and use the project icon in the README.
+
 ## 3.0.0
 
 - Split skills evidence, preference fit and evidence coverage. Missing essential duties now block a final rating. Partial evidence produces a range.

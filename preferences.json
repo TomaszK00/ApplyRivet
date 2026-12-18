@@ -1,5 +1,5 @@
 {
-  "schema": "applyrivet/3.0",
+  "schema": "applyrivet/3.0.1",
   "kind": "preferences",
   "candidate_id": null,
   "required": [],
@@ -8,6 +8,9 @@
   "region": null,
   "currency": null,
   "pay_period": null,
+  "pay_basis": null,
+  "search_id": null,
+  "last_successful_scan_at": null,
   "base_min": null,
   "base_target": null,
   "work_pattern": null,

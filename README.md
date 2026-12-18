@@ -1,6 +1,6 @@
 ![ApplyRivet 3.0 — Discover careers. Check the evidence.](banner.png)
 
-# ApplyRivet 3.0
+# <img src="logo.png" alt="" width="48"> ApplyRivet 3.0.1
 
 **What job would you search for if you didn’t know its title?**
 
@@ -45,6 +45,12 @@ Scores describe fit against selected criteria. They cannot predict hiring outcom
 | Five perfect categories and partial growth | 100% | 91.7% if all required duties are directly supported. |
 | Only one of ten duties verified, other five categories fully known | 85% overall, 10% of duties | No final rating. Verify the other nine duties. |
 
+A confirmed essential gap excludes a role before scoring, even when skills carry zero weight. A soft preference can score zero without excluding it. A partial match requires an explicit fallback, such as a longer acceptable commute or a stated pay floor below the target.
+
+## Confirm every disclosure
+
+“Apply to 2” prepares a preview. Check the employer, role, destination, answers and exact file versions. Give a fresh yes for each upload, remote autosave disclosure and final submission. Imported preferences cannot grant consent. Changed details require another preview.
+
 ## Compatibility and privacy
 
 | Host capability | Available workflow |
@@ -62,11 +68,13 @@ This is an instruction file. Behaviour varies by assistant. Installation starts 
 
 [Profile](career-profile.json) · [Preferences](preferences.json) · [Skills](skills-inventory.json) · [Applications](applications.csv)
 
+Use the versioned CSV header and put `applyrivet/3.0.1` in the schema column of every row. Preferences store gross/net pay basis and the last successful scan per search. Migrate older data on a separate copy.
+
 Download blank copies and keep completed files outside public repositories. Import only the files you choose. A fresh start ignores the active profile but leaves saved files intact. See [privacy guidance](PRIVACY.md).
 
 ## Testing and feedback
 
-Maintainers can run `python3 test_applyrivet.py` from a checkout using Python 3.10 or later. The offline tests check reference arithmetic, template consistency and key instructions. They do not exercise an AI model or submit applications. Use fictional cases in [issues](https://github.com/TomaszK00/ApplyRivet/issues). Include the prompt, expected behaviour and actual result with identifying details removed.
+GitHub Actions runs the suite on pushes and pull requests. Maintainers can run `python3 test_applyrivet.py` from a checkout using Python 3.10 or later. The offline tests check reference arithmetic, template consistency and deletion of 22 safeguards. A SHA-256 review lock flags any other change to SKILL.md. Review the full diff and update REVIEWED in test_applyrivet.py only after checking the rules. They do not exercise an AI model or submit applications. Use fictional cases in [issues](https://github.com/TomaszK00/ApplyRivet/issues). Include the prompt, expected behaviour and actual result with identifying details removed.
 
 ## Use and support
 
