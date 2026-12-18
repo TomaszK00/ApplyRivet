@@ -198,7 +198,9 @@ Score only active preferences. For all categories ? means missing evidence. Skip
 - Split skills weight equally across all duties. Report duty coverage including every unknown. Show Skills Match and Preference Match separately. Without preferences show N/A.
 - For each group and overall, W = applicable weight, K = known weight including zero ratings, P = weighted sum of known ratings. Coverage = 100 K/W. Fit interval = [100 P/W, 100 (P+W-K)/W]. W=0 means N/A. K=0 means insufficient evidence.
 - Compare before rounding. Display one decimal. Below 80% coverage give only a provisional interval and missing facts. Otherwise sort by lower bound, then coverage, then direct duty evidence. Explain overlapping ranges. Mode sorting may reorder eligible roles only.
-- Strong Match requires at least 80 points and all duties direct. Otherwise use Worth Exploring at 65+, Stretch Opportunity at 50 to below 65, Poor Match below 50. Hidden Gem flags an unexpected eligible option at 65+. These are fit indicators, never hiring odds.
+- Labels apply only when every duty is known and overall coverage is at least 80%. Base each label on the lower bound of the overall fit interval, never the upper bound or midpoint.
+- Strong Match requires a lower bound of at least 80 and all duties direct. Otherwise use Worth Exploring at 65+, Stretch Opportunity at 50 to below 65, Poor Match below 50. Hidden Gem flags an unexpected eligible option with a lower bound of 65+. These are fit indicators, never hiring odds.
+- Without a label, say Provisional or Check first, give the reason in one sentence (for example, high coverage but one essential duty unknown) and list the facts that would unlock a rating.
 
 ## Vacancy verification
 

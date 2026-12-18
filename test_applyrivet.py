@@ -84,7 +84,7 @@ BODY_RULES = (
     "Never contact employers as part of monitoring.",
 )
 # Pin the reviewed text so changes outside the short list also require review.
-REVIEWED = "e09292a86ad4001fcedff1ac5707207fab22ed9e292c74144e88d027ac169ba4"
+REVIEWED = "98eadc21fe413a5fab4927362e7517fde18766145cc97226af1b4af2e90f541a"
 
 
 def check_policy(text):
