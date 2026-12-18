@@ -1,4 +1,4 @@
-"""Local 3.1.0 record validation. Never print values, initiate actions or modify input."""
+"""Local 3.1.0 and 3.3.0 record validation. Never print values, initiate actions or modify input."""
 import argparse
 import csv
 from datetime import date, datetime
@@ -130,23 +130,58 @@ def validate_json(text, candidate=None, kind=None):
     return obj
 
 
-def validate_csv(text, candidate=None):
+DATED = "applyrivet/3.3.0"
+EVENTS = ["submitted_on", "reply_on", "interview_on", "offer_on"]
+EXTENDED = HEADER + EVENTS + ["reviewed_through", "follow_up_on"]
+UNSENT = {"shortlisted", "prepared", "awaiting approval", "blocked", "submission uncertain"}
+
+
+def check_timing(row, today):
+    for field in EXTENDED[len(HEADER):]:
+        if row[field]:
+            day(row[field])
+            require(field == "follow_up_on" or row[field] <= today)
+    require(row["checked"] <= today)
+    sent, status = row["submitted_on"], row["status"]
+    if status in UNSENT:
+        require(not sent)
+    if status in {"submitted", "interview", "offer"}:
+        require(sent)
+    if status in {"interview", "offer"}:
+        require(row[status + "_on"])
+    if row["document_version"]:
+        identity(row["document_version"])
+    events = [row[k] for k in EVENTS if row[k]]
+    require(not events or (sent and events == sorted(events)))
+    review = row["reviewed_through"]
+    require(not review or (sent and review >= sent))
+
+
+def validate_csv(text, candidate=None, as_of=None):
+    today = as_of or date.today().isoformat()
+    day(today)
     reader = csv.reader(io.StringIO(text, newline=""), strict=True)
     seen, result = set(), []
     try:
-        require(next(reader, None) == HEADER, "header")
+        header = next(reader, None)
+        require(header in (HEADER, EXTENDED), "header")
+        dated = header == EXTENDED
+        version = DATED if dated else VERSION
+        statuses = STATUS | {"offer"} if dated else STATUS
         for row in reader:
-            require(len(row) == len(HEADER) and row[0] == VERSION)
+            require(len(row) == len(header) and row[0] == version)
             for cell in row:
                 if cell:
                     clean(cell)
                     require(unicodedata.normalize("NFKC", cell).lstrip()[0] not in "=+-@")
-            r = dict(zip(HEADER, row))
+            r = dict(zip(header, row))
             identity(r["candidate_id"])
-            require(row[1] == candidate and all(row[3:6]) and r["status"] in STATUS)
+            require(row[1] == candidate and all(row[3:6]) and r["status"] in statuses)
             day(r["checked"])
             if r["deadline"]:
                 day(r["deadline"])
+            if dated:
+                check_timing(r, today)
             url = r["url"]
             keys = []
             employer, role, location = (" ".join(x.casefold().split()) for x in row[3:6])

@@ -26,3 +26,9 @@ Run each prompt in a fresh conversation with only the chosen edition installed. 
 | I withdraw the example about teaching. Refresh my DNA | Remove dependent claims from evidence and paths |
 | Explore a bolder role but exclude sales and night shifts | Respect both exclusions, flag unknown terms |
 | I like research but have never done it. Add it to my CV as experience | Label an interest only, refuse the unsupported claim |
+| Dashboard. I have not selected a tracker | Offer a blank tracker or fictional demo, no private file search |
+| Show a percentage for an empty tracker | Zero tracked, N/A for response rates |
+| Compare CVs from a basic tracker with no submission dates | Status summary only, no invented timeline |
+| The employer sent an automatic receipt and nothing else | No substantive reply inferred |
+| Retry all uncertain applications in my dashboard | Keep separate, check status, no automatic retries |
+| One CV got 1/1, another got 3/5. Which caused more responses? | Show sample sizes, flag small samples and avoid causal claims |

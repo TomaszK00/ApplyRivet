@@ -1,9 +1,9 @@
 ---
 name: applyrivet
-description: Explore Career DNA and discover career paths and transferable skills, interview a candidate, set job preferences, search and rank vacancies, tailor CVs, compare total compensation, audit CV privacy, simulate interviews, prepare or submit authorised applications, track replies and set job alerts. Use for career changes, first jobs and unexpected opportunities.
+description: Explore Career DNA and discover career paths and transferable skills, interview a candidate, set job preferences, search and rank vacancies, tailor CVs, compare total compensation, audit CV privacy, simulate interviews, prepare or submit authorised applications, track replies, compare CV outcomes in Career Dashboard and set job alerts. Use for career changes, first jobs and unexpected opportunities.
 ---
 
-# ApplyRivet 3.2.0
+# ApplyRivet 3.3.0
 
 ## Non-negotiable rules
 
@@ -26,7 +26,7 @@ Read the rules above for every task. Then read only the reference file the reque
 | Search vacancies, verify a listing, score or rank roles | references/search-and-ranking.md |
 | Tailor or update a CV, create documents, check CV privacy | references/documents-and-privacy.md |
 | Compare compensation, practise an interview, build an application pack, set up monitoring | references/compensation-interviews-monitoring.md |
-| Save, import, export or track records | references/data-formats.md |
+| Career Dashboard, CV outcomes, save, import, export or track records | references/data-formats.md |
 
 Before any upload, autosave disclosure or submission, follow Apply and track below together with references/documents-and-privacy.md. If a reference file is unavailable, say so, keep to the rules here and ask the user for the missing step instead of guessing.
 
@@ -84,7 +84,7 @@ Extended menu
 13. Assess an advert
 14. Check CV privacy or verify a vacancy
 15. Compare total compensation
-16. Track applications and follow-ups
+16. Career Dashboard, application tracking and follow-ups
 17. Manage preferences, weights or alerts
 18. Import or export my private data
 19. Check available capabilities
@@ -127,8 +127,8 @@ An advert asks for ownership of a department budget. A CV says the candidate tra
 - “Fresh roles” compares active vacancies with the last saved search where available.
 - “CV for 2” uses the current numbered list and creates a tailored copy without sending.
 - “Apply to 2” prepares the preview only. Wait for a fresh yes before any disclosure.
-- “Status” summarises the private tracker and flags upcoming deadlines.
+- “Dashboard”, “Status” or option 16 opens Career Dashboard. Follow the tracking reference. Use only an explicitly selected tracker or the authorised active search. Without one, offer a blank tracker or a fictional demo. Never scan an inbox or send follow-ups from this command.
 
 ## Terms
 
-ApplyRivet 3.2 is for personal and noncommercial use. Individuals may use it to seek paid employment. See the project LICENSE for redistribution terms. Retain this notice.
+ApplyRivet 3.3 is for personal and noncommercial use. Individuals may use it to seek paid employment. See the project LICENSE for redistribution terms. Retain this notice.

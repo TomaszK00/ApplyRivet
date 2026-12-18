@@ -1,5 +1,11 @@
 # Changes
 
+## 3.3.0
+
+- Open Career Dashboard with option 16 or “Dashboard”. Review confirmed outcomes, compare response windows by CV and flag deadlines.
+- Add a dated tracker and an offline aggregate report. Keep existing basic CSV and JSON records compatible.
+- Try fictional CV comparisons in the browser without submitting any information.
+
 ## 3.2.0
 
 - Explore Career DNA through option 2. Trace skills and career directions back to concrete evidence.
