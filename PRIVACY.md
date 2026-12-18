@@ -17,3 +17,7 @@ Keep populated templates in a private location outside all public repositories. 
 ## Reporting problems
 
 Use invented examples in public issues. Never post a real CV, screenshot with personal information, login details or application receipts.
+
+## Contributor safeguards
+
+Use your GitHub noreply address for both author and committer. Run `python3 -I protect.py --install` once per clone to install the local pre-commit check. It refuses to replace an existing hook. If you have one, integrate `python3 -I protect.py` into it. Review staged changes and the commit message privately. The index check allows only reviewed paths and media hashes and looks for contact and secret patterns. Keep personal files outside the checkout even if ignored. Browser edits bypass local hooks. CI runs after publication and cannot prevent disclosure. Pattern checks cannot recognise all names, salaries, metadata or confidential facts.

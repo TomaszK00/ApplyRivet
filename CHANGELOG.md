@@ -1,5 +1,12 @@
 # Changes
 
+## 3.1.0
+
+- Build modular and standalone editions from the same reviewed instructions. Ship blank examples separately.
+- Validate private records locally, reject unsafe CSV cells and reset imported consent. Migrate 3.0.x on a copy.
+- Reject invalid compensation and travel measurements. Expand model evaluation cases.
+- Add a local privacy hook, pinned read-only CI and reproducible archives.
+
 ## 3.0.1
 
 - Show a five-option main menu with the rest under More options. Every option still works by number or phrase.
