@@ -18,6 +18,10 @@ jobs:
         run: python3 -I protect.py --ci
       - name: Verify safety, scoring, imports and packages
         run: python3 -I test_applyrivet.py -v
+      - name: Verify images in a real browser
+        env:
+          APPLYRIVET_BROWSER: google-chrome
+        run: python3 -I test_applyrivet.py Checks.test_setup_images_browser -v
       - name: Build both editions and blank templates
         run: python3 -I build.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -26,6 +30,7 @@ jobs:
           name: applyrivet-packages
           path: |
             dist/ApplyRivet-4.1.0-*.zip
+            dist/ApplyRivet-4.1.0-standalone.md
             dist/ApplyRivet-4.1.0-calculator.html
             dist/SHA256SUMS
           retention-days: 7
