@@ -6,7 +6,7 @@ import re
 import json
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "3.7.0"
+VERSION = "3.9.0"
 
 
 def sources():

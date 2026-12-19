@@ -19,7 +19,7 @@ from zipfile import ZipFile
 sys.path.insert(0, str(BASE))
 import build
 import protect
-from dashboard import dashboard
+from dashboard import dashboard, trial_review
 from records import EXTENDED, DATED
 from records import VERSION, HEADER, number, validate_csv, validate_json
 EXAMPLES = build.examples(build.sources()[1])
@@ -85,6 +85,9 @@ RULES = (
     "Exclude a confirmed mandatory failure before scoring.",
 )
 BODY_RULES = (
+    "Never choose records based on their outcomes.",
+    "Never report a difference while any selected outcome is unknown.",
+    "Do not automatically promote a CV version.",
     "Never claim causation or name a winning CV.",
     "Never treat criticism as a verified fact about the candidate.",
     "No automatic scheduling, editing, posting or sending.",
@@ -106,7 +109,7 @@ BODY_RULES = (
     "Never contact employers as part of monitoring.",
 )
 # Pin the reviewed text so changes outside the short list also require review.
-REVIEWED = "59d74e4b64325a509f2b9af41466e09753b63d6b45f7abca3d126a00a2da1e56"
+REVIEWED = "455f06004a6f31fa920bc57075e494358a016e717d850d0a898eff714e8bf17a"
 
 
 def check_policy(text):
@@ -445,6 +448,110 @@ assert.throws(()=>market([['','50']]));
                            "Deduplicate reposts","With fewer than five","Hourly parity base",
                            "Unknown is not zero.","never take-home pay"):
                 self.assertIn(clause,doc)
+
+    def trial_csv(self, n=5, extra=()):
+        rows=[",".join(EXTENDED)]
+        for label,sent,reply in ([("Original","2026-04-17","2026-05-01")]*n +
+                                 [("Revised","2026-05-14","2026-05-29")]*n + list(extra)):
+            item=dict(schema=DATED,candidate_id="demo",vacancy_id=str(len(rows)),
+                      employer="Fictional",role="Editor",location="Remote",checked="2026-04-01",
+                      status="submitted" if sent else "submission uncertain",
+                      submitted_on=sent,reply_on=reply,document_version=label)
+            rows.append(",".join(item.get(k,"") for k in EXTENDED))
+        return "\n".join(rows)
+
+    def review(self, text, today="2026-05-30", comparable=True):
+        return trial_review(text,"demo","2026-05-01","Original","Revised",today,
+                            comparable=comparable)
+
+    def test_trial_filter_and_privacy(self):
+        extra=[("Original","2026-04-16",""),("Original","2026-04-30","2026-05-15"),
+               ("Revised","2026-05-01","2026-05-15"),("Revised","2026-05-15",""),
+               ("Original","2026-05-05",""),("Other","2026-05-04",""),
+               ("Revised","","")]
+        r=self.review(self.trial_csv(extra=extra))
+        self.assertEqual((r["excluded_sends"],r["uncertain"]),(4,1))
+        self.assertEqual((r["baseline"]["sends"],r["trial"]["sends"]),(6,6))
+        self.assertEqual(r["change_percentage_points"],-66.7)
+        self.assertEqual(r["state"],"descriptive_only")
+        for value in ("Original","Revised","Fictional","demo","Remote"):
+            self.assertNotIn(value,json.dumps(r))
+
+    def test_trial_observation_boundary(self):
+        text=self.trial_csv().replace("2026-05-29","2026-05-14")
+        r=self.review(text,"2026-05-27")
+        self.assertEqual(r["review_on_or_after"],"2026-05-28")
+        self.assertEqual(r["state"],"waiting")
+        self.assertIsNone(r["baseline"]["percent"])
+        self.assertIsNone(r["trial"]["percent"])
+        self.assertIsNone(r["change_percentage_points"])
+        self.assertEqual(self.review(text,"2026-05-28")["change_percentage_points"],0)
+
+    def test_trial_open_period(self):
+        text=self.trial_csv().replace("2026-05-14","2026-05-01").replace("2026-05-29","2026-05-01")
+        self.assertEqual(self.review(text,"2026-05-14")["state"],"waiting")
+        self.assertEqual(self.review(text,"2026-05-15")["state"],"descriptive_only")
+
+    def test_trial_blockers(self):
+        for text,expected in [(self.trial_csv(4),"small_sample"),
+                              (self.trial_csv().replace("Revised","Other"),"empty_group"),
+                              (self.trial_csv(extra=[("Revised","2026-05-02","")]),"missing_evidence")]:
+            r=self.review(text)
+            self.assertEqual(r["state"],expected)
+            self.assertIsNone(r["change_percentage_points"])
+        r=self.review(self.trial_csv(),comparable=False)
+        self.assertEqual(r["state"],"check_comparability")
+        self.assertIsNone(r["trial"]["percent"])
+        self.assertIsNone(r["change_percentage_points"])
+
+    def test_trial_validation(self):
+        text=self.trial_csv()
+        for invalid in [text.replace("Original","original"),",".join(HEADER),
+                        self.trial_csv(extra=[("Other","2026-04-01","2026-03-31")])]:
+            with self.assertRaises(ValueError):
+                self.review(invalid)
+        for start,label in [("2026-05-01","original"),("2026-05-01",""),
+                            ("2026-06-01","Revised"),("2026-02-29","Revised")]:
+            with self.assertRaises(ValueError):
+                trial_review(text,"demo",start,"Original",label,"2026-05-30")
+
+    def test_trial_cli(self):
+        import subprocess
+        with TemporaryDirectory() as tmp:
+            p=Path(tmp)/"sample.csv"
+            text=self.trial_csv().replace("2026-","2024-")
+            p.write_text(text,encoding="utf8")
+            cmd=[sys.executable,"-I",str(BASE/"dashboard.py"),str(p),"--candidate","demo",
+                 "--trial","2024-05-01","Original","Revised"]
+            for args,state in [([],"check_comparability"),(["--comparable"],"descriptive_only")]:
+                self.assertEqual(json.loads(subprocess.check_output(cmd+args))["state"],state)
+            self.assertEqual(p.read_text("utf8"),text)
+
+    def test_trial_editions(self):
+        for text in (DOC,build.standalone(*build.sources())):
+            for clause in ("23. Trial Review","Never choose records based on their outcomes",
+                           "Never substitute rolling groups for a labelled trial",
+                           "Do not automatically promote a CV version",
+                           "Never report a difference while any selected outcome is unknown"):
+                self.assertIn(clause,text)
+
+    def test_trial_demo(self):
+        import subprocess
+        page=(BASE/"docs/index.html").read_text("utf8")
+        js=page.split('<script id="trialDemo">')[1].split('</script>')[0]
+        fixture="""
+const assert=require('node:assert/strict'), elements={};
+const document={getElementById:id=>elements[id]??={selectedIndex:0,addEventListener(k,f){this.run=f}}};
+"""
+        checks="""
+for(const [i,label] of ['Wait until 28 May','Check one record','Small sample','Check comparability','+25.0 percentage points'].entries()){
+ elements.trialCase.selectedIndex=i;
+ elements.trialCase.run();
+ assert.equal(elements.trialResult.textContent,label);
+ assert.equal(elements.newTrial.textContent.includes('%'),i===4);
+}
+"""
+        subprocess.run(["node","-e",fixture+js+checks],check=True)
 
     def test_feedback_boundaries(self):
         from datetime import date, timedelta

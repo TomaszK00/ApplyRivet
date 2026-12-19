@@ -1,6 +1,6 @@
 """Offline aggregate report for one selected tracker. No network or file writes."""
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 import argparse
 import json
@@ -8,7 +8,7 @@ import sys
 
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-from records import DATED, EVENTS, day, require, validate_csv
+from records import DATED, EVENTS, day, identity, require, validate_csv
 
 
 def elapsed(start, finish):
@@ -71,6 +71,73 @@ def check_overlap(rows):
             require(all(r["url"] for r in group), "ambiguous vacancy")
 
 
+def trial_review(text, candidate, start, baseline, trial, as_of=None, *, comparable=False):
+    """Read only the selected trial. Never emit raw labels or other tracker details."""
+    today = date.today().isoformat() if as_of is None else as_of
+    day(today)
+    day(start)
+    identity(baseline)
+    identity(trial)
+    require(start <= today and type(comparable) is bool)
+    require(baseline.casefold() != trial.casefold())
+    rows = validate_csv(text, candidate, today)
+    check_overlap(rows)
+    require(bool(rows) and rows[0]["schema"] == DATED)
+    first = date.fromisoformat(start)
+    before = first - timedelta(days=14)
+    after = first + timedelta(days=14)
+    groups = {"baseline": [], "trial": []}
+    excluded = 0
+    latest = None
+    for row in rows:
+        if not row["submitted_on"]:
+            continue
+        sent = date.fromisoformat(row["submitted_on"])
+        if before <= sent < first:
+            group, expected = "baseline", baseline
+        elif first <= sent < after:
+            group, expected = "trial", trial
+        else:
+            excluded += 1
+            continue
+        label = row["document_version"]
+        if label != expected:
+            require(label.casefold() != expected.casefold())
+            excluded += 1
+            continue
+        groups[group].append(row)
+        latest = sent if latest is None else max(latest, sent)
+    review = max(after, latest + timedelta(days=14)) if latest else after
+    result = dict(as_of=today, trial_start=start, baseline_start=before.isoformat(),
+                  trial_end=(after - timedelta(days=1)).isoformat(),
+                  review_on_or_after=review.isoformat(), excluded_sends=excluded,
+                  uncertain=sum(r["status"] == "submission uncertain" for r in rows),
+                  change_percentage_points=None)
+    for key, entries in groups.items():
+        result[key] = dict(sends=len(entries), **rates(entries, today))
+    old, new = result["baseline"], result["trial"]
+    if today < review.isoformat():
+        state = "waiting"
+    elif not old["sends"] or not new["sends"]:
+        state = "empty_group"
+    elif old["unknown"] or new["unknown"]:
+        state = "missing_evidence"
+    elif min(old["eligible"], new["eligible"]) < 5:
+        state = "small_sample"
+    elif not comparable:
+        state = "check_comparability"
+    else:
+        state = "descriptive_only"
+        result["change_percentage_points"] = round(
+            100 * (new["replied_in_14_days"] / new["eligible"]
+                   - old["replied_in_14_days"] / old["eligible"]), 1)
+    if not comparable or state == "waiting":
+        for group in (old, new):
+            group["percent"] = None
+    result["state"] = state
+    return result
+
+
 def dashboard(text, candidate, as_of=None):
     today = date.today().isoformat() if as_of is None else as_of
     day(today)
@@ -104,10 +171,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tracker", type=Path)
     parser.add_argument("--candidate", required=True)
+    parser.add_argument("--trial", nargs=3, metavar=("START", "BEFORE", "AFTER"),
+                        help="Review a trial by ISO start date and two reserved CV labels")
+    parser.add_argument("--comparable", action="store_true",
+                        help="Confirm comparable groups for the selected trial")
     args = parser.parse_args()
     try:
         require(args.tracker.stat().st_size <= 5_000_000)
-        report = dashboard(args.tracker.read_bytes().decode("utf-8-sig"), args.candidate)
+        text = args.tracker.read_bytes().decode("utf-8-sig")
+        require(args.trial or not args.comparable)
+        if args.trial:
+            report = trial_review(text, args.candidate, *args.trial, comparable=args.comparable)
+        else:
+            report = dashboard(text, args.candidate)
     except (ValueError, OSError, OverflowError):
         parser.exit(1, "No report. Review candidate, schema, dates and possible duplicates privately.\n")
     print(json.dumps(report, indent=2))
