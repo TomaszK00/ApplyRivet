@@ -1,5 +1,11 @@
 # Changes
 
+## 4.0.0
+
+- Guided Start replaces the default menu with one question. Direct requests bypass onboarding. Say “Menu” for the original shortcuts.
+- Added a private, browser-based prompt chooser covering all 23 options and a no-CV starting point.
+- Retained the six guides, existing tracker formats, approval requirements and noncommercial terms. No record migration required.
+
 ## 3.9.0
 
 - Added option 23, Trial Review, with explicit CV labels, fixed dates, observation checks and a private decision card.

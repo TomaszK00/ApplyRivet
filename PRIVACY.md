@@ -2,6 +2,10 @@
 
 ApplyRivet is a set of instructions. The standalone skill has no server, analytics or background process of its own. Your assistant, storage provider, job sites and connected services may process or retain data according to their own policies. Instructions cannot enforce isolation inside a host.
 
+## Guided Start on the website
+
+The chooser uses fixed prompts and does not request personal details. It does not save selections to web storage or send them to an assistant. The Copy prompt button writes the visible prompt to your device clipboard only when pressed. If clipboard access is unavailable, copy the text manually. Your device may retain clipboard history.
+
 ## Before starting
 
 Use a fresh conversation for each person. Provide only necessary facts. Remove home addresses, personal identifiers and confidential details. A fictional example is enough to try the workflow. Select a saved profile only when you want to reuse it.
