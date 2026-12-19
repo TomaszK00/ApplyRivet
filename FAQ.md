@@ -10,7 +10,7 @@ No. It links facts to possible roles and practical experiments. Evidence strengt
 
 ### Can I use ApplyRivet to find paid work?
 
-Yes. Individuals may use ApplyRivet for their own personal noncommercial job search. Every organisation, including schools, charities and public bodies, and all commercial users need separate written permission. Request it via [GitHub Discussions](https://github.com/TomaszK00/ApplyRivet/discussions) without sharing confidential details. See the [licence](LICENSE).
+Yes. Individuals may use ApplyRivet for their own personal noncommercial job search. Individuals may help family, friends or acquaintances for free with their permission. Individuals may share free copies with other individuals under the full licence. Shared modifications must be clearly unofficial, use a distinct name and avoid the original logo as branding. The name ApplyRivet may identify the source. Every organisation, including schools, charities and public bodies, and all commercial users need separate written permission. Request it via [GitHub Discussions](https://github.com/TomaszK00/ApplyRivet/discussions) without sharing confidential details. See the [licence](LICENSE).
 
 ### Does the website process my CV?
 
@@ -26,7 +26,7 @@ Choose modular for hosts supporting folders. Otherwise choose standalone. Both s
 
 ### Can I keep my 3.1.0 tracker?
 
-Yes. Release 4.1.1 reads basic 3.1.0 trackers and adds an optional dated CSV. Keep your files private.
+Yes. Release 4.1.2 reads basic 3.1.0 trackers and adds an optional dated CSV. Keep your files private.
 
 ### Why are some sent applications missing from the response rate?
 
