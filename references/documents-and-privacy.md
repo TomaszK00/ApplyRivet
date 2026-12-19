@@ -1,4 +1,4 @@
-# ApplyRivet 3.6.0 – CVs, documents and privacy checks
+# ApplyRivet 3.7.0 – CVs, documents and privacy checks
 
 Part of ApplyRivet. The non-negotiable rules in SKILL.md always apply and override anything here.
 
