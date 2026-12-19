@@ -1,5 +1,13 @@
 # Changes
 
+## 4.1.0
+
+- Check every reachable commit since 4.0, including intermediate files and identities. Extend private data detection.
+- Require a fresh preview and approval for email and recruiter messages. Test policy changes independently of the review digest.
+- Preserve optional pay and commute fallback bands and per-search seen records. Keep older imports working.
+- Validate public vacancy URL syntax and retain supported job IDs. Score explicitly trainable gaps separately from mandatory failures.
+- Fix Trial Review navigation, recommend modular installs and correct the 3.0.1 history.
+
 ## 4.0.0
 
 - Guided Start replaces the default menu with one question. Direct requests bypass onboarding. Say “Menu” for the original shortcuts.
@@ -48,6 +56,10 @@
 
 ## 3.1.0
 
+- Reject invalid ratings and add regression checks for policy changes on pushes and pull requests.
+- Base match labels on the lower bound of the fit interval and explain withheld ratings.
+- Split SKILL.md into a short core file with the safety rules and menu, plus five reference files loaded only when needed.
+- Show a five-option main menu with the rest under More options. Every option still works by number or phrase.
 - Build modular and standalone editions from the same reviewed instructions. Ship blank examples separately.
 - Validate private records locally, reject unsafe CSV cells and reset imported consent. Migrate 3.0.x on a copy.
 - Reject invalid compensation and travel measurements. Expand model evaluation cases.
@@ -55,13 +67,9 @@
 
 ## 3.0.1
 
-- Show a five-option main menu with the rest under More options. Every option still works by number or phrase.
 - Require a new preview and explicit approval for each disclosure.
 - Exclude failed essential duties before scoring. Define partial matches per preference.
 - Add pay basis, search ID, last successful scan time, CSV version and location.
-- Split SKILL.md into a short core file with the safety rules and menu, plus five reference files loaded only when needed.
-- Base match labels on the lower bound of the fit interval and explain withheld ratings.
-- Reject invalid ratings and add regression checks for policy changes on pushes and pull requests.
 - Surface the safety rules and use the project icon in the README.
 
 ## 3.0.0
