@@ -1,4 +1,4 @@
-# <img src="logo.png" alt="" width="48"> ApplyRivet 4.1.0
+# <img src="logo.png" alt="" width="48"> ApplyRivet 4.1.1
 
 [![Checks](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/TomaszK00/ApplyRivet)](https://github.com/TomaszK00/ApplyRivet/releases/latest) [![Licence](https://img.shields.io/badge/licence-noncommercial-205866)](LICENSE) [![Sponsor](https://img.shields.io/badge/Sponsor-ApplyRivet-c74683)](https://github.com/sponsors/TomaszK00)
 
@@ -16,15 +16,15 @@ A skill is a set of instructions for your AI assistant. Choose **one** way to lo
 
 **If you use a regular chat or are unsure**
 
-1. [Download the standalone Markdown file (.md)](https://github.com/TomaszK00/ApplyRivet/releases/download/v4.1.0/ApplyRivet-4.1.0-standalone.md). No ZIP or extraction needed.
-2. Start a new chat in your AI app. Use the attachment button (often **+** or a paperclip) to add **`ApplyRivet-4.1.0-standalone.md`**. If attachments are unavailable, open it in a text editor and paste the entire text above the message below. If it does not fit, use a file or the modular option.
+1. [Download the standalone Markdown file (.md)](https://github.com/TomaszK00/ApplyRivet/releases/download/v4.1.1/ApplyRivet-4.1.1-standalone.md). No ZIP or extraction needed.
+2. Start a new chat in your AI app. Use the attachment button (often **+** or a paperclip) to add **`ApplyRivet-4.1.1-standalone.md`**. If attachments are unavailable, open it in a text editor and paste the entire text above the message below. If it does not fit, use a file or the modular option.
 3. Copy this message into the same chat and send it.
 
 ```text
 Use ApplyRivet for this chat. Tell me which version you can read and show the main menu in my language. If you cannot read the instructions, tell me what is missing. Do not search, send or save anything.
 ```
 
-Look for **4.1.0**, five tasks and **6. More options**. Then type **Guide me**. This loads instructions for that conversation only. A menu does not confirm access to websites or accounts.
+Look for **4.1.1**, five tasks and **6. More options**. Then type **Guide me**. This loads instructions for that conversation only. A menu does not confirm access to websites or accounts.
 
 ### Visual guide
 
@@ -36,7 +36,7 @@ These illustrations show the general steps. Your AI app may look different.
 
 **If your AI app supports importing skills (recommended)**
 
-[Download the modular ZIP](https://github.com/TomaszK00/ApplyRivet/releases/download/v4.1.0/ApplyRivet-4.1.0-modular.zip). Open your app’s skills settings. If it accepts ZIP imports, select the downloaded ZIP as it is. If it asks for a folder, extract the ZIP and copy the **whole `applyrivet` folder** into the configured skills directory. Keep `SKILL.md`, `references/` and `LICENSE` together. Enable ApplyRivet, select it in a new chat and send the same test message above.
+[Download the modular ZIP](https://github.com/TomaszK00/ApplyRivet/releases/download/v4.1.1/ApplyRivet-4.1.1-modular.zip). Open your app’s skills settings. If it accepts ZIP imports, select the downloaded ZIP as it is. If it asks for a folder, extract the ZIP and copy the **whole `applyrivet` folder** into the configured skills directory. Keep `SKILL.md`, `references/` and `LICENSE` together. Enable ApplyRivet, select it in a new chat and send the same test message above.
 
 [Modular source file](SKILL.md) · [References](references) · [48-second demo](demo.mp4) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md) · [Noncommercial licence](LICENSE)
 
@@ -166,7 +166,7 @@ GitHub Actions runs the suite on pushes and pull requests. Maintainers can run `
 
 ## Use and support
 
-Personal job searches, including applications for paid employment, are allowed. Commercial use requires separate permission. Read the [full terms](LICENSE). Use the Sponsor button to support development.
+License 1.1 permits personal noncommercial use by individuals on their own behalf, including applying for paid employment. All organisational use (including schools, charities and public employment services) and commercial use require separate written permission. [Request permission in GitHub Discussions](https://github.com/TomaszK00/ApplyRivet/discussions); do not post confidential details. Sponsorship is voluntary and does not grant further licensing rights. Read the [full terms](LICENSE). Earlier releases retain their original licence. External contributions to project materials are not currently accepted; feedback and fictional bug reports are welcome.
 
 ## Community
 
