@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Job Change Calculator | ApplyRivet 3.4.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#071d33;font:16px/1.5 Arial,sans-serif;--mint:#3df1ce;--teal:#006753}
+header,aside{background:#071d33;color:white}main,.wrap{width:min(1160px,92%);margin:auto}header{padding:22px 0 42px}
+nav,.tools,.row,.pair{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav{border-bottom:1px solid #ffffff38;padding-bottom:18px}a{color:inherit;text-underline-offset:4px}nav a{font-weight:bold;font-size:22px;text-decoration:none;letter-spacing:-1px}
+.label{font:600 12px/1.4 monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal)}header .label,aside .label{color:var(--mint)}
+h1,h2,p{margin:0}h1,h2{letter-spacing:-.045em;line-height:1.08}h1{font-size:clamp(36px,5vw,64px);margin:35px 0 14px}em{font-family:Georgia,serif;color:var(--mint);font-weight:normal}
+header p{font-size:18px;max-width:735px;color:#c8d9e4}.tools{padding:24px 0}.pair{justify-content:start;margin:14px 0}
+button,input{color:inherit;font:inherit;border:1px solid #a6b6b9;border-radius:7px;background:white;padding:10px 12px;min-width:0}
+button{cursor:pointer;font-weight:bold}button:hover{background:#d9f7ed}.primary{background:var(--mint);color:#071d33;border-color:var(--mint)}
+:focus-visible{outline:3px solid #ca7400;outline-offset:3px}input{width:100%;text-align:right;font-variant-numeric:tabular-nums}
+main{padding-bottom:45px}.layout{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:start}
+section,aside{border-radius:18px;padding:26px;min-width:0}section{border:1px solid #d9e0de;background:white}
+h2{font-size:30px;margin:8px 0 13px}.note{font-size:14px;color:#465c66}.field{display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:9px;align-items:center;margin:9px 0}
+.field span{font-size:15px;line-height:1.27}.field b{text-align:right}.head{border-bottom:1px solid #d9e0de;padding:14px 0 10px;margin:0 0 10px}
+aside{position:sticky;top:12px}aside .note{color:#bed1de;margin-top:15px}aside h2{font-size:27px}
+#minimum{font-size:clamp(30px,3.4vw,43px);font-weight:bold;letter-spacing:-.04em;color:var(--mint);line-height:1.2;margin:8px 0;overflow-wrap:anywhere}
+.row{border-bottom:1px solid #ffffff29;padding:9px 0;font-size:15px}.row b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#verdict{border-left:3px solid #ffcc47;padding-left:13px;margin:18px 0}#summary{margin:24px 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:12px 6px;border-bottom:1px solid #d9e0de;overflow-wrap:anywhere}th:first-child{text-align:left}tbody th{font-weight:normal}
+tr.focus{background:#dcf5ec;font-weight:bold}details{margin:20px 0}summary{cursor:pointer;font-weight:bold}details p{margin:10px 0}
+#bands{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}#bandInputs .field{grid-template-columns:1fr 2fr 2fr}
+#bandResult{margin:18px 0;color:var(--teal);font-weight:bold}#state{font-size:14px;color:var(--teal);font-weight:bold}
+@media(max-width:910px){.layout,#bands{grid-template-columns:1fr}aside{position:static}section,aside{padding:20px}}
+@media(max-width:560px){.field{grid-template-columns:1.25fr 1fr 1fr;gap:6px}.field span,.field b{font-size:13px}.field input{padding:10px 5px}
+section,aside{padding:15px}.pair{gap:7px}button{padding:10px;font-size:14px}header p{font-size:16px}#summary{padding:12px}
+table{font-size:13px;table-layout:fixed}th,td{padding:11px 2px}th:first-child{width:32%}nav .label{font-size:10px}h2{font-size:25px}}
+</style></head>
+<body><header><div class="wrap">
+<nav><a href="https://tomaszk00.github.io/ApplyRivet/">← ApplyRivet</a><span class="label">3.4.0 / Job change</span></nav>
+<h1>Is the move <em>worth it?</em></h1>
+<p>Compare two jobs on pay, time and travel. Find the base salary that would match both your annual package after costs and the value of each hour you commit.</p>
+</div></header><main>
+<noscript>Enable JavaScript to calculate locally.</noscript>
+<div class="tools"><div class="pair"><button id="example" class="primary">Try a fictional example</button><button id="clear">Clear all</button><a href="#bands">Salary ranges</a></div><span id="state"></span></div>
+<div class="layout">
+<section><div class="label">01 / Your comparison</div><h2>Two jobs, one currency</h2>
+<p class="note">Use annual gross amounts in the same currency. Leave unknowns blank. Use up to two decimals without thousands separators.</p>
+<div class="pair"><button id="same">Copy A into blank B fields</button><button id="zeros">Set unused extras to 0</button></div>
+<p class="note">The second button confirms blank cash extras, pension, benefits, costs and unpaid hours are zero. Never use it for unknown amounts.</p>
+<div id="inputs"></div>
+<details><summary>How to enter time and retirement benefits</summary>
+<p>Weekly paid hours × paid weeks includes paid days off. Enter paid time off in hours, including paid holidays once. Use actual travel days after leave and remote work. For irregular schedules use annual paid hours divided by paid weeks.</p>
+<p>The percentage applies to the entire base. For fixed employer contributions, enter the amount and use 0 for the rate. Exclude employee deductions and never count the same pension twice. For capped or qualifying earnings check the scheme separately before relying on parity figures.</p></details>
+<button id="compare" class="primary">See comparison ↓</button></section>
+<aside id="results" tabindex="-1" aria-live="polite" aria-atomic="true">
+<div class="label">02 / Job B versus job A</div><h2>What would Job B need to pay?</h2>
+<p id="problem"></p><div id="answer" hidden><div id="minimum"></div>
+<p class="note">Minimum annual base to match both measures, rounded up to 0.01 currency units.</p>
+<p id="verdict"></p><div id="changes"></div>
+<p class="note">Recurring comparison only. Bonuses and one-time amounts are separate. Gross pay less expenses is a planning estimate, never take-home pay.</p></div>
+</aside></div>
+<section id="summary" hidden><div class="label">03 / The breakdown</div><h2>Where the difference comes from</h2>
+<table aria-label="Annual compensation and hours"><thead><tr><th>Measure</th><th>Job A</th><th>Job B</th><th>Change</th></tr></thead><tbody id="breakdown"></tbody></table>
+<p class="note">Change means B minus A, calculated before rounding. Pension and benefits are separate from cash. The bonus scenario excludes joining amounts. The first year excludes uncertain bonuses.</p></section>
+<details><summary>See formulas and limitations</summary>
+<p>Recurring value = base + other guaranteed cash + employer pension + valued benefits − recurring costs. Travel cost equals actual commute days × round-trip cost. Exclude travel from other costs.</p>
+<p>Committed hours = paid hours − included paid time off + extra required unpaid hours + travel hours. Divide recurring value by committed hours for effective hourly value.</p>
+<p>Subtract B’s fixed net additions from A’s annual value or A’s hourly value × B’s committed hours. Divide each result by 1 + B’s full-base pension rate as a fraction. Take the larger nonnegative result to match both. Assumes fixed additions, costs and hours stay constant. Excludes tax, exchange rates and variable pension thresholds.</p></details>
+<section id="bands"><div><div class="label">Optional / Salary Intelligence</div><h2>Check advertised pay</h2>
+<p>Enter up to six distinct comparable vacancies. Use closed annual gross base ranges in the same market, currency, hours and role scope. Repeat a fixed salary in both boxes. Exclude reposts, total packages and open-ended ranges.</p>
+<p id="bandResult" aria-live="polite"></p>
+<p class="note">This summarises your sample. Ask ApplyRivet option 10 to research dated sources. This page does not look up salaries.</p></div><div id="bandInputs"></div></section>
+<p class="note" style="margin-top:22px">Runs in this tab without analytics, uploads or app storage. Use Clear all on shared devices. Browser extensions and autofill are outside the calculator’s control. <a href="https://github.com/TomaszK00/ApplyRivet/releases/tag/v3.4.0">Download an offline copy</a>.</p>
+</main>
+<script id="math">
+// Integer arithmetic in cents, basis points and 1/30000 hours.
+const groups=[
+ ['Annual pay and benefits',[
+  ['base','Gross base salary'],['cash','Other guaranteed cash'],['rate','Employer pension (% of full base)'],['fixed','Fixed employer pension'],['benefits','Valued benefits']]],
+ ['Working time',[
+  ['hours','Paid hours per week'],['weeks','Paid weeks per year'],['leave','Paid time off (hours/year)'],['extra','Extra unpaid hours/year']]],
+ ['Travel and costs',[
+  ['days','Commute days/year'],['minutes','Round-trip minutes/day'],['fare','Round-trip cost/day'],['other','Other recurring costs/year']]],
+ ['Separate scenarios',[
+  ['bonus','Possible annual bonus'],['joining','Guaranteed joining cash'],['switching','One-time costs']]]
+];
+const fields=groups.flatMap(g=>g[1]);
+function units(value){
+ const text=String(value).trim().replace(',','.');
+ if(!/^\d{1,10}(?:\.\d{1,2})?$/.test(text))throw Error('Use nonnegative numbers with up to two decimals.');
+ const [whole,part='']=text.split('.');
+ return BigInt(whole)*100n+BigInt(part.padEnd(2,'0'));
+}
+function job(raw){
+ const x=Object.fromEntries(fields.map(([key])=>[key,units(raw[key])]));
+ if(x.hours>16800n||x.weeks>5300n||x.hours===0n||x.weeks===0n)throw Error('Check weekly hours and paid weeks.');
+ if(x.days%100n||x.days>36600n||x.days>x.weeks*7n||x.minutes>144000n)throw Error('Check commute days and minutes.');
+ if(x.rate>10000n)throw Error('Use a full-base pension rate between 0 and 100%.');
+ const work=x.hours*x.weeks*3n-x.leave*300n;
+ const travel=x.days/100n*x.minutes*5n;
+ const time=work+travel+x.extra*300n;
+ if(work<=0n||time>8784n*30000n)throw Error('Check paid hours, leave and committed time.');
+ const cash=(x.base+x.cash)*10000n;
+ const pension=x.fixed*10000n+x.base*x.rate;
+ const pack=cash+pension+x.benefits*10000n;
+ const costs=(x.days/100n*x.fare+x.other)*10000n;
+ const value=pack-costs;
+ return {base:x.base,rate:x.rate,cash,pension,pack,costs,value,work,travel,time,
+  first:value+(x.joining-x.switching)*10000n,upside:value+x.bonus*10000n};
+}
+function parity(a,b){
+ const scale=10000n+b.rate;
+ const fixed=b.value-b.base*scale;
+ const ceil=(n,d)=>n<=0n?0n:(n+d-1n)/d;
+ const annual=ceil(a.value-fixed,scale);
+ const hourly=ceil(a.value*b.time-fixed*a.time,scale*a.time);
+ return {annual,hourly,both:annual>hourly?annual:hourly};
+}
+function market(rows){
+ const valid=[];
+ for(const [l,h] of rows){
+  if(l.trim()===''&&h.trim()==='')continue;
+  const low=units(l),high=units(h);
+  if(low>high)throw Error('Each minimum must be at or below its maximum.');
+  valid.push([low,high]);
+ }
+ const n=valid.length;
+ if(n<5)return {n};
+ const median=i=>{
+  const a=valid.map(row=>row[i]).sort((x,y)=>x<y?-1:x>y?1:0);
+  return Number(a[Math.floor((n-1)/2)]+a[Math.floor(n/2)])/200;
+ };
+ return {n,low:median(0),high:median(1)};
+}
+</script>
+<script>
+const el=id=>document.getElementById(id);
+const fmt=new Intl.NumberFormat('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+const show=v=>fmt.format(v);
+const delta=v=>(v>0?'+':'')+show(v);
+function field(parent,key,label,left,right){
+ const row=document.createElement('div');
+ row.className='field';
+ const title=document.createElement('span');
+ title.textContent=label;
+ row.append(title);
+ for(const prefix of [left,right]){
+  const input=document.createElement('input');
+  input.type='text';input.inputMode='decimal';input.autocomplete='off';input.spellcheck=false;
+  input.id=prefix+key;
+  input.setAttribute('aria-label',prefix+' '+label);
+  row.append(input);
+ }
+ parent.append(row);
+}
+for(const [heading,list] of groups){
+ const head=document.createElement('div');
+ head.className='field head';head.innerHTML='<strong>'+heading+'</strong><b>Job A</b><b>Job B</b>';
+ el('inputs').append(head);
+ for(const [key,label] of list)field(el('inputs'),key,label,'A','B');
+}
+el('bandInputs').innerHTML='<div class="field head"><b>Ad</b><b>Minimum</b><b>Maximum</b></div>';
+for(let i=1;i<=6;i++)field(el('bandInputs'),i,'#'+i,'Low','High');
+const money=k=>j=>Number(j[k])/1e6;
+const hours=k=>j=>Number(j[k])/30000;
+const hourly=j=>Number(j.value)*.03/Number(j.time);
+const measures=[
+ ['Guaranteed cash',money('cash')],['Employer pension',money('pension')],['Package before costs',money('pack')],['Recurring costs',money('costs')],
+ ['Recurring value',money('value')],['Worked hours',hours('work')],['Travel hours',hours('travel')],['Committed hours',hours('time')],
+ ['Value per hour',hourly],['First-year value',money('first')],['With possible bonus',money('upside')]
+];
+function read(prefix){
+ const raw={};
+ for(const [key,label] of fields){
+  const input=el(prefix+key);
+  try{units(input.value)}catch(e){throw Error('Job '+prefix+' · '+label+'. '+e.message)}
+  raw[key]=input.value;
+ }
+ try{return job(raw)}catch(e){throw Error('Job '+prefix+' · '+e.message)}
+}
+function update(){
+ el('answer').hidden=el('summary').hidden=true;
+ el('problem').hidden=false;
+ const inputs=[...el('inputs').querySelectorAll('input')];
+ const missing=inputs.filter(i=>!i.value.trim()).length;
+ if(missing){el('problem').textContent=missing===inputs.length?'Enter both sets of figures or try the fictional example.':missing+' fields left. Use 0 only for confirmed absences.';return}
+ try{
+  const a=read('A'),b=read('B'),p=parity(a,b);
+  el('minimum').textContent=show(Number(p.both)/100);
+  const win=b.base>=p.annual,fast=b.base>=p.hourly;
+  el('verdict').textContent=win&&fast?'Job B matches or exceeds both measures.':win?'Job B matches annual value but falls short per hour.':fast?'Job B matches hourly value but falls short over the year.':'Job B falls short on both measures.';
+  el('changes').replaceChildren();
+  for(const [title,v] of [['Annual parity base',show(Number(p.annual)/100)],['Hourly parity base',show(Number(p.hourly)/100)],['Base above / below target',delta(Number(b.base-p.both)/100)],['Recurring value change',delta(Number(b.value-a.value)/1e6)],['Committed hours change',delta(Number(b.time-a.time)/30000)],['Change per hour',delta(hourly(b)-hourly(a))]]){
+   const row=document.createElement('div');row.className='row';row.innerHTML='<span>'+title+'</span><b>'+v+'</b>';el('changes').append(row);
+  }
+  el('breakdown').replaceChildren();
+  for(const [name,fn] of measures){
+   const row=document.createElement('tr');
+   if(name==='Recurring value'||name==='Value per hour')row.className='focus';
+   row.innerHTML='<th scope="row">'+name+'</th><td>'+show(fn(a))+'</td><td>'+show(fn(b))+'</td><td>'+delta(fn(b)-fn(a))+'</td>';
+   el('breakdown').append(row);
+  }
+  el('problem').hidden=true;el('answer').hidden=el('summary').hidden=false;
+ }catch(e){el('problem').textContent=e.message}
+}
+function updateBands(){
+ try{
+  const stats=market(Array.from({length:6},(_,i)=>[el('Low'+(i+1)).value,el('High'+(i+1)).value]));
+  el('bandResult').textContent=stats.n<5?stats.n+' complete bands. Enter at least five comparable ads for medians.':'Median endpoints across '+stats.n+' ads · '+show(stats.low)+' to '+show(stats.high);
+ }catch(e){el('bandResult').textContent='Check both endpoints. '+e.message}
+}
+function clearAll(){
+ document.querySelectorAll('input').forEach(i=>i.value='');
+ el('breakdown').replaceChildren();el('changes').replaceChildren();
+ el('minimum').textContent=el('verdict').textContent='';
+ el('state').textContent='Local calculation · No saved entries';
+ update();updateBands();
+}
+el('clear').onclick=clearAll;
+el('same').onclick=()=>{
+ for(const [key] of fields)if(!el('B'+key).value.trim())el('B'+key).value=el('A'+key).value;
+ el('state').textContent='Copied blank fields · Verify Job B';update();
+};
+el('zeros').onclick=()=>{
+ for(const prefix of ['A','B']){
+  for(const key of ['cash','rate','fixed','benefits','extra','fare','other','bonus','joining','switching']){
+   if(!el(prefix+key).value.trim())el(prefix+key).value='0';
+  }
+ }
+ el('state').textContent='Blank extras set to 0 · Check assumptions';update();
+};
+el('example').onclick=()=>{
+ const sample=[[40000,0,5,0,400,40,50,200,0,160,30,5,200,1000,0,0],[44000,0,4,0,600,40,50,160,20,200,75,9,300,2500,1000,400]];
+ ['A','B'].forEach((p,j)=>fields.forEach(([k],i)=>el(p+k).value=sample[j][i]));
+ el('state').textContent='Fictional jobs · Market inputs kept separate';update();
+};
+el('inputs').oninput=()=>{el('state').textContent='Edited comparison · Local only';update()};
+el('bandInputs').oninput=updateBands;
+el('compare').onclick=()=>{update();el('results').focus();el('results').scrollIntoView({block:'start'})};
+window.addEventListener('pagehide',clearAll);
+window.addEventListener('pageshow',clearAll);
+clearAll();
+</script></body></html>
