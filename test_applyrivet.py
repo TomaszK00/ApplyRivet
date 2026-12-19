@@ -838,7 +838,7 @@ for(const [key,level,title,source] of [['fee','stop','High concern','E6'],['agen
         self.assertIsNotNone(policy)
         directives = dict((words[0], words[1:]) for part in policy[1].split(";")
                           if (words := part.split()))
-        self.assertEqual(set(directives["img-src"]), {"'self'", "data:"})
+        self.assertEqual(set(directives["img-src"]), {"'self'", "data:", localize.COUNTER_URL})
         images = re.findall(r'<img class="setup-visual" src="([^"]+)"', page)
         self.assertEqual(images, [f"setup-{i}.png" for i in range(1,4)])
         for name in images:
@@ -848,6 +848,44 @@ for(const [key,level,title,source] of [['fee','stop','High concern','E6'],['agen
             self.assertGreater(int.from_bytes(payload[16:20],"big"),0)
             self.assertGreater(int.from_bytes(payload[20:24],"big"),0)
         self.assertIn("Optional templates ↓</a> are for private records.",page)
+
+    def test_shared_counter_privacy(self):
+        from html.parser import HTMLParser
+        from urllib.parse import urlsplit, parse_qs
+        class Audit(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.badges = []
+                self.external = []
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if tag == "img" and attrs.get("id") == "visitCounter":
+                    self.badges.append(attrs)
+                if attrs.get("src", "").startswith(("https://", "http://", "//")):
+                    self.external.append(attrs["src"])
+        for lang in localize.LANGUAGES:
+            with self.subTest(language=lang):
+                path = "index.html" if lang == "en" else lang+".html"
+                page = (BASE/"docs"/path).read_text("utf8")
+                audit = Audit()
+                audit.feed(page)
+                self.assertEqual(len(audit.badges), 1)
+                badge = audit.badges[0]
+                url = urlsplit(badge["src"])
+                self.assertEqual(url._replace(query="").geturl(), localize.COUNTER_URL)
+                self.assertEqual(parse_qs(url.query), {"label":["Page views"],"color":["006654"]})
+                self.assertEqual(audit.external,[badge["src"]])
+                self.assertEqual(badge["referrerpolicy"], "no-referrer")
+                self.assertEqual(badge["loading"], "eager")
+                self.assertIn('<meta name="referrer" content="no-referrer">',page)
+                self.assertIn("img-src 'self' data: "+localize.COUNTER_URL+";",page)
+                self.assertIn(localize.counter_markup(lang),page)
+                self.assertIn(localize.sponsor_markup(lang),page)
+                self.assertEqual(page.count('id="support"'),1)
+                self.assertIn("https://hits.sh/privacy/",page)
+        calculator = (BASE/"docs/calculator.html").read_text("utf8")
+        self.assertNotIn("hits.sh",calculator)
+        self.assertIn("connect-src 'none'",calculator)
 
     def test_setup_images_browser(self):
         """Load the real HTML with CSP active in a headless Chromium browser."""
@@ -868,7 +906,8 @@ for(const [key,level,title,source] of [['fee','stop','High concern','E6'],['agen
             probe = """<script>
 window.addEventListener('load', () => {
  const images = [...document.querySelectorAll('img.setup-visual, .visuals img')];
- let ok = images.length === 3 && images.every(img =>
+ const counter = document.getElementById('visitCounter');
+ let ok = counter.complete && counter.naturalWidth > 0 && images.length === 3 && images.every(img =>
    img.complete && img.naturalWidth > 0 && img.naturalHeight > 0);
  if (document.body.classList.contains('localized')) {
    const task = document.getElementById('task');
@@ -884,6 +923,9 @@ window.addEventListener('load', () => {
             for name in pages:
                 path = root/"docs"/name
                 page = path.read_text("utf8")
+                # Never inflate the real counter during CI; load a local fixture
+                # under the same CSP and test the original URL separately.
+                page = re.sub(r'src="'+re.escape(localize.COUNTER_URL)+r'[^"]*"', 'src="setup-1.png"', page)
                 path.write_text(page.replace("</body>",probe+"</body>"),encoding="utf8")
             handler = functools.partial(SimpleHTTPRequestHandler,directory=str(root))
             with ThreadingHTTPServer(("127.0.0.1",0),handler) as server:

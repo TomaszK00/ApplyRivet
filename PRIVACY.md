@@ -6,6 +6,10 @@ ApplyRivet is a set of instructions. The standalone skill has no server, analyti
 
 The chooser uses fixed prompts and does not request personal details. It does not save selections to web storage or send them to an assistant. The Copy prompt button writes the visible prompt to your device clipboard only when pressed. If clipboard access is unavailable, copy the text manually. Your device may retain clipboard history.
 
+## Website page-view counter
+
+The seven public landing pages request one shared SVG badge from [Hits.sh](https://hits.sh/privacy/). The request uses a fixed public project identifier and suppresses the referrer. The provider receives an ordinary HTTPS image request; according to its policy it does not track IP addresses, use cookies or collect user-agent strings for the counter. The badge is not a unique-visitor measure: reloads, bots, caching and blocking can affect it. No CV, salary, prompt, search criteria or application records are sent to the counter. The packaged and online calculator remain network-free apart from ordinary hosting requests when opened online.
+
 ## Before starting
 
 Use a fresh conversation for each person. Provide only necessary facts. Remove home addresses, personal identifiers and confidential details. A fictional example is enough to try the workflow. Select a saved profile only when you want to reuse it.

@@ -273,6 +273,43 @@ def language_nav(current):
         links.append(f'<a href="{target}" lang="{code}" hreflang="{code}"{selected}>{escape(name)}</a>')
     return '<div class="language-nav" role="navigation" aria-label="'+LANG_LABELS[current]+'">'+''.join(links)+'</div>'
 
+# A single public badge key for all seven landing pages. The offline calculator
+# deliberately stays network-free. No visitor-specific value is part of the URL.
+COUNTER_URL = "https://hits.sh/tomaszk00.github.io/ApplyRivet.svg"
+COUNTER_PRIVACY = "https://hits.sh/privacy/"
+COUNTER_TEXT = {
+    "en": ("Page views", "Shared approximate view count across all language pages; not unique visitors. Hits.sh provides the badge without cookies or IP tracking, according to its policy."),
+    "pl": ("Wyświetlenia strony", "Wspólna, przybliżona liczba wyświetleń wszystkich wersji językowych, nie unikalnych osób. Licznik Hits.sh według polityki dostawcy nie używa cookies ani nie śledzi adresów IP."),
+    "es": ("Visitas a la página", "Recuento aproximado compartido entre todos los idiomas; no mide visitantes únicos. Según su política, Hits.sh no usa cookies ni rastrea direcciones IP."),
+    "de": ("Seitenaufrufe", "Ungefähre gemeinsame Aufrufzahl aller Sprachversionen; keine eindeutigen Besucher. Laut Richtlinie verwendet Hits.sh keine Cookies und verfolgt keine IP-Adressen."),
+    "fr": ("Pages vues", "Total approximatif commun à toutes les langues, pas de visiteurs uniques. Selon sa politique, Hits.sh n'utilise pas de cookies et ne suit pas les adresses IP."),
+    "pt": ("Visualizações da página", "Contagem aproximada compartilhada entre todos os idiomas; não mede visitantes únicos. Segundo sua política, Hits.sh não usa cookies nem rastreia endereços IP."),
+    "it": ("Visualizzazioni della pagina", "Conteggio approssimativo condiviso tra tutte le lingue, non dei visitatori unici. Secondo la sua informativa, Hits.sh non usa cookie né traccia indirizzi IP."),
+}
+
+def counter_markup(lang):
+    label, note = COUNTER_TEXT[lang]
+    return (f'<div class="visit-counter"><img src="{COUNTER_URL}?label=Page%20views&amp;color=006654" '
+            f'alt="{escape(label)} (Hits.sh)" referrerpolicy="no-referrer" loading="eager" id="visitCounter">'
+            f'<p>{escape(note)} <a href="{COUNTER_PRIVACY}" rel="noreferrer">Hits.sh – Privacy</a></p></div>')
+
+SPONSOR_URL = "https://github.com/sponsors/TomaszK00"
+SPONSOR_TEXT = {
+    "en": ("Support ApplyRivet", "If ApplyRivet helps you, you can voluntarily support its ongoing development, testing, documentation and translations. Sponsorship is not required to use the skill for personal, noncommercial job searches. You can also help by sharing feedback or reporting issues.", "Sponsor on GitHub"),
+    "pl": ("Wesprzyj ApplyRivet", "Jeśli ApplyRivet Ci pomaga, możesz dobrowolnie wesprzeć jego rozwój, testy, dokumentację i tłumaczenia. Wsparcie finansowe nie jest wymagane do korzystania ze skilla w osobistych, niekomercyjnych poszukiwaniach pracy. Możesz też pomóc, dzieląc się opinią lub zgłaszając błędy.", "Wesprzyj na GitHub"),
+    "es": ("Apoya ApplyRivet", "Si ApplyRivet te resulta útil, puedes apoyar voluntariamente su desarrollo, pruebas, documentación y traducciones. No es necesario patrocinar para usar la habilidad en búsquedas de empleo personales y no comerciales. También puedes compartir comentarios o informar de errores.", "Patrocina en GitHub"),
+    "de": ("ApplyRivet unterstützen", "Wenn dir ApplyRivet hilft, kannst du freiwillig die Entwicklung, Tests, Dokumentation und Übersetzungen unterstützen. Für die persönliche, nichtkommerzielle Jobsuche ist kein Sponsoring erforderlich. Auch Feedback und Fehlermeldungen helfen.", "Auf GitHub unterstützen"),
+    "fr": ("Soutenir ApplyRivet", "Si ApplyRivet vous aide, vous pouvez soutenir volontairement son développement, ses tests, sa documentation et ses traductions. Aucun don n'est nécessaire pour utiliser le skill dans une recherche d'emploi personnelle et non commerciale. Vos avis et signalements sont également utiles.", "Soutenir sur GitHub"),
+    "pt": ("Apoie o ApplyRivet", "Se o ApplyRivet ajuda você, pode apoiar voluntariamente seu desenvolvimento, testes, documentação e traduções. O patrocínio não é necessário para usar a habilidade na busca de emprego pessoal e não comercial. Você também pode compartilhar opiniões ou relatar erros.", "Apoiar no GitHub"),
+    "it": ("Sostieni ApplyRivet", "Se ApplyRivet ti aiuta, puoi sostenere volontariamente lo sviluppo, i test, la documentazione e le traduzioni. La sponsorizzazione non è necessaria per usare lo skill nella ricerca di lavoro personale e non commerciale. Puoi anche condividere opinioni o segnalare errori.", "Sostieni su GitHub"),
+}
+
+def sponsor_markup(lang):
+    heading, note, button = SPONSOR_TEXT[lang]
+    return (f'<section id="support" class="support-section"><div class="wrap"><div class="support-card">'
+            f'<h2>{escape(heading)}</h2><p>{escape(note)}</p>'
+            f'<a class="primary" href="{SPONSOR_URL}" rel="noreferrer">{escape(button)} →</a></div></div></section>')
+
 LANG_CSS="""
 .language-nav{display:flex;flex-wrap:wrap;gap:8px 16px;padding:14px 0;border-bottom:1px solid #ffffff29;font-size:14px}
 .language-nav a{color:#d2e5ec;text-decoration:none}
@@ -327,11 +364,12 @@ def render(lang):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{t["intro"]}">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: {COUNTER_URL}; base-uri 'none'; form-action 'none'">
 <title>ApplyRivet – {t["quick_title"]}</title>
 <style>{css}</style></head>
 <body class="localized">
-<header><div class="wrap"><nav><a class="brand" href="index.html">ApplyRivet</a><div class="links"><a href="#install">{t["setup"]}</a><a href="#start">{t["start"]}</a><a href="#features">{t["features"]}</a></div></nav>
+<header><div class="wrap"><nav><a class="brand" href="index.html">ApplyRivet</a><div class="links"><a href="#install">{t["setup"]}</a><a href="#start">{t["start"]}</a><a href="#features">{t["features"]}</a><a href="#support">{SPONSOR_TEXT[lang][0]}</a></div></nav>
 {language_nav(lang)}<div class="hero"><div class="label">ApplyRivet / v{build.VERSION}</div><h1>{t["headline"]}</h1><p class="intro">{t["intro"]}</p><div class="cta"><a class="primary" href="#install">{t["setup"]} ↓</a><a href="#start">{t["start"]} →</a></div></div></div></header>
 <main><section id="install"><div class="wrap"><h2>{t["quick_title"]}</h2><p>{t["quick_intro"]}</p>
 <div class="grid"><article><h3>{t["download"]}</h3><a href="{base}standalone.md">{t["download"]} ↓</a><p>{t["attach"]}</p></article>
@@ -341,8 +379,8 @@ def render(lang):
 <p class="note"><a href="{base}templates.zip">{t["templates"]}</a> · <a href="{base}standalone.zip">{t["optional_zip"]}</a></p></div></section>
 <section id="start"><div class="wrap"><h2>{t["evidence"]}</h2><p>{t["choose_task"]}</p><div class="prompt"><label for="task">{t["start"]}</label><select id="task">{options}</select><div id="messages" aria-live="polite">{prompt_nodes}</div><button type="button" class="btn primary" id="copyTask">{t["use_prompt"]}</button><span role="status" class="notice" id="taskNotice"></span></div><details open><summary>{MENU_LABELS[lang]}</summary><div class="prompt"><select id="shortcut" aria-label="{MENU_LABELS[lang]}">{shortcut_options}</select><button class="btn primary" type="button" id="copyShortcut">{t["use_prompt"]}</button><span class="notice" role="status" id="shortcutNotice"></span></div></details></div></section>
 <section id="features"><div class="wrap"><h2>{t["features"]}</h2><p>{t["english_note"]}</p><div class="feature-list">{features}</div></div></section>
-<section><div class="wrap"><h2>{t["privacy_title"]}</h2><p>{t["privacy"]}</p><p>{t["licence"]} <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/LICENSE">LICENSE</a></p></div></section></main>
-<footer><div class="wrap"><strong>ApplyRivet {build.VERSION}</strong><div class="links"><a href="https://github.com/TomaszK00/ApplyRivet/discussions">{t["discussion"]}</a><a href="https://github.com/TomaszK00/ApplyRivet">{t["github"]}</a></div></div></footer>
+<section><div class="wrap"><h2>{t["privacy_title"]}</h2><p>{t["privacy"]}</p><p>{t["licence"]} <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/LICENSE">LICENSE</a></p></div></section>{sponsor_markup(lang)}</main>
+<footer><div class="wrap"><strong>ApplyRivet {build.VERSION}</strong><div class="links"><a href="https://github.com/TomaszK00/ApplyRivet/discussions">{t["discussion"]}</a><a href="https://github.com/TomaszK00/ApplyRivet">{t["github"]}</a></div>{counter_markup(lang)}</div></footer>
 <script>
 (()=>{{const get=id=>document.getElementById(id),task=get('task'),messages=[...get('messages').children];
 function show(){{messages.forEach((p,i)=>p.hidden=i!==Number(task.value));get('taskNotice').textContent='';}}
