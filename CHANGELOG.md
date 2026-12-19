@@ -1,5 +1,10 @@
 # Changes
 
+## 3.7.0
+
+- Added option 22 for redacted recruiter feedback and a 14-day plan with one measurable change.
+- Added a feedback object to the offline dashboard and a fictional comparison demo. Existing tracker formats and options 1–21 remain available.
+
 ## 3.6.0
 
 - Added option 21 for evidence-based gap analysis, learning plans, portfolio reviews and confirmed CV updates.

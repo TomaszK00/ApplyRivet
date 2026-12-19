@@ -85,6 +85,9 @@ RULES = (
     "Exclude a confirmed mandatory failure before scoring.",
 )
 BODY_RULES = (
+    "Never claim causation or name a winning CV.",
+    "Never treat criticism as a verified fact about the candidate.",
+    "No automatic scheduling, editing, posting or sending.",
     "Never write hypothetical skills to a profile, CV, ranking or tracker.",
     "Never apply from a simulation.",
     "Do not enrol, purchase or send candidate data.",
@@ -103,7 +106,7 @@ BODY_RULES = (
     "Never contact employers as part of monitoring.",
 )
 # Pin the reviewed text so changes outside the short list also require review.
-REVIEWED = "21ab6be46078d636308517f808e696dced0a193a32cca98c02a030f174997ba1"
+REVIEWED = "59d74e4b64325a509f2b9af41466e09753b63d6b45f7abca3d126a00a2da1e56"
 
 
 def check_policy(text):
@@ -442,6 +445,71 @@ assert.throws(()=>market([['','50']]));
                            "Deduplicate reposts","With fewer than five","Hourly parity base",
                            "Unknown is not zero.","never take-home pay"):
                 self.assertIn(clause,doc)
+
+    def test_feedback_boundaries(self):
+        from datetime import date, timedelta
+        def row(age):
+            sent=(date(2026,1,31)-timedelta(days=age)).isoformat()
+            return dict(submitted_on=sent,reply_on=sent)
+        f=self.tracker(*(row(n) for n in [0,13,14,27,28,41,42]),
+                       dict(status="submission uncertain",submitted_on=""))["feedback"]
+        self.assertEqual([f["pending"],f["recent"]["sends"],f["previous"]["sends"],f["older"]],[2,2,2,1])
+        self.assertEqual(f["comparison"],"small_sample")
+        self.assertIsNone(f["change_percentage_points"])
+
+    def test_feedback_no_evidence(self):
+        f=self.tracker(dict(submitted_on="2026-01-15",interview_on="2026-01-18"),
+                       dict(reply_on="2026-01-16"))["feedback"]
+        self.assertEqual(f["recent"]["unknown"],1)
+        self.assertIsNone(f["recent"]["percent"])
+        self.assertEqual(f["previous"]["percent"],0.0)
+        self.assertEqual(f["comparison"],"unavailable")
+        self.assertIsNone(f["change_percentage_points"])
+        self.assertIsNone(dashboard(",".join(HEADER),"demo")["feedback"])
+
+    def test_feedback_threshold(self):
+        old=[dict(reviewed_through="2026-01-15")]*5
+        recent=[dict(submitted_on="2026-01-17",reply_on="2026-01-31")]*5
+        for a,b in [(4,5),(5,4),(5,5)]:
+            f=self.tracker(*old[:a],*recent[:b])["feedback"]
+            self.assertEqual(f["change_percentage_points"],100 if min(a,b)==5 else None)
+            self.assertNotIn("Studio",json.dumps(f))
+
+    def test_feedback_round_once(self):
+        rows=[dict(reply_on="2026-01-15")]+[dict(reviewed_through="2026-01-15")]*5
+        rows+=[dict(submitted_on="2026-01-17",reply_on="2026-01-31")]*2
+        rows+=[dict(submitted_on="2026-01-17",reviewed_through="2026-01-31")]*4
+        f=self.tracker(*rows)["feedback"]
+        self.assertEqual(f["comparison"],"descriptive_only")
+        self.assertEqual(f["change_percentage_points"],16.7)
+
+    def test_feedback_editions(self):
+        for text in (DOC,build.standalone(*build.sources())):
+            for clause in ("22. Application Feedback","14–27 days","28–41 days",
+                           "Never infer a rejection reason from silence",
+                           "Count a theme once per distinct application",
+                           "No automatic scheduling, editing, posting or sending",
+                           "14 days after the last trial send"):
+                self.assertIn(clause,text)
+
+    def test_feedback_demo(self):
+        import subprocess
+        page=(BASE/"docs/index.html").read_text("utf8")
+        js=page.split('<script id="feedbackDemo">')[1].split('</script>')[0]
+        fixture="""
+const assert=require('node:assert/strict'), elements={};
+const document={getElementById:id=>elements[id]??={selectedIndex:0,addEventListener(k,f){this.run=f}}};
+"""
+        checks="""
+for(const [i,label] of ['+25.0 percentage points','Small sample','No comparison'].entries()){
+ elements.feedbackCase.selectedIndex=i;
+ elements.feedbackCase.run();
+ assert.equal(elements.change.textContent,label);
+ assert.ok(elements.trial.textContent.length>70);
+}
+assert.ok(elements.recentRate.textContent.startsWith('N/A'));
+"""
+        subprocess.run(["node","-e",fixture+js+checks],check=True)
 
     def test_growth_coverage(self):
         import subprocess

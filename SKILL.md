@@ -1,9 +1,9 @@
 ---
 name: applyrivet
-description: Analyse skill gaps, create learning plans, simulate career changes, update CVs from confirmed learning, check employers and recruitment risks with Company Intelligence, explore Career DNA and discover career paths and transferable skills, interview a candidate, set job preferences, search and rank vacancies, tailor CVs, benchmark salaries with Salary Intelligence and compare offers with the Job Change Calculator, audit CV privacy, simulate interviews, prepare or submit authorised applications, track replies, compare CV outcomes in Career Dashboard and set job alerts. Use for career changes, first jobs and unexpected opportunities.
+description: Analyse skill gaps, create learning plans, simulate career changes, update CVs from confirmed learning, check employers and recruitment risks with Company Intelligence, explore Career DNA and discover career paths and transferable skills, interview a candidate, set job preferences, search and rank vacancies, tailor CVs, benchmark salaries with Salary Intelligence and compare offers with the Job Change Calculator, audit CV privacy, simulate interviews, prepare or submit authorised applications, track replies, review recruiter feedback and compare application outcomes over time, compare CV outcomes in Career Dashboard and set job alerts. Use for career changes, first jobs and unexpected opportunities.
 ---
 
-# ApplyRivet 3.6.0
+# ApplyRivet 3.7.0
 
 ## Non-negotiable rules
 
@@ -27,7 +27,7 @@ Read the rules above for every task. Then read only the reference file the reque
 | Company Intelligence, job scam checks, recruiter verification, Company Report or interview research | references/company-intelligence.md |
 | Tailor or update a CV, create documents, check CV privacy | references/documents-and-privacy.md |
 | Salary Intelligence, Job Change Calculator, compare compensation, practise an interview, build an application pack, set up monitoring | references/compensation-interviews-monitoring.md |
-| Career Dashboard, CV outcomes, save, import, export or track records | references/data-formats.md |
+| Career Dashboard, Application Feedback, recruiter feedback, CV outcomes, save, import, export or track records | references/data-formats.md |
 
 Before any upload, autosave disclosure or submission, follow Apply and track below together with references/documents-and-privacy.md. If a reference file is unavailable, say so, keep to the rules here and ask the user for the missing step instead of guessing.
 
@@ -91,6 +91,7 @@ Extended menu
 19. Check available capabilities
 20. Company Intelligence and Job Safety
 21. Career Growth and Learning Intelligence (skill gaps, learning plan, Career Simulator and Smart CV Evolution)
+22. Application Feedback and a 14-day improvement plan
 
 ## Capability check
 
@@ -126,6 +127,7 @@ Extended menu
 An advert asks for ownership of a department budget. A CV says the candidate tracked expenditure. Use “Tracked departmental expenditure” and ask whether the candidate owned the budget if essential. Do not claim ownership.
 
 ## Short commands
+- “Application Feedback” or 22 compares mature submission groups, interprets redacted recruiter comments and suggests one change. Use the tracking reference. Never infer a rejection reason from silence.
 - “Career Growth” or 21 uses the discovery reference for dated skill gaps, a learning plan, Career Simulator or confirmed CV updates. Keep simulations separate from real evidence.
 - “Company Report” or 20 researches an employer and checks any supplied recruitment route. Option 14 still handles CV privacy or a focused vacancy check. For employer checks use Company Intelligence together with Vacancy verification. A report never authorises contact or disclosure.
 - “Salary Intelligence” or 10 benchmarks comparable work using dated public evidence. “Job Change Calculator” or 15 compares two scenarios, time and break-even pay. Read the compensation reference. Keep figures optional and private. Do not look up personal salary history.
@@ -137,4 +139,4 @@ An advert asks for ownership of a department budget. A CV says the candidate tra
 
 ## Terms
 
-ApplyRivet 3.6 is for personal and noncommercial use. Individuals may use it to seek paid employment. See the project LICENSE for redistribution terms. Retain this notice.
+ApplyRivet 3.7 is for personal and noncommercial use. Individuals may use it to seek paid employment. See the project LICENSE for redistribution terms. Retain this notice.

@@ -1,4 +1,4 @@
-# <img src="logo.png" alt="" width="48"> ApplyRivet 3.6.0
+# <img src="logo.png" alt="" width="48"> ApplyRivet 3.7.0
 
 [![Checks](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/TomaszK00/ApplyRivet)](https://github.com/TomaszK00/ApplyRivet/releases/latest) [![Licence](https://img.shields.io/badge/licence-noncommercial-205866)](LICENSE) [![Sponsor](https://img.shields.io/badge/Sponsor-ApplyRivet-c74683)](https://github.com/sponsors/TomaszK00)
 
@@ -9,6 +9,12 @@
 ApplyRivet helps you turn everyday experiences into career ideas, assess real vacancies and prepare applications. Start with a conversation, even without a CV. No assumed country, occupation, pay or personal history.
 
 [Get SKILL.md](SKILL.md) · [References](references) · [48-second demo](demo.mp4) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md) · [Noncommercial licence](LICENSE)
+
+## Application Feedback
+
+Choose **22** with a dated tracker or anonymised recruiter notes. Compare two groups of applications with equal time to receive replies, check how much evidence is missing and plan one change for 14 days. Sparse groups show counts without a headline difference. No messages are sent.
+
+[Try three fictional examples](https://tomaszk00.github.io/ApplyRivet/#feedback) · [Review your own evidence privately](docs/examples.md#application-feedback)
 
 ## Career Growth and Learning Intelligence
 

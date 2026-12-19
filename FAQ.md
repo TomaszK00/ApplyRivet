@@ -26,7 +26,7 @@ Choose modular for hosts supporting folders. Otherwise choose standalone. Both s
 
 ### Can I keep my 3.1.0 tracker?
 
-Yes. Release 3.6.0 reads basic 3.1.0 trackers and adds an optional dated CSV. Keep your files private.
+Yes. Release 3.7.0 reads basic 3.1.0 trackers and adds an optional dated CSV. Keep your files private.
 
 ### Why are some sent applications missing from the response rate?
 
@@ -55,3 +55,7 @@ The website gives a fictional demonstration only. Ask your assistant for a Compa
 ## Does the simulator change my CV?
 
 No. A scenario changes only the comparison. Confirm what you actually completed before requesting a CV revision. A course, a project and professional experience are different claims.
+
+## Why is my change in response rate blank?
+
+Option 22 waits for a full 14-day observation window. It suppresses the difference when either group has fewer than five eligible applications. Rejections count as substantive replies. A higher reply rate alone cannot show better hiring outcomes.
