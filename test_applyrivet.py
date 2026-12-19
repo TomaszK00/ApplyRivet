@@ -809,6 +809,68 @@ for(const [key,level,title,source] of [['fee','stop','High concern','E6'],['agen
 """
         subprocess.run(["node","-"],input=fixture+code+checks,text=True,check=True,timeout=10)
 
+    def test_setup_images_policy_and_files(self):
+        page = (BASE/"docs/index.html").read_text("utf8")
+        policy = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', page)
+        self.assertIsNotNone(policy)
+        directives = dict((words[0], words[1:]) for part in policy[1].split(";")
+                          if (words := part.split()))
+        self.assertEqual(set(directives["img-src"]), {"'self'", "data:"})
+        images = re.findall(r'<img class="setup-visual" src="([^"]+)"', page)
+        self.assertEqual(images, [f"setup-{i}.png" for i in range(1,4)])
+        for name in images:
+            payload = (BASE/"docs"/name).read_bytes()
+            self.assertEqual(payload[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual(payload[12:16], b"IHDR")
+            self.assertGreater(int.from_bytes(payload[16:20],"big"),0)
+            self.assertGreater(int.from_bytes(payload[20:24],"big"),0)
+        self.assertIn("Optional templates ↓</a> are for private records.",page)
+
+    def test_setup_images_browser(self):
+        """Load the real HTML with CSP active in a headless Chromium browser."""
+        import functools
+        import os
+        import shutil
+        import threading
+        from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+        browser = os.environ.get("APPLYRIVET_BROWSER")
+        if not browser:
+            self.skipTest("Set APPLYRIVET_BROWSER to a Chrome/Chromium executable; required in CI")
+        self.assertIsNotNone(shutil.which(browser), "Browser executable unavailable")
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            shutil.copytree(BASE/"docs",root/"docs")
+            path = root/"docs/index.html"
+            page = path.read_text("utf8")
+            # Test-only instrument. Keep the real CSP and all original scripts.
+            probe = """<script>
+window.addEventListener('load', () => {
+ const images = [...document.querySelectorAll('img.setup-visual')];
+ const ok = images.length === 3 && images.every(img =>
+   img.complete && img.naturalWidth > 0 && img.naturalHeight > 0);
+ document.body.dataset.imageTest = ok ? 'passed' : 'failed';
+});
+</script>"""
+            path.write_text(page.replace("</body>",probe+"</body>"),encoding="utf8")
+            handler = functools.partial(SimpleHTTPRequestHandler,directory=str(root))
+            with ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
+                server.daemon_threads = True
+                thread = threading.Thread(target=server.serve_forever,daemon=True)
+                thread.start()
+                try:
+                    url = f"http://127.0.0.1:{server.server_port}/docs/index.html"
+                    result = subprocess.run([browser,"--headless","--disable-gpu",
+                                             "--disable-dev-shm-usage","--no-sandbox",
+                                             "--no-first-run","--no-default-browser-check",
+                                             "--user-data-dir="+str(root/"chrome"),
+                                             "--dump-dom","--virtual-time-budget=5000",url],
+                                            capture_output=True,text=True,timeout=45,check=True)
+                    self.assertIn('data-image-test="passed"',result.stdout,
+                                  "A setup image failed to load under the page CSP")
+                finally:
+                    server.shutdown()
+                    thread.join(timeout=5)
+
     def test_build(self):
         with TemporaryDirectory() as folder:
             dest = Path(folder)
@@ -816,6 +878,15 @@ for(const [key,level,title,source] of [['fee','stop','High concern','E6'],['agen
             first = {p.name:p.read_bytes() for p in dest.iterdir()}
             build.build(dest)
             self.assertEqual(first,{p.name:p.read_bytes() for p in dest.iterdir()})
+            manifest = dict((name,digest) for digest,name in
+                            (line.split("  ",1) for line in (dest/"SHA256SUMS").read_text().splitlines()))
+            self.assertEqual(set(manifest),set(first)-{"SHA256SUMS"})
+            for name,digest in manifest.items():
+                self.assertEqual(hashlib.sha256(first[name]).hexdigest(),digest)
+            direct = dest/f"ApplyRivet-{build.VERSION}-standalone.md"
+            with ZipFile(dest/f"ApplyRivet-{build.VERSION}-standalone.zip") as z:
+                expected = z.read("applyrivet/SKILL.md") + b"\n\n## Full licence\n\n" + z.read("applyrivet/LICENSE")
+                self.assertEqual(direct.read_bytes(),expected)
             for edition in ("modular","standalone"):
                 with ZipFile(dest/f"ApplyRivet-{build.VERSION}-{edition}.zip") as z:
                     text = z.read("applyrivet/SKILL.md").decode()
