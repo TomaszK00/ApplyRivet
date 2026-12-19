@@ -1,5 +1,11 @@
 # Changes
 
+## 3.4.0
+
+- Option 10 compares salary evidence with dated sources and sample counts.
+- Option 15 compares time, costs and break-even salaries for two jobs.
+- Use the standalone calculator locally or in your browser. All record formats remain compatible.
+
 ## 3.3.0
 
 - Open Career Dashboard with option 16 or “Dashboard”. Review confirmed outcomes, compare response windows by CV and flag deadlines.

@@ -26,7 +26,7 @@ Choose modular for hosts supporting folders. Otherwise choose standalone. Both s
 
 ### Can I keep my 3.1.0 tracker?
 
-Yes. Release 3.3.0 reads basic 3.1.0 trackers and adds an optional dated CSV. Keep your files private.
+Yes. Release 3.4.0 reads basic 3.1.0 trackers and adds an optional dated CSV. Keep your files private.
 
 ### Why are some sent applications missing from the response rate?
 
@@ -35,3 +35,11 @@ Only applications at least 14 days old with known response timing or enough foll
 ### Can Dashboard send reminders or pick a winning CV?
 
 No. It flags upcoming actions and shows counts per CV label. It cannot establish that a CV caused better results. Opening a dashboard never sends a message or starts a schedule.
+
+### Can I compare offers without revealing my salary?
+
+Yes. Use the offline calculator with rounded amounts. It does not transmit figures or calculate take-home pay. Option 10 in the assistant can research comparable roles without your salary.
+
+### Why can a raise reduce value per hour?
+
+Commutes and required unpaid work can increase the time you commit. Option 15 checks both annual and hourly value. Bonuses and joining payments are separate.

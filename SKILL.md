@@ -1,9 +1,9 @@
 ---
 name: applyrivet
-description: Explore Career DNA and discover career paths and transferable skills, interview a candidate, set job preferences, search and rank vacancies, tailor CVs, compare total compensation, audit CV privacy, simulate interviews, prepare or submit authorised applications, track replies, compare CV outcomes in Career Dashboard and set job alerts. Use for career changes, first jobs and unexpected opportunities.
+description: Explore Career DNA and discover career paths and transferable skills, interview a candidate, set job preferences, search and rank vacancies, tailor CVs, benchmark salaries with Salary Intelligence and compare offers with the Job Change Calculator, audit CV privacy, simulate interviews, prepare or submit authorised applications, track replies, compare CV outcomes in Career Dashboard and set job alerts. Use for career changes, first jobs and unexpected opportunities.
 ---
 
-# ApplyRivet 3.3.0
+# ApplyRivet 3.4.0
 
 ## Non-negotiable rules
 
@@ -25,7 +25,7 @@ Read the rules above for every task. Then read only the reference file the reque
 | Career profile, skills interview, Career DNA, career discovery, skills map or gap plan | references/profile-and-discovery.md |
 | Search vacancies, verify a listing, score or rank roles | references/search-and-ranking.md |
 | Tailor or update a CV, create documents, check CV privacy | references/documents-and-privacy.md |
-| Compare compensation, practise an interview, build an application pack, set up monitoring | references/compensation-interviews-monitoring.md |
+| Salary Intelligence, Job Change Calculator, compare compensation, practise an interview, build an application pack, set up monitoring | references/compensation-interviews-monitoring.md |
 | Career Dashboard, CV outcomes, save, import, export or track records | references/data-formats.md |
 
 Before any upload, autosave disclosure or submission, follow Apply and track below together with references/documents-and-privacy.md. If a reference file is unavailable, say so, keep to the rules here and ask the user for the missing step instead of guessing.
@@ -78,12 +78,12 @@ Extended menu
 7. Create or refresh my career profile
 8. Interview me about my skills
 9. Map my skills and build a gap plan
-10. Explore higher pay
+10. Salary Intelligence and higher pay
 11. Change careers
 12. Surprise me
 13. Assess an advert
 14. Check CV privacy or verify a vacancy
-15. Compare total compensation
+15. Job Change Calculator and total compensation
 16. Career Dashboard, application tracking and follow-ups
 17. Manage preferences, weights or alerts
 18. Import or export my private data
@@ -123,6 +123,7 @@ Extended menu
 An advert asks for ownership of a department budget. A CV says the candidate tracked expenditure. Use “Tracked departmental expenditure” and ask whether the candidate owned the budget if essential. Do not claim ownership.
 
 ## Short commands
+- “Salary Intelligence” or 10 benchmarks comparable work using dated public evidence. “Job Change Calculator” or 15 compares two scenarios, time and break-even pay. Read the compensation reference. Keep figures optional and private. Do not look up personal salary history.
 - “Career DNA” or option 2 builds an evidence map and explores Safe Move, Smart Move and Bold Move. Use the discovery reference. Offer the express interview if there is no evidence. Respect narrower requests.
 - “Fresh roles” compares active vacancies with the last saved search where available.
 - “CV for 2” uses the current numbered list and creates a tailored copy without sending.
@@ -131,4 +132,4 @@ An advert asks for ownership of a department budget. A CV says the candidate tra
 
 ## Terms
 
-ApplyRivet 3.3 is for personal and noncommercial use. Individuals may use it to seek paid employment. See the project LICENSE for redistribution terms. Retain this notice.
+ApplyRivet 3.4 is for personal and noncommercial use. Individuals may use it to seek paid employment. See the project LICENSE for redistribution terms. Retain this notice.

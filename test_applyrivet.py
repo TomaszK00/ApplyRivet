@@ -100,7 +100,7 @@ BODY_RULES = (
     "Never contact employers as part of monitoring.",
 )
 # Pin the reviewed text so changes outside the short list also require review.
-REVIEWED = "1e4b24c2d6dee0b7d0ca49027d0256fd5798c17ab082b09ec8c989095b681b8e"
+REVIEWED = "57aa949277f5eefb64cfd34e7ce7e68f5b1f2f86ddc7fdc95bc9735cdd593bd0"
 
 
 def check_policy(text):
@@ -358,6 +358,87 @@ class Checks(unittest.TestCase):
                          "Never initiate it automatically", "Unknown outcomes are never failures"):
                 self.assertIn(rule,text)
         self.assertEqual(EXAMPLES["applications-dated.example.csv"].strip(), ",".join(EXTENDED))
+
+    def calc(self, assertions):
+        import subprocess
+        html = (BASE/"docs/calculator.html").read_text("utf8")
+        engine = html.split('<script id="math">')[1].split("</script>")[0]
+        fixture = """
+const assert = require("node:assert/strict");
+const make = values => job(Object.fromEntries(fields.map(([k],i)=>[k,values[i]])));
+const A=[40000,0,5,0,400,40,50,200,0,160,30,5,200,1000,0,0];
+const B=[44000,0,4,0,600,40,50,160,20,200,75,9,300,2500,1000,400];
+const a=make(A), b=make(B);
+"""
+        subprocess.run(["node", "-"],input=engine+fixture+assertions,text=True,check=True,timeout=10)
+
+    def test_parity(self):
+        self.calc("""
+assert.deepEqual(parity(a,b),{annual:4125000n,hourly:4612010n,both:4612010n});
+assert.equal(parity(a,a).both,4000000n);
+assert.equal(a.value,41400000000n);
+assert.equal(b.value,44260000000n);
+assert.equal(b.time-a.time,230n*30000n);
+assert.equal(b.first,44860000000n);
+assert.equal(b.upside,46760000000n);
+assert.equal(a.travel,80n*30000n);
+assert.equal(b.work,1840n*30000n);
+""")
+
+    def test_minimum_is_sufficient(self):
+        self.calc("""
+for(const rate of [0,0.01,4,7.5,100]){
+ for(const time of [0,60,300]){
+  const raw=[...B];raw[2]=rate;raw[10]=time;
+  const threshold=parity(a,make(raw)).both;
+  for(const c of [threshold-1n,threshold]){
+   raw[0]=(Number(c)/100).toFixed(2);
+   const v=make(raw);
+   assert.equal(v.value>=a.value && v.value*a.time>=a.value*v.time,c===threshold);
+  }
+ }
+}
+""")
+
+    def test_invalid_calculator_inputs(self):
+        self.calc("""
+for(const bad of [null,undefined,'',false,-1,'1e3','NaN',Infinity,'1.234','1,234','12345678901']){
+ assert.throws(()=>units(bad));
+}
+for(const [i,x] of [[2,101],[5,0],[6,54],[7,2000],[9,1.2],[9,365],[10,1441]]){
+ const raw=[...A];raw[i]=x;assert.throws(()=>make(raw));
+}
+assert.equal(units('5,25'),525n);
+""")
+
+    def test_salary_endpoints(self):
+        self.calc("""
+const ads=[['9','21'],['22','22'],['12','23'],['10','11'],['15','25']];
+assert.deepEqual(market(ads.slice(1)),{n:4});
+assert.deepEqual(market(ads),{n:5,low:12,high:22});
+assert.deepEqual(market([...ads,['19','26']]),{n:6,low:13.5,high:22.5});
+assert.throws(()=>market([['20','15']]));
+assert.throws(()=>market([['','50']]));
+""")
+
+    def test_calculator_release(self):
+        page=(BASE/"docs/calculator.html").read_text("utf8")
+        self.assertIn("connect-src 'none'",page)
+        self.assertIn("form-action 'none'",page)
+        self.assertNotRegex(page,r"(?i)<form|<script [^>]*src=|fetch\(|localStorage|sessionStorage|indexedDB|sendBeacon|XMLHttpRequest")
+        with TemporaryDirectory() as folder:
+            dest=Path(folder)
+            build.build(dest)
+            name=f"ApplyRivet-{build.VERSION}-calculator.html"
+            self.assertEqual((dest/name).read_bytes(),page.encode())
+            self.assertIn(hashlib.sha256(page.encode()).hexdigest()+"  "+name,(dest/"SHA256SUMS").read_text())
+
+    def test_pay_instructions(self):
+        for doc in (DOC,build.standalone(*build.sources())):
+            for clause in ("Salary Intelligence","Job Change Calculator","Current pay is optional.",
+                           "Deduplicate reposts","With fewer than five","Hourly parity base",
+                           "Unknown is not zero.","never take-home pay"):
+                self.assertIn(clause,doc)
 
     def test_build(self):
         with TemporaryDirectory() as folder:

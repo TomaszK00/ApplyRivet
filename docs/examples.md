@@ -34,7 +34,7 @@ Expect a local preview before any disclosure. Changing the file or recipient req
 
 ## Records and upgrades
 
-Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 3.3.0. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
+Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 3.4.0. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
 
 ## Career Dashboard
 
@@ -48,3 +48,27 @@ Say “Dashboard” and choose a tracker for one candidate. Keep completed CSV f
 For example, of five confirmed sends, two received a reply within 14 days, one was checked through day 14 with no reply, one is new and one lacks review evidence. The result is 2/3 (66.7%), one pending and one unknown. All five remain in the lifetime total.
 
 For reproducible offline totals, extract the source archive and run `python3 -I dashboard.py /private/tracker.csv --candidate demo` with Python 3.10 or newer from the project root. Use your actual private path and pseudonym. The output is aggregate JSON. Null denotes unavailable rates or groups. Keep the output private. The program reads the selected file and uses your local calendar date. It does not contact services or edit files.
+
+## Job Change Calculator
+
+Choose option 15 or [open the calculator](https://tomaszk00.github.io/ApplyRivet/calculator.html). The fictional example compares annual gross pay in one currency.
+
+| Measure | Job A | Job B |
+| --- | ---: | ---: |
+| Annual base | 40,000 | 44,000 |
+| Employer pension on full base | 5% | 4% |
+| Valued benefits | 400 | 600 |
+| Travel and other recurring costs | 1,000 | 2,100 |
+| Adjusted value | 41,400 | 44,260 |
+| Committed hours | 1,880 | 2,110 |
+| Value per hour | 22.02 | 20.98 |
+
+B gains 2,860 in annual value but costs 230 additional hours. B needs 41,250.00 base to match annual value and 46,120.10 to match hourly value. Round upward only at the end. B's first-year value includes 1,000 joining cash less 400 moving costs. Its possible 2,500 bonus is separate.
+
+Use actual paid weeks. Deduct paid leave and holidays once only if included in paid time. Count each commute as a round trip. Use the pension percentage only for full-base schemes. Fixed contributions must stay fixed as base changes. Check caps and qualifying earnings separately.
+
+## Salary Intelligence
+
+> Compare current advertised base pay for my role and hiring region. Show dated sources, remove duplicates and separate official statistics. Keep my personal pay out of searches.
+
+Option 10 uses your selected duties and market. With no web access, supply a sample. Five fictional comparable bands of 20–30, 22–32, 24–34, 26–36 and 28–38 have median endpoints of 24 and 34. These endpoints do not predict an individual's earnings. The browser cannot identify duplicate adverts or verify their sources.

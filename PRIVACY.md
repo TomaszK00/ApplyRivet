@@ -21,3 +21,7 @@ Use invented examples in public issues. Never post a real CV, screenshot with pe
 ## Contributor safeguards
 
 Use your GitHub noreply address for both author and committer. Run `python3 -I protect.py --install` once per clone to install the local pre-commit check. It refuses to replace an existing hook. If you have one, integrate `python3 -I protect.py` into it. Review staged changes and the commit message privately. The index check allows only reviewed paths and media hashes and looks for contact and secret patterns. Keep personal files outside the checkout even if ignored. Browser edits bypass local hooks. CI runs after publication and cannot prevent disclosure. Pattern checks cannot recognise all names, salaries, metadata or confidential facts.
+
+## Salary comparisons
+
+The calculator runs locally without analytics, uploads or app storage. Clear the fields after use. Autofill, extensions and session recovery are controlled by your browser. For additional privacy download the HTML and open it offline. The host may process ordinary page requests. Figures shared in assistant conversations follow the host's data policies. Never post pay details in issues or screenshots.
