@@ -294,6 +294,7 @@ def counter_markup(lang):
             f'<p>{escape(note)} <a href="{COUNTER_PRIVACY}" rel="noreferrer">Hits.sh – Privacy</a></p></div>')
 
 SPONSOR_URL = "https://github.com/sponsors/TomaszK00"
+SPONSOR_NAV = {"en":"Sponsor","pl":"Wesprzyj","es":"Patrocina","de":"Unterstützen","fr":"Soutenir","pt":"Apoiar","it":"Sostieni"}
 SPONSOR_TEXT = {
     "en": ("Support ApplyRivet", "If ApplyRivet helps you, you can voluntarily support its ongoing development, testing, documentation and translations. Sponsorship is not required to use the skill for personal, noncommercial job searches. You can also help by sharing feedback or reporting issues.", "Sponsor on GitHub"),
     "pl": ("Wesprzyj ApplyRivet", "Jeśli ApplyRivet Ci pomaga, możesz dobrowolnie wesprzeć jego rozwój, testy, dokumentację i tłumaczenia. Wsparcie finansowe nie jest wymagane do korzystania ze skilla w osobistych, niekomercyjnych poszukiwaniach pracy. Możesz też pomóc, dzieląc się opinią lub zgłaszając błędy.", "Wesprzyj na GitHub"),
@@ -335,7 +336,6 @@ def render(lang):
 .localized h1{font-size:clamp(42px,6vw,76px);max-width:900px;overflow-wrap:anywhere}
 .localized .intro{max-width:800px}
 .localized nav .links{flex-wrap:wrap}
-.localized nav .links a:first-child,.localized nav .links a:last-child{display:inline}
 .localized .grid article{min-width:0}
 .localized .btn{display:inline-block;border:0;margin:16px 0 8px;cursor:pointer}
 .localized .prompt{background:#edf4f3;border:1px solid #b4ceca;border-radius:12px;padding:18px;overflow-wrap:anywhere;user-select:all}
@@ -369,7 +369,7 @@ def render(lang):
 <title>ApplyRivet – {t["quick_title"]}</title>
 <style>{css}</style></head>
 <body class="localized">
-<header><div class="wrap"><nav><a class="brand" href="index.html">ApplyRivet</a><div class="links"><a href="#install">{t["setup"]}</a><a href="#start">{t["start"]}</a><a href="#features">{t["features"]}</a><a href="#support">{SPONSOR_TEXT[lang][0]}</a></div></nav>
+<header><div class="wrap"><nav><a class="brand" href="index.html">ApplyRivet</a><div class="links"><a href="#install">{t["setup"]}</a><a href="#start">{t["start"]}</a><a href="#features">{t["features"]}</a><a class="nav-repo" href="https://github.com/TomaszK00/ApplyRivet">GitHub</a><a class="nav-sponsor" href="{SPONSOR_URL}" rel="noreferrer">♡ {SPONSOR_NAV[lang]}</a></div></nav>
 {language_nav(lang)}<div class="hero"><div class="label">ApplyRivet / v{build.VERSION}</div><h1>{t["headline"]}</h1><p class="intro">{t["intro"]}</p><div class="cta"><a class="primary" href="#install">{t["setup"]} ↓</a><a href="#start">{t["start"]} →</a></div></div></div></header>
 <main><section id="install"><div class="wrap"><h2>{t["quick_title"]}</h2><p>{t["quick_intro"]}</p>
 <div class="grid"><article><h3>{t["download"]}</h3><a href="{base}standalone.md">{t["download"]} ↓</a><p>{t["attach"]}</p></article>
@@ -380,7 +380,7 @@ def render(lang):
 <section id="start"><div class="wrap"><h2>{t["evidence"]}</h2><p>{t["choose_task"]}</p><div class="prompt"><label for="task">{t["start"]}</label><select id="task">{options}</select><div id="messages" aria-live="polite">{prompt_nodes}</div><button type="button" class="btn primary" id="copyTask">{t["use_prompt"]}</button><span role="status" class="notice" id="taskNotice"></span></div><details open><summary>{MENU_LABELS[lang]}</summary><div class="prompt"><select id="shortcut" aria-label="{MENU_LABELS[lang]}">{shortcut_options}</select><button class="btn primary" type="button" id="copyShortcut">{t["use_prompt"]}</button><span class="notice" role="status" id="shortcutNotice"></span></div></details></div></section>
 <section id="features"><div class="wrap"><h2>{t["features"]}</h2><p>{t["english_note"]}</p><div class="feature-list">{features}</div></div></section>
 <section><div class="wrap"><h2>{t["privacy_title"]}</h2><p>{t["privacy"]}</p><p>{t["licence"]} <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/LICENSE">LICENSE</a></p></div></section>{sponsor_markup(lang)}</main>
-<footer><div class="wrap"><strong>ApplyRivet {build.VERSION}</strong><div class="links"><a href="https://github.com/TomaszK00/ApplyRivet/discussions">{t["discussion"]}</a><a href="https://github.com/TomaszK00/ApplyRivet">{t["github"]}</a></div>{counter_markup(lang)}</div></footer>
+<footer><div class="wrap"><strong>ApplyRivet {build.VERSION}</strong><div class="links"><a href="https://github.com/TomaszK00/ApplyRivet/discussions">{t["discussion"]}</a><a href="https://github.com/TomaszK00/ApplyRivet">{t["github"]}</a><a href="{SPONSOR_URL}" rel="noreferrer">{SPONSOR_NAV[lang]}</a></div>{counter_markup(lang)}</div></footer>
 <script>
 (()=>{{const get=id=>document.getElementById(id),task=get('task'),messages=[...get('messages').children];
 function show(){{messages.forEach((p,i)=>p.hidden=i!==Number(task.value));get('taskNotice').textContent='';}}
