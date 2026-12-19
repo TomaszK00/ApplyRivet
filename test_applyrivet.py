@@ -882,6 +882,12 @@ for(const [key,level,title,source] of [['fee','stop','High concern','E6'],['agen
                 self.assertIn(localize.counter_markup(lang),page)
                 self.assertIn(localize.sponsor_markup(lang),page)
                 self.assertEqual(page.count('id="support"'),1)
+                nav = page.split("<nav",1)[1].split("</nav>",1)[0]
+                self.assertIn('class="nav-repo" href="https://github.com/TomaszK00/ApplyRivet"',nav)
+                self.assertIn('class="nav-sponsor" href="'+localize.SPONSOR_URL+'"',nav)
+                footer = page.split("<footer>",1)[1].split("</footer>",1)[0]
+                self.assertIn('href="'+localize.SPONSOR_URL+'"',footer)
+                self.assertNotRegex(page,r'nav \.links a:(?:first-child|last-child|nth-child)')
                 self.assertIn("https://hits.sh/privacy/",page)
         calculator = (BASE/"docs/calculator.html").read_text("utf8")
         self.assertNotIn("hits.sh",calculator)
@@ -909,6 +915,12 @@ window.addEventListener('load', () => {
  const counter = document.getElementById('visitCounter');
  let ok = counter.complete && counter.naturalWidth > 0 && images.length === 3 && images.every(img =>
    img.complete && img.naturalWidth > 0 && img.naturalHeight > 0);
+ const navLinks = [...document.querySelectorAll('nav .nav-repo, nav .nav-sponsor')];
+ ok = ok && navLinks.length===2 && navLinks.every(link => {
+   const box=link.getBoundingClientRect();
+   return getComputedStyle(link).display!=='none' && box.width>0 && box.height>0 &&
+     box.left>=0 && box.right<=window.innerWidth;
+ });
  if (document.body.classList.contains('localized')) {
    const task = document.getElementById('task');
    task.value='3';
@@ -940,10 +952,10 @@ window.addEventListener('load', () => {
                                                      "--disable-dev-shm-usage","--no-sandbox",
                                                      "--no-first-run","--no-default-browser-check",
                                                      "--user-data-dir="+str(root/"chrome"),
-                                                     "--dump-dom","--virtual-time-budget=5000",url],
+                                                     "--window-size=390,844","--dump-dom","--virtual-time-budget=5000",url],
                                                     capture_output=True,text=True,timeout=30,check=True)
                             self.assertIn('data-image-test="passed"',result.stdout,
-                                          "Images or translated prompt selector failed")
+                                          "Images, mobile navigation or translated prompt selector failed")
                 finally:
                     server.shutdown()
                     thread.join(timeout=5)
