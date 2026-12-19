@@ -26,7 +26,7 @@ Choose modular for hosts supporting folders. Otherwise choose standalone. Both s
 
 ### Can I keep my 3.1.0 tracker?
 
-Yes. Release 3.7.0 reads basic 3.1.0 trackers and adds an optional dated CSV. Keep your files private.
+Yes. Release 3.9.0 reads basic 3.1.0 trackers and adds an optional dated CSV. Keep your files private.
 
 ### Why are some sent applications missing from the response rate?
 
@@ -59,3 +59,7 @@ No. A scenario changes only the comparison. Confirm what you actually completed 
 ## Why is my change in response rate blank?
 
 Option 22 waits for a full 14-day observation window. It suppresses the difference when either group has fewer than five eligible applications. Rejections count as substantive replies. A higher reply rate alone cannot show better hiring outcomes.
+
+## How does Trial Review differ from Application Feedback?
+
+Option 22 compares rolling periods. Option 23 anchors two periods to your chosen start date and matches only the intended CV label in each. A substantive rejection counts as a reply. The tool cannot infer that a change caused more interviews.

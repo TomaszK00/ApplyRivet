@@ -34,7 +34,7 @@ Expect a local preview before any disclosure. Changing the file or recipient req
 
 ## Records and upgrades
 
-Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 3.7.0. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
+Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 3.9.0. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
 
 ## Career Dashboard
 
@@ -98,3 +98,17 @@ Use a redacted message. Omit personal names, contact details, private files and 
 > Two fictional interview notes mention unclear personal contributions. One is a duplicate for the same role. Separate specific feedback from assumptions and propose one practice exercise.
 
 The offline Career Dashboard command above also returns a feedback object for dated data. It reports recent and previous sends, eligible records, unknowns and timely replies. The comparison is unavailable for an empty denominator, small_sample below five eligible sends in either group, and descriptive_only otherwise. A null change_percentage_points means no comparison. Pending and older counts sit outside both groups. Basic and empty trackers return null for feedback. Recruiter comments stay separate from the CSV.
+
+## Trial Review
+
+> 23. I moved a verified project higher in my CV. Compare the reserved labels Original and ProjectFirst. The trial started on 1 May 2026. Check whether enough time has passed and ask me about comparability before calculating the difference.
+
+Use the dated CSV and the source archive, as for Career Dashboard. Keep the file and output private. Example with fictional labels and dates:
+
+```sh
+python3 -I dashboard.py /private/tracker.csv --candidate demo --trial 2026-05-01 Original ProjectFirst
+```
+
+This selects Original sends on 17–30 April and ProjectFirst sends on 1–14 May. A final send on 14 May means waiting until 28 May. Use unique labels reserved for the planned applications. Selection is case-sensitive. Other confirmed sends are counted separately.
+
+Only append `--comparable` if you have checked that the roles, seniority, location, channel and other CV content are comparable. Without this flag the report returns counts and suppresses rates and the difference. Even with confirmation, waiting, empty groups, missing evidence or fewer than five eligible sends per group block the difference. A difference is descriptive only. The offline tool does not choose a CV or edit the tracker.

@@ -33,6 +33,10 @@
 #feedbackCase{display:block;margin:8px 0 20px;max-width:100%}
 #feedback .decision{grid-template-columns:minmax(0,1fr) 2fr}
 @media(max-width:720px){#feedback .decision{grid-template-columns:1fr}}
+#trialCase{display:block;margin:8px 0 20px;max-width:100%}
+#trial .deck{max-width:760px;margin-bottom:24px}
+#trial .decision{grid-template-columns:minmax(0,1fr) 2fr}
+@media(max-width:720px){#trial .decision{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -40,7 +44,7 @@
 <nav aria-label="Main"><a class="brand" href="#"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M2 40 18 5h6L9 40M10 27h18" stroke="#3df1ce" stroke-width="4" fill="#3df1ce"/><path d="M20 7 35 40M21 12 31 2" stroke="white" stroke-width="5"/><circle cx="21" cy="27" r="3" fill="#ffc635"/></svg>ApplyRivet</a>
 <div class="links"><a href="#demo">Career DNA</a><a href="#growth">Simulator</a><a href="#company">Job safety</a><a href="#dashboard">Dashboard</a><a href="calculator.html">Calculator</a><a href="#install">Install</a><a href="https://github.com/TomaszK00/ApplyRivet">GitHub</a><a href="https://github.com/sponsors/TomaszK00">♡ Sponsor</a></div></nav>
 <div class="hero"><div>
-<div class="label">ApplyRivet &nbsp; / &nbsp; v3.7.0</div>
+<div class="label">ApplyRivet &nbsp; / &nbsp; v3.9.0</div>
 <h1>You are more<br>than your<br><em>job title.</em></h1>
 <p class="intro">Turn everyday experience into career ideas. Explore roles you might never search for, then try a small task before you commit.</p>
 <div class="cta"><a class="primary" href="#demo">Try Career DNA &nbsp; ↓</a><a href="#install">Get the skill</a></div></div>
@@ -143,24 +147,40 @@
 <h3>What the recruiter said</h3><p id="commentEvidence"></p>
 <h3>One change for 14 days</h3><p id="trial"></p>
 </div></div>
-<p class="note">Choose option 22 in ApplyRivet for a private review. This demo uses fixed examples and takes no personal data.</p>
+<p class="note"><a href="#trial">Explore Trial Review ↓</a> · Choose option 22 in ApplyRivet for a private review. This demo uses fixed examples and takes no personal data.</p>
 </div></section>
+<section class="wrap" id="trial">
+<div class="label">Trial Review / Fictional CV experiment</div>
+<h2>Did moving a project higher help?</h2>
+<p class="deck">The original CV went out on 17–30 April. The revised version went out on 1–14 May. Explore what we can say at each checkpoint.</p>
+<div class="review">
+<label for="trialCase">Review checkpoint</label>
+<select id="trialCase"><option>20 May · Early results</option><option>28 May · Missing history</option><option>28 May · Small group</option><option>28 May · Different roles</option><option>28 May · Complete groups</option></select>
+<noscript>Enable JavaScript to explore the trial.</noscript>
+<div id="trialCard" aria-live="polite" aria-atomic="true" hidden>
+<div class="findings"><article><div class="label">Original CV</div><h3 id="oldTrial"></h3></article>
+<article><div class="label">Revised CV</div><h3 id="newTrial"></h3></article></div>
+<div class="decision"><strong id="trialResult"></strong><span id="trialAdvice"></span></div>
+<p>Three sends with unrelated labels are excluded. A rejection counts as a reply. These examples cannot establish cause or predict hiring.</p>
+</div></div>
+<p>Use option 23 with your private dated tracker. The demo uses fictional records only.</p>
+</section>
 <section class="wrap" id="compare"><div class="label">Salary Intelligence / Job Change Calculator</div>
 <h2>Is a raise worth the extra hours?</h2>
 <p>Compare pay, pensions, benefits, leave and travel. Find the base salary needed to match both annual and hourly value.</p>
 <div class="cta"><a class="primary" href="calculator.html">Open the calculator →</a><a href="calculator.html#bands">Check salary ranges</a></div>
 <p class="note">Try a fictional example or enter rounded figures. Calculations run locally in your browser.</p></section>
 <section id="install"><div class="wrap"><div class="label">Get started / Personal use</div><h2>Choose your edition.</h2>
-<div class="grid"><article><div class="label">01 / Folder support</div><h3>Modular</h3><p>One short menu and six focused guides. Extract the applyrivet folder into your assistant’s skills directory.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.7.0/ApplyRivet-3.7.0-modular.zip">Download modular ZIP ↓</a></article>
-<article><div class="label">02 / One file</div><h3>Standalone</h3><p>All instructions in one SKILL.md. Extract it, attach it to a fresh chat and ask the assistant to follow it.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.7.0/ApplyRivet-3.7.0-standalone.zip">Download standalone ZIP ↓</a></article>
-<article><div class="label">Optional / Private records</div><h3>Templates</h3><p>Keep your profile, preferences and applications in your own files. Store completed copies outside public repositories.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.7.0/ApplyRivet-3.7.0-templates.zip">Download templates ZIP ↓</a></article></div>
+<div class="grid"><article><div class="label">01 / Folder support</div><h3>Modular</h3><p>One short menu and six focused guides. Extract the applyrivet folder into your assistant’s skills directory.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.9.0/ApplyRivet-3.9.0-modular.zip">Download modular ZIP ↓</a></article>
+<article><div class="label">02 / One file</div><h3>Standalone</h3><p>All instructions in one SKILL.md. Extract it, attach it to a fresh chat and ask the assistant to follow it.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.9.0/ApplyRivet-3.9.0-standalone.zip">Download standalone ZIP ↓</a></article>
+<article><div class="label">Optional / Private records</div><h3>Templates</h3><p>Keep your profile, preferences and applications in your own files. Store completed copies outside public repositories.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.9.0/ApplyRivet-3.9.0-templates.zip">Download templates ZIP ↓</a></article></div>
 <p class="note">Choose one edition. Keep the included licence. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/docs/examples.md">Setup examples</a> · <a href="https://github.com/TomaszK00/ApplyRivet/releases/latest">Latest release and checksums</a></p></div></section>
 <section class="wrap"><div class="label">Using ApplyRivet</div><h2>Before you start.</h2>
 <details><summary>What can I ask after exploring careers?</summary><p>Try “Compare two vacancies against my requirements”, “Tailor my CV using only verified experience” or “Run a practice interview”. Live search, documents and scheduling depend on your assistant’s tools.</p></details>
 <details><summary>Where does my information go?</summary><p>This GitHub Pages demo uses fixed examples with no analytics or form. Your assistant and connected services have their own data policies. Review every preview before approving an upload, remote autosave or submission. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/PRIVACY.md">Privacy guide</a></p></details>
 <details><summary>Can I use it to find paid work?</summary><p>Yes. Personal job searches are covered by the noncommercial licence. Commercial services need separate permission. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/LICENSE">Licence terms</a></p></details>
 </section></main>
-<footer><div class="wrap"><div class="row"><strong>ApplyRivet 3.7.0</strong><div class="links"><a href="https://github.com/TomaszK00/ApplyRivet/discussions">Discussions</a><a href="https://github.com/TomaszK00/ApplyRivet/releases">Release history</a><a href="https://github.com/sponsors/TomaszK00">Sponsor</a></div></div><p>Use fictional examples in public conversations. Never post a CV or private records.</p></div></footer>
+<footer><div class="wrap"><div class="row"><strong>ApplyRivet 3.9.0</strong><div class="links"><a href="https://github.com/TomaszK00/ApplyRivet/discussions">Discussions</a><a href="https://github.com/TomaszK00/ApplyRivet/releases">Release history</a><a href="https://github.com/sponsors/TomaszK00">Sponsor</a></div></div><p>Use fictional examples in public conversations. Never post a CV or private records.</p></div></footer>
 <script>
 const el = id => document.getElementById(id);
 const choices = [...document.querySelectorAll('.tabs button')];
@@ -312,6 +332,30 @@ function growthScenario(skills){
  }
  get('feedbackCase').addEventListener('change',show);
  show();
+})();
+</script>
+<script id="trialDemo">
+(()=>{
+ const byId=id=>document.getElementById(id);
+ const examples=[
+  ['Wait until 28 May','The last send on 14 May still needs a full response window. Review the plan now and measure replies later.',8,2,0],
+  ['Check one record','One application has no reliable response history. Verify the dates privately before comparing.',8,0,1],
+  ['Small sample','Only four revised applications have complete histories. Gather more evidence before comparing.',4,0,0],
+  ['Check comparability','The revised version went to more senior roles. Review the original plan before interpreting results.',8,0,0],
+  ['+25.0 percentage points','Timely replies rose from 25% to 50%. Both groups had comparable roles and full histories. Timing could still explain the difference. Repeat the test before adopting a permanent change.',8,0,0]
+ ];
+ function renderTrial(){
+   const i=byId('trialCase').selectedIndex;
+   const [headline,advice,sends,pending,unknown]=examples[i];
+   const counts=(sent,p,u)=>sent+' sent · '+p+' pending · '+u+' unknown';
+   byId('oldTrial').textContent=i===4?'2 / 8 replies · 25%':counts(8,0,0);
+   byId('newTrial').textContent=i===4?'4 / 8 replies · 50%':counts(sends,pending,unknown);
+   byId('trialResult').textContent=headline;
+   byId('trialAdvice').textContent=advice;
+   byId('trialCard').hidden=false;
+ }
+ byId('trialCase').addEventListener('change',renderTrial);
+ renderTrial();
 })();
 </script>
 </body></html>

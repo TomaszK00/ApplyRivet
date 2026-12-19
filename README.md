@@ -1,4 +1,4 @@
-# <img src="logo.png" alt="" width="48"> ApplyRivet 3.7.0
+# <img src="logo.png" alt="" width="48"> ApplyRivet 3.9.0
 
 [![Checks](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/TomaszK00/ApplyRivet)](https://github.com/TomaszK00/ApplyRivet/releases/latest) [![Licence](https://img.shields.io/badge/licence-noncommercial-205866)](LICENSE) [![Sponsor](https://img.shields.io/badge/Sponsor-ApplyRivet-c74683)](https://github.com/sponsors/TomaszK00)
 
@@ -9,6 +9,12 @@
 ApplyRivet helps you turn everyday experiences into career ideas, assess real vacancies and prepare applications. Start with a conversation, even without a CV. No assumed country, occupation, pay or personal history.
 
 [Get SKILL.md](SKILL.md) · [References](references) · [48-second demo](demo.mp4) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md) · [Noncommercial licence](LICENSE)
+
+## Trial Review
+
+Choose **23** to revisit one change from option 22. Select the original and trial CV labels and a start date. The report waits until every selected application has had 14 days for a reply. It separates missing records from small samples and checks comparability before showing a difference.
+
+[Try the fictional trial](https://tomaszk00.github.io/ApplyRivet/#trial) · [Run a private offline review](docs/examples.md#trial-review)
 
 ## Application Feedback
 

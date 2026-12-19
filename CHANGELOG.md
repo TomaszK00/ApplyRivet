@@ -1,5 +1,10 @@
 # Changes
 
+## 3.9.0
+
+- Added option 23, Trial Review, with explicit CV labels, fixed dates, observation checks and a private decision card.
+- Added an optional offline trial report and a fictional demo. The version sequence moves directly from 3.7.0 to 3.9.0. Existing trackers need no migration.
+
 ## 3.7.0
 
 - Added option 22 for redacted recruiter feedback and a 14-day plan with one measurable change.

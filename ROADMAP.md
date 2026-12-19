@@ -1,6 +1,8 @@
 # Roadmap
 
-## Available in 3.7
+## Available in 3.9
+
+- Trial Review for one labelled CV change with complete observation windows
 
 - Application Feedback, two 14-day submission groups and a single-change trial
 
@@ -20,6 +22,6 @@
 
 | Area | User benefit | Acceptance check |
 | --- | --- | --- |
-| Trial follow-up | Revisit a chosen change | Compare only identified trial records after full observation |
+| Guided onboarding | Find a useful starting point | Route a first-time user without requesting a full CV |
 
 Priorities may change. Share feedback with a fictional example. Privacy and consent checks apply to every milestone.
