@@ -32,6 +32,34 @@ def rates(rows, today):
                 percent=round(100*hits/eligible, 1) if eligible else None, small_sample=eligible < 5)
 
 
+def feedback(sent, today):
+    """Compare fixed submission cohorts after the same 14-day response window."""
+    groups = {"recent": [], "previous": []}
+    pending = older = 0
+    for row in sent:
+        age = elapsed(row["submitted_on"], today)
+        if age < 14:
+            pending += 1
+        elif age < 28:
+            groups["recent"].append(row)
+        elif age < 42:
+            groups["previous"].append(row)
+        else:
+            older += 1
+    result = {key: dict(sends=len(rows), **rates(rows, today))
+              for key, rows in groups.items()}
+    new, old = result["recent"], result["previous"]
+    minimum = min(new["eligible"], old["eligible"])
+    difference = None
+    if minimum >= 5:
+        difference = round(100 * (new["replied_in_14_days"] / new["eligible"]
+                                  - old["replied_in_14_days"] / old["eligible"]), 1)
+    result.update(pending=pending, older=older, change_percentage_points=difference,
+                  comparison="unavailable" if not minimum else
+                  "small_sample" if minimum < 5 else "descriptive_only")
+    return result
+
+
 def check_overlap(rows):
     # The parser already rejects repeated IDs, URLs and repeated fallback keys.
     groups = defaultdict(list)
@@ -54,7 +82,7 @@ def dashboard(text, candidate, as_of=None):
     result = dict(as_of=today, tracked=len(rows), statuses=dict(sorted(statuses.items())),
                   uncertain=statuses["submission uncertain"], deadlines_next_7_days=deadlines,
                   sent_minimum=statuses["submitted"] + statuses["interview"],
-                  response_window=None, by_cv=None)
+                  response_window=None, by_cv=None, feedback=None)
     if not rows or rows[0]["schema"] != DATED:
         return result
     sent = [r for r in rows if r["submitted_on"]]
@@ -65,7 +93,7 @@ def dashboard(text, candidate, as_of=None):
               if r["status"] in {"submitted","interview"} and r["follow_up_on"]]
     del result["sent_minimum"]
     result.update(milestones={field:sum(bool(r[field]) for r in sent) for field in EVENTS},
-                  response_window=rates(sent, today),
+                  response_window=rates(sent, today), feedback=feedback(sent, today),
                   by_cv={label:dict(sends=len(items), **rates(items,today))
                          for label,items in sorted(versions.items())},
                   overdue=sum(d < 0 for d in follow), due_next_7_days=sum(0 <= d <= 7 for d in follow))
