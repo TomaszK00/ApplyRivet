@@ -6,13 +6,13 @@ import re
 import json
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "3.4.0"
+VERSION = "3.5.0"
 
 
 def sources():
     core = (ROOT / "SKILL.md").read_text("utf8")
     paths = sorted(re.findall(r"\| (references/[\w-]+\.md) \|", core))
-    if len(set(paths)) != 5 or set(paths) != {p.relative_to(ROOT).as_posix() for p in (ROOT/"references").glob("*.md")}:
+    if len(set(paths)) != 6 or set(paths) != {p.relative_to(ROOT).as_posix() for p in (ROOT/"references").glob("*.md")}:
         raise ValueError("Check reference manifest")
     refs = {p: (ROOT/p).read_text("utf8") for p in paths}
     if not all("# ApplyRivet " + VERSION in s for s in [core, *refs.values()]):

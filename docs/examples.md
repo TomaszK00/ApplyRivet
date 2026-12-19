@@ -34,7 +34,7 @@ Expect a local preview before any disclosure. Changing the file or recipient req
 
 ## Records and upgrades
 
-Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 3.4.0. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
+Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 3.5.0. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
 
 ## Career Dashboard
 
@@ -72,3 +72,13 @@ Use actual paid weeks. Deduct paid leave and holidays once only if included in p
 > Compare current advertised base pay for my role and hiring region. Show dated sources, remove duplicates and separate official statistics. Keep my personal pay out of searches.
 
 Option 10 uses your selected duties and market. With no web access, supply a sample. Five fictional comparable bands of 20–30, 22–32, 24–34, 26–36 and 28–38 have median endpoints of 24 and 34. These endpoints do not predict an individual's earnings. The browser cannot identify duplicate adverts or verify their sources.
+
+## Company Report
+
+> Option 20. Check the employer and this public vacancy. Separate the company's history from the recruiter's authority. Show dated sources and unknowns. Give me interview questions. Do not contact anyone.
+
+For a narrower check, ask “The advert is listed but the sender requests a different upload site. What needs verifying?” The assistant should keep disclosure on hold until the destination is independently corroborated.
+
+For a fictional exercise, [switch between three routes](https://tomaszk00.github.io/ApplyRivet/#company). An official portal can match the posting. An unconfirmed intermediary needs more evidence. A demand for an equipment payment takes precedence over positive company information.
+
+Use a redacted message. Omit personal names, contact details, private files and tracking links. Without web access the assistant can inspect supplied text and describe missing checks. It cannot confirm live status from the text alone.

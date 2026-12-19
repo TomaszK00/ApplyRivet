@@ -12,7 +12,7 @@ SKILL.md README.md PRIVACY.md CHANGELOG.md BEHAVIOR.md
 CONTRIBUTING.md SECURITY.md ROADMAP.md CODE_OF_CONDUCT.md FAQ.md
 .github/ISSUE_TEMPLATE.md .github/PULL_REQUEST_TEMPLATE.md
 docs/README.md docs/index.html docs/calculator.html docs/examples.md docs/benchmarks.md
-references/profile-and-discovery.md references/data-formats.md
+references/company-intelligence.md references/profile-and-discovery.md references/data-formats.md
 references/documents-and-privacy.md references/compensation-interviews-monitoring.md
 references/search-and-ranking.md build.py dashboard.py records.py test_applyrivet.py protect.py""".split())
 RISK = re.compile(r"(?i)[\w.+-]+@[\w.-]+\.[a-z]{2,}|gh[pousr]_[\w]{24,}|github_pat_[\w]{20,}|sk-[\w-]{24,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:\+\d[ -]?)(?:\d[ -]?){9,14}\b|(?:salary|home address|phone|password|api_key)\s*[:=]\s*['\"]?[\w£$€]{4,}")

@@ -13,15 +13,21 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.route{animation:none}}
 #dashboard{background:var(--ink);color:white}#dashboard .label{color:var(--green)}#dashboard .row{align-items:center;gap:16px;margin:12px 0 32px}#dashboard h2{margin:0}#dashboard select{background:#15344b;border:1px solid #6d8797;padding:10px 15px;border-radius:8px;font-weight:bold;max-width:100%}.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.meters div{background:#102d45;border-radius:12px;padding:21px;color:#c7d8e6}.meters strong{display:block;color:white;font-size:36px;line-height:1.35}.board{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;margin:36px 0 0}.board p{color:#c7d8e6;margin:10px 0}.board h3{font-size:24px;letter-spacing:-.035em}.board .rate{font-size:31px;line-height:1.15;color:var(--green);font-weight:bold}#dashboard .note{color:#b6cddd}.bar{display:flex;height:14px;background:#25445e;border-radius:8px;overflow:hidden;margin:18px 0}.bar span{background:var(--green)}.board .try{border-color:#ffc635}#dashboard a{color:var(--green)}
 @media(max-width:760px){.meters{grid-template-columns:1fr 1fr;gap:10px}.meters div{padding:14px;font-size:15px;display:flex;flex-direction:column;justify-content:space-between}.board{grid-template-columns:1fr;gap:14px}.meters strong{font-size:31px}#dashboard .row{align-items:start;flex-direction:column}}
-@media(max-width:530px){nav .links a:nth-child(5){display:none}.links{gap:10px}nav{gap:12px}}
+@media(max-width:530px){nav .links a:nth-child(6){display:none}.links{gap:10px}nav{gap:12px}}
+#company{background:#e1f0e9}#company h2{max-width:820px}#company .deck{max-width:755px;margin-bottom:24px}
+.review{background:white;border:1px solid #bbcfc5;border-radius:18px;padding:clamp(18px,3vw,38px)}.review h3{margin:6px 0 0}.review select{padding:12px 14px;border:1px solid #8ca39e;border-radius:8px;background:white;max-width:100%;font-weight:bold}.review label{display:grid;gap:7px;max-width:100%}
+.decision{border-left:5px solid #008363;background:#effaf6;padding:20px;margin:24px 0;display:grid;grid-template-columns:1fr 3fr;gap:15px}
+.decision[data-level="hold"]{border-color:#b17500;background:#fff5da}.decision[data-level="stop"]{border-color:#ae342a;background:#fff0ec}
+#decisionTitle{font-size:22px;letter-spacing:-.04em}.findings{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.findings article{padding:16px 0;border-top:1px solid #d6dfdc}.findings p{font-size:16px;margin-top:4px}.review details{padding:14px 0}.review li{margin:6px 0}.review ul{padding-left:20px}.review .note{margin:8px 0}
+@media(max-width:825px){.decision,.findings{grid-template-columns:1fr}.decision{gap:4px}.review select{font-size:16px;min-width:0}nav .links{flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <nav aria-label="Main"><a class="brand" href="#"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M2 40 18 5h6L9 40M10 27h18" stroke="#3df1ce" stroke-width="4" fill="#3df1ce"/><path d="M20 7 35 40M21 12 31 2" stroke="white" stroke-width="5"/><circle cx="21" cy="27" r="3" fill="#ffc635"/></svg>ApplyRivet</a>
-<div class="links"><a href="#demo">Career DNA</a><a href="#dashboard">Dashboard</a><a href="calculator.html">Calculator</a><a href="#install">Install</a><a href="https://github.com/TomaszK00/ApplyRivet">GitHub</a><a href="https://github.com/sponsors/TomaszK00">♡ Sponsor</a></div></nav>
+<div class="links"><a href="#demo">Career DNA</a><a href="#company">Job safety</a><a href="#dashboard">Dashboard</a><a href="calculator.html">Calculator</a><a href="#install">Install</a><a href="https://github.com/TomaszK00/ApplyRivet">GitHub</a><a href="https://github.com/sponsors/TomaszK00">♡ Sponsor</a></div></nav>
 <div class="hero"><div>
-<div class="label">ApplyRivet &nbsp; / &nbsp; v3.4.0</div>
+<div class="label">ApplyRivet &nbsp; / &nbsp; v3.5.0</div>
 <h1>You are more<br>than your<br><em>job title.</em></h1>
 <p class="intro">Turn everyday experience into career ideas. Explore roles you might never search for, then try a small task before you commit.</p>
 <div class="cta"><a class="primary" href="#demo">Try Career DNA &nbsp; ↓</a><a href="#install">Get the skill</a></div></div>
@@ -45,6 +51,34 @@
 </div></div><p class="note">These are illustrative career ideas. No live vacancies, uploads or personal data entry. This demo runs in your browser without an AI connection.</p>
 <noscript>Enable JavaScript to switch between fictional examples.</noscript>
 </section>
+<section id="company"><div class="wrap">
+<div class="label">Company Intelligence / Fictional report</div>
+<h2>Real vacancy. Right recruiter?</h2>
+<p class="deck">The job stays the same. Change how you were approached to see which checks matter before sharing a CV. All names, records and dates in this exercise are invented.</p>
+<div class="review">
+<div class="row"><div><div class="label">Case 07 · 12 June 2026</div><h3>Lantern Vale Books</h3><p class="note">Editorial assistant · LV-17</p></div>
+<label><span class="label">Application route</span><select id="contactRoute"><option value="official">Official careers portal</option><option value="agency">Unconfirmed agency</option><option value="fee">Equipment fee request</option></select></label></div>
+<div aria-live="polite" aria-atomic="true">
+<div class="decision" id="decision"><strong id="decisionTitle">Corroborated</strong><p id="routeReason">The listed portal matches the employer’s vacancy [E2]. Review the files and destination before any separate approval.</p></div>
+<p id="routeAction" class="note">No application has been sent. A match never guarantees safety.</p></div>
+<div class="findings">
+<article><strong>Employer · Identified</strong><p>The publisher has operated since 2016. The registry and the careers page identify the same entity [E1, E2].</p></article>
+<article><strong>Vacancy · Listed</strong><p>The careers page lists LV-17 through 30 June. The department and title match the advert [E2].</p></article>
+<article><strong>Finances · Limited evidence</strong><p>Group revenue grew in 2025. No separate profit or cash figures are available for the publisher [E3].</p></article>
+<article><strong>Hiring · Reason unknown</strong><p>Two editorial jobs are listed. The records do not establish whether the team is growing or replacing leavers [E2].</p></article>
+<article><strong>Employee views · Mixed</strong><p>Four anonymous reviews mention helpful colleagues and uneven workloads. The sample cannot establish turnover [E4].</p></article>
+<article><strong>Progression · Check in writing</strong><p>The advert offers mentoring. It gives no schedule or examples of promotion [E2].</p></article>
+</div>
+<details><summary>See the fictional evidence</summary><ul>
+<li>E1 · Registry extract, 10 June 2026. Publisher registered in 2016.</li>
+<li>E2 · Official vacancy and careers index, 12 June 2026. Two openings, including LV-17, its closing date, mentoring and a direct portal link.</li>
+<li>E3 · Parent company annual report, 3 April 2026. Group revenue increased from 2024 to 2025.</li>
+<li>E4 · Four voluntary staff reviews, January to May 2026. Team and location unconfirmed.</li>
+<li>E5 · Agency message, 12 June 2026. Requests a CV through a separate mailbox. No evidence of authority.</li>
+<li>E6 · Unsolicited message, 12 June 2026. Demands a refundable equipment payment today.</li></ul></details>
+<details><summary>Prepare for a verified interview</summary><p>For private practice only. Use an independently verified channel before speaking to anyone.</p>
+<ul><li>Ask whether LV-17 is a new role or a replacement and how deadlines are shared during busy weeks.</li><li>Ask who provides mentoring and how often sessions took place last quarter.</li><li>Practise explaining how you handled competing deadlines and checked an edit. Use only examples you can support.</li><li>Negotiation question: “Could we agree a protected mentoring hour each month and include it in the offer?”</li></ul><p>Confirm the employing entity, hours, base pay, location and probation in writing.</p></details>
+</div><p class="note">This demo does not inspect live links. For a real check, use option 20 with the public vacancy ID or a redacted advert. Never share private access links.</p></div></section>
 <section id="dashboard"><div class="wrap">
 <div class="label">Career Dashboard / Fictional data</div>
 <div class="row"><h2>How is the search going?</h2>
@@ -63,16 +97,16 @@
 <div class="cta"><a class="primary" href="calculator.html">Open the calculator →</a><a href="calculator.html#bands">Check salary ranges</a></div>
 <p class="note">Try a fictional example or enter rounded figures. Calculations run locally in your browser.</p></section>
 <section id="install"><div class="wrap"><div class="label">Get started / Personal use</div><h2>Choose your edition.</h2>
-<div class="grid"><article><div class="label">01 / Folder support</div><h3>Modular</h3><p>One short menu and five focused guides. Extract the applyrivet folder into your assistant’s skills directory.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.4.0/ApplyRivet-3.4.0-modular.zip">Download modular ZIP ↓</a></article>
-<article><div class="label">02 / One file</div><h3>Standalone</h3><p>All instructions in one SKILL.md. Extract it, attach it to a fresh chat and ask the assistant to follow it.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.4.0/ApplyRivet-3.4.0-standalone.zip">Download standalone ZIP ↓</a></article>
-<article><div class="label">Optional / Private records</div><h3>Templates</h3><p>Keep your profile, preferences and applications in your own files. Store completed copies outside public repositories.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.4.0/ApplyRivet-3.4.0-templates.zip">Download templates ZIP ↓</a></article></div>
+<div class="grid"><article><div class="label">01 / Folder support</div><h3>Modular</h3><p>One short menu and six focused guides. Extract the applyrivet folder into your assistant’s skills directory.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.5.0/ApplyRivet-3.5.0-modular.zip">Download modular ZIP ↓</a></article>
+<article><div class="label">02 / One file</div><h3>Standalone</h3><p>All instructions in one SKILL.md. Extract it, attach it to a fresh chat and ask the assistant to follow it.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.5.0/ApplyRivet-3.5.0-standalone.zip">Download standalone ZIP ↓</a></article>
+<article><div class="label">Optional / Private records</div><h3>Templates</h3><p>Keep your profile, preferences and applications in your own files. Store completed copies outside public repositories.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.5.0/ApplyRivet-3.5.0-templates.zip">Download templates ZIP ↓</a></article></div>
 <p class="note">Choose one edition. Keep the included licence. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/docs/examples.md">Setup examples</a> · <a href="https://github.com/TomaszK00/ApplyRivet/releases/latest">Latest release and checksums</a></p></div></section>
 <section class="wrap"><div class="label">Using ApplyRivet</div><h2>Before you start.</h2>
 <details><summary>What can I ask after exploring careers?</summary><p>Try “Compare two vacancies against my requirements”, “Tailor my CV using only verified experience” or “Run a practice interview”. Live search, documents and scheduling depend on your assistant’s tools.</p></details>
 <details><summary>Where does my information go?</summary><p>This GitHub Pages demo uses fixed examples with no analytics or form. Your assistant and connected services have their own data policies. Review every preview before approving an upload, remote autosave or submission. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/PRIVACY.md">Privacy guide</a></p></details>
 <details><summary>Can I use it to find paid work?</summary><p>Yes. Personal job searches are covered by the noncommercial licence. Commercial services need separate permission. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/LICENSE">Licence terms</a></p></details>
 </section></main>
-<footer><div class="wrap"><div class="row"><strong>ApplyRivet 3.4.0</strong><div class="links"><a href="https://github.com/TomaszK00/ApplyRivet/discussions">Discussions</a><a href="https://github.com/TomaszK00/ApplyRivet/releases">Release history</a><a href="https://github.com/sponsors/TomaszK00">Sponsor</a></div></div><p>Use fictional examples in public conversations. Never post a CV or private records.</p></div></footer>
+<footer><div class="wrap"><div class="row"><strong>ApplyRivet 3.5.0</strong><div class="links"><a href="https://github.com/TomaszK00/ApplyRivet/discussions">Discussions</a><a href="https://github.com/TomaszK00/ApplyRivet/releases">Release history</a><a href="https://github.com/sponsors/TomaszK00">Sponsor</a></div></div><p>Use fictional examples in public conversations. Never post a CV or private records.</p></div></footer>
 <script>
 const el = id => document.getElementById(id);
 const choices = [...document.querySelectorAll('.tabs button')];
@@ -132,5 +166,19 @@ function updateReport(){
 }
 el('cvFilter').addEventListener('change',updateReport);
 updateReport();
+const routes={
+ official:['clear','Corroborated','The official posting links to this application portal [E2]. Check the exact files and destination before any separate approval.','No application has been sent. A match never guarantees safety.'],
+ agency:['hold','Unverified','The agency asks for a CV at a different mailbox [E5]. The job is listed, but nothing confirms the agency’s authority.','Hold the application. Find the employer’s published contact independently and verify the agency for LV-17.'],
+ fee:['stop','High concern','A message demands payment for equipment today [E6]. The real vacancy does not validate this request.','Stop. Do not pay, reply or share documents. Use an independently located official channel to verify or report the message.']
+};
+function reviewRoute(){
+ const [level,title,reason,action]=routes[el('contactRoute').value];
+ el('decision').dataset.level=level;
+ el('decisionTitle').textContent=title;
+ el('routeReason').textContent=reason;
+ el('routeAction').textContent=action;
+}
+el('contactRoute').addEventListener('change',reviewRoute);
+reviewRoute();
 </script>
 </body></html>

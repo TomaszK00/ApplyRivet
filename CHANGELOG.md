@@ -1,5 +1,12 @@
 # Changes
 
+## 3.5.0
+
+- Add Company Intelligence and Job Safety under option 20. Preserve options 1–19.
+- Separate employer, vacancy and recipient evidence. Keep unknowns visible and block unverified disclosures.
+- Turn findings into interview preparation and explore three fictional recruitment routes.
+- Include six references in the modular edition and the same guidance in the standalone edition. No private record migration required.
+
 ## 3.4.0
 
 - Option 10 compares salary evidence with dated sources and sample counts.
