@@ -20,14 +20,23 @@
 .decision[data-level="hold"]{border-color:#b17500;background:#fff5da}.decision[data-level="stop"]{border-color:#ae342a;background:#fff0ec}
 #decisionTitle{font-size:22px;letter-spacing:-.04em}.findings{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.findings article{padding:16px 0;border-top:1px solid #d6dfdc}.findings p{font-size:16px;margin-top:4px}.review details{padding:14px 0}.review li{margin:6px 0}.review ul{padding-left:20px}.review .note{margin:8px 0}
 @media(max-width:825px){.decision,.findings{grid-template-columns:1fr}.decision{gap:4px}.review select{font-size:16px;min-width:0}nav .links{flex-wrap:wrap}}
+#growth .deck{max-width:780px}.lab{display:grid;grid-template-columns:2fr 3fr;margin:32px 0;border-radius:20px;overflow:hidden;background:white}
+.lab>div{padding:clamp(18px,3vw,40px)}.lab h3{margin:8px 0 18px}.controls{background:var(--ink);color:white}
+#practice{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+#practice button{background:transparent;border:1px solid #9cb7bf;border-radius:24px;padding:9px 16px}
+#practice button:before{content:"+ " }#practice button[aria-pressed=true]{background:var(--green);color:var(--ink)}
+#practice button[aria-pressed=true]:before{content:"✓ "}#resetSkills{background:none;border:none;padding:8px 0;text-decoration:underline}
+#growthRoles div{border-top:1px solid #cee1dc;padding:15px 0;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+#growthRoles .met{color:var(--teal);font-weight:bold}
+@media(max-width:960px){nav .links{flex-wrap:wrap;gap:12px}.lab{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <nav aria-label="Main"><a class="brand" href="#"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M2 40 18 5h6L9 40M10 27h18" stroke="#3df1ce" stroke-width="4" fill="#3df1ce"/><path d="M20 7 35 40M21 12 31 2" stroke="white" stroke-width="5"/><circle cx="21" cy="27" r="3" fill="#ffc635"/></svg>ApplyRivet</a>
-<div class="links"><a href="#demo">Career DNA</a><a href="#company">Job safety</a><a href="#dashboard">Dashboard</a><a href="calculator.html">Calculator</a><a href="#install">Install</a><a href="https://github.com/TomaszK00/ApplyRivet">GitHub</a><a href="https://github.com/sponsors/TomaszK00">♡ Sponsor</a></div></nav>
+<div class="links"><a href="#demo">Career DNA</a><a href="#growth">Simulator</a><a href="#company">Job safety</a><a href="#dashboard">Dashboard</a><a href="calculator.html">Calculator</a><a href="#install">Install</a><a href="https://github.com/TomaszK00/ApplyRivet">GitHub</a><a href="https://github.com/sponsors/TomaszK00">♡ Sponsor</a></div></nav>
 <div class="hero"><div>
-<div class="label">ApplyRivet &nbsp; / &nbsp; v3.5.0</div>
+<div class="label">ApplyRivet &nbsp; / &nbsp; v3.6.0</div>
 <h1>You are more<br>than your<br><em>job title.</em></h1>
 <p class="intro">Turn everyday experience into career ideas. Explore roles you might never search for, then try a small task before you commit.</p>
 <div class="cta"><a class="primary" href="#demo">Try Career DNA &nbsp; ↓</a><a href="#install">Get the skill</a></div></div>
@@ -50,6 +59,28 @@
 <div aria-live="polite" aria-atomic="true"><div class="label" id="direction">01 / Familiar work</div><h3 id="job">Visitor services assistant</h3><p id="why">Helping families navigate a museum translates to welcoming visitors and explaining routes. Handling busy queues is untested.</p><p class="try"><strong>Try this</strong> <span id="experiment">Give a friend directions to two exhibits. Can they find both without asking for help?</span></p></div>
 </div></div><p class="note">These are illustrative career ideas. No live vacancies, uploads or personal data entry. This demo runs in your browser without an AI connection.</p>
 <noscript>Enable JavaScript to switch between fictional examples.</noscript>
+</section>
+<section class="wrap" id="growth">
+<div class="label">Career Simulator / Fictional exercise</div>
+<h2>What would one new skill change?</h2>
+<p class="deck">Alex already helps visitors. Try adding skills to see which of four museum roles would have all their listed skills covered. This exercise does not assess eligibility or predict a job offer.</p>
+<div class="lab">
+<div class="controls"><h3>Skills to practise</h3>
+<p>Select any combination. Alex’s real profile stays unchanged.</p>
+<div id="practice" role="group" aria-label="Hypothetical skills">
+<button type="button" aria-pressed="false">Scheduling</button>
+<button type="button" aria-pressed="false">Copywriting</button>
+<button type="button" aria-pressed="false">Budgeting</button>
+</div>
+<button type="button" id="resetSkills">Reset scenario</button>
+</div>
+<div class="sample" aria-live="polite" aria-atomic="true">
+<div class="label">Listed skills covered · baseline 1 of 4</div>
+<h3 id="covered"></h3>
+<div id="growthRoles"></div>
+</div></div>
+<noscript>Enable JavaScript to compare the four fictional roles.</noscript>
+<p>Want a plan for your own search? Choose <strong>21</strong> in ApplyRivet and ask for a 90-day plan using dated vacancies, your weekly hours and your budget.</p>
 </section>
 <section id="company"><div class="wrap">
 <div class="label">Company Intelligence / Fictional report</div>
@@ -97,16 +128,16 @@
 <div class="cta"><a class="primary" href="calculator.html">Open the calculator →</a><a href="calculator.html#bands">Check salary ranges</a></div>
 <p class="note">Try a fictional example or enter rounded figures. Calculations run locally in your browser.</p></section>
 <section id="install"><div class="wrap"><div class="label">Get started / Personal use</div><h2>Choose your edition.</h2>
-<div class="grid"><article><div class="label">01 / Folder support</div><h3>Modular</h3><p>One short menu and six focused guides. Extract the applyrivet folder into your assistant’s skills directory.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.5.0/ApplyRivet-3.5.0-modular.zip">Download modular ZIP ↓</a></article>
-<article><div class="label">02 / One file</div><h3>Standalone</h3><p>All instructions in one SKILL.md. Extract it, attach it to a fresh chat and ask the assistant to follow it.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.5.0/ApplyRivet-3.5.0-standalone.zip">Download standalone ZIP ↓</a></article>
-<article><div class="label">Optional / Private records</div><h3>Templates</h3><p>Keep your profile, preferences and applications in your own files. Store completed copies outside public repositories.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.5.0/ApplyRivet-3.5.0-templates.zip">Download templates ZIP ↓</a></article></div>
+<div class="grid"><article><div class="label">01 / Folder support</div><h3>Modular</h3><p>One short menu and six focused guides. Extract the applyrivet folder into your assistant’s skills directory.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.6.0/ApplyRivet-3.6.0-modular.zip">Download modular ZIP ↓</a></article>
+<article><div class="label">02 / One file</div><h3>Standalone</h3><p>All instructions in one SKILL.md. Extract it, attach it to a fresh chat and ask the assistant to follow it.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.6.0/ApplyRivet-3.6.0-standalone.zip">Download standalone ZIP ↓</a></article>
+<article><div class="label">Optional / Private records</div><h3>Templates</h3><p>Keep your profile, preferences and applications in your own files. Store completed copies outside public repositories.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.6.0/ApplyRivet-3.6.0-templates.zip">Download templates ZIP ↓</a></article></div>
 <p class="note">Choose one edition. Keep the included licence. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/docs/examples.md">Setup examples</a> · <a href="https://github.com/TomaszK00/ApplyRivet/releases/latest">Latest release and checksums</a></p></div></section>
 <section class="wrap"><div class="label">Using ApplyRivet</div><h2>Before you start.</h2>
 <details><summary>What can I ask after exploring careers?</summary><p>Try “Compare two vacancies against my requirements”, “Tailor my CV using only verified experience” or “Run a practice interview”. Live search, documents and scheduling depend on your assistant’s tools.</p></details>
 <details><summary>Where does my information go?</summary><p>This GitHub Pages demo uses fixed examples with no analytics or form. Your assistant and connected services have their own data policies. Review every preview before approving an upload, remote autosave or submission. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/PRIVACY.md">Privacy guide</a></p></details>
 <details><summary>Can I use it to find paid work?</summary><p>Yes. Personal job searches are covered by the noncommercial licence. Commercial services need separate permission. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/LICENSE">Licence terms</a></p></details>
 </section></main>
-<footer><div class="wrap"><div class="row"><strong>ApplyRivet 3.5.0</strong><div class="links"><a href="https://github.com/TomaszK00/ApplyRivet/discussions">Discussions</a><a href="https://github.com/TomaszK00/ApplyRivet/releases">Release history</a><a href="https://github.com/sponsors/TomaszK00">Sponsor</a></div></div><p>Use fictional examples in public conversations. Never post a CV or private records.</p></div></footer>
+<footer><div class="wrap"><div class="row"><strong>ApplyRivet 3.6.0</strong><div class="links"><a href="https://github.com/TomaszK00/ApplyRivet/discussions">Discussions</a><a href="https://github.com/TomaszK00/ApplyRivet/releases">Release history</a><a href="https://github.com/sponsors/TomaszK00">Sponsor</a></div></div><p>Use fictional examples in public conversations. Never post a CV or private records.</p></div></footer>
 <script>
 const el = id => document.getElementById(id);
 const choices = [...document.querySelectorAll('.tabs button')];
@@ -180,5 +211,48 @@ function reviewRoute(){
 }
 el('contactRoute').addEventListener('change',reviewRoute);
 reviewRoute();
+</script>
+<script id="growthModel">
+const museumRoles=[
+  ['Visitor host',[]],
+  ['Tour coordinator',['Scheduling']],
+  ['Exhibition writer',['Copywriting']],
+  ['Event planner',['Scheduling','Budgeting']]
+];
+function growthScenario(skills){
+  return museumRoles.map(([role,required])=>({
+    role, missing:required.filter(skill=>!skills.includes(skill))
+  }));
+}
+</script>
+<script>
+(()=>{
+ const options=[...document.querySelectorAll('#practice button')];
+ const output=document.getElementById('growthRoles');
+ function render(){
+   const selected=options.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent);
+   const rows=growthScenario(selected);
+   const count=rows.filter(row=>!row.missing.length).length;
+   document.getElementById('covered').textContent=count+' of '+rows.length+' roles · +'+(count-1)+' from baseline';
+   output.replaceChildren();
+   for(const {role,missing} of rows){
+     const row=document.createElement('div'),title=document.createElement('strong'),status=document.createElement('span');
+     title.textContent=role;
+     status.textContent=missing.length?'Needs '+missing.join(' and '):'✓ Covered';
+     if(!missing.length)status.className='met';
+     row.append(title,status);
+     output.append(row);
+   }
+ }
+ for(const b of options)b.addEventListener('click',()=>{
+   b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
+   render();
+ });
+ document.getElementById('resetSkills').addEventListener('click',()=>{
+   for(const b of options)b.setAttribute('aria-pressed','false');
+   render();
+ });
+ render();
+})();
 </script>
 </body></html>

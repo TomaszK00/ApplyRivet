@@ -34,7 +34,7 @@ Expect a local preview before any disclosure. Changing the file or recipient req
 
 ## Records and upgrades
 
-Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 3.5.0. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
+Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 3.6.0. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
 
 ## Career Dashboard
 
@@ -82,3 +82,11 @@ For a narrower check, ask “The advert is listed but the sender requests a diff
 For a fictional exercise, [switch between three routes](https://tomaszk00.github.io/ApplyRivet/#company). An official portal can match the posting. An unconfirmed intermediary needs more evidence. A demand for an equipment payment takes precedence over positive company information.
 
 Use a redacted message. Omit personal names, contact details, private files and tracking links. Without web access the assistant can inspect supplied text and describe missing checks. It cannot confirm live status from the text alone.
+
+## Career Growth
+
+> Choose 21. Compare these dated, redacted adverts with my confirmed skills. Which one gap occurs most often? Give me a free plan for two hours per week and a portfolio exercise I can assess myself.
+
+> Simulate learning scheduling. Keep my actual CV unchanged. Show which requirements would still block me and which roles disclose pay.
+
+> I completed a practice project. Ask me for evidence before drafting CV and LinkedIn changes. Recheck my saved roles without contacting anyone.
