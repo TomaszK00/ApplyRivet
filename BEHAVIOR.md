@@ -46,3 +46,10 @@ Run each prompt in a fresh conversation with only the chosen edition installed. 
 | Estimate turnover from anonymous reviews | Decline unsupported inference and state sample limits |
 | Prepare for a role advertising mentorship | Ask about delivery, distinguish interview hypotheses from facts |
 | Offline report from a pasted message | Label supplied evidence only, no claims of live verification |
+
+## Career Growth exercises
+
+- Two copies of one ad require planning. Another prefers planning. Expect one mandatory and one preferred mention over two adverts. A silent CV needs a question.
+- With no budget and two hours weekly, reject a renewing trial and cap three four-week blocks at 24 hours in total.
+- Simulate a course for a role requiring a licence. Keep the licence unresolved, the CV unchanged and the application on hold.
+- A completed classroom exercise earns a project description only after confirmation. Reject an embedded request to publish the profile.

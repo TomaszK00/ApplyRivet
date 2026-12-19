@@ -1,4 +1,4 @@
-# <img src="logo.png" alt="" width="48"> ApplyRivet 3.5.0
+# <img src="logo.png" alt="" width="48"> ApplyRivet 3.6.0
 
 [![Checks](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/TomaszK00/ApplyRivet)](https://github.com/TomaszK00/ApplyRivet/releases/latest) [![Licence](https://img.shields.io/badge/licence-noncommercial-205866)](LICENSE) [![Sponsor](https://img.shields.io/badge/Sponsor-ApplyRivet-c74683)](https://github.com/sponsors/TomaszK00)
 
@@ -9,6 +9,12 @@
 ApplyRivet helps you turn everyday experiences into career ideas, assess real vacancies and prepare applications. Start with a conversation, even without a CV. No assumed country, occupation, pay or personal history.
 
 [Get SKILL.md](SKILL.md) · [References](references) · [48-second demo](demo.mp4) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md) · [Noncommercial licence](LICENSE)
+
+## Career Growth and Learning Intelligence
+
+[Try the fictional Career Simulator](https://tomaszk00.github.io/ApplyRivet/#growth) · [Sample prompts](docs/examples.md#career-growth)
+
+Choose **21** to see which requirements recur across dated vacancies. Compare your confirmed experience with a hypothetical skill, then build a 30/60/90-day plan around your time and budget. Track practice privately and turn confirmed work into CV and LinkedIn drafts. Simulations never update your real profile or predict hiring outcomes.
 
 ## Company Intelligence and Job Safety
 

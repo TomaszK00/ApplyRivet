@@ -26,7 +26,7 @@ Choose modular for hosts supporting folders. Otherwise choose standalone. Both s
 
 ### Can I keep my 3.1.0 tracker?
 
-Yes. Release 3.5.0 reads basic 3.1.0 trackers and adds an optional dated CSV. Keep your files private.
+Yes. Release 3.6.0 reads basic 3.1.0 trackers and adds an optional dated CSV. Keep your files private.
 
 ### Why are some sent applications missing from the response rate?
 
@@ -51,3 +51,7 @@ No. A registered business and a real opening can coexist with an unauthorised se
 ### Can I use the website to scan an advert?
 
 The website gives a fictional demonstration only. Ask your assistant for a Company Report using public details. Current checks require access to public sources.
+
+## Does the simulator change my CV?
+
+No. A scenario changes only the comparison. Confirm what you actually completed before requesting a CV revision. A course, a project and professional experience are different claims.

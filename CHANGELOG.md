@@ -1,5 +1,10 @@
 # Changes
 
+## 3.6.0
+
+- Added option 21 for evidence-based gap analysis, learning plans, portfolio reviews and confirmed CV updates.
+- Added a fictional Career Simulator with a fixed baseline and independent skill combinations. Existing data formats are unchanged.
+
 ## 3.5.0
 
 - Add Company Intelligence and Job Safety under option 20. Preserve options 1–19.

@@ -1,6 +1,8 @@
 # Roadmap
 
-## Available in 3.5
+## Available in 3.6
+
+- Career Growth, 30/60/90-day learning plans, Career Simulator and evidence-based CV updates
 
 - Company Intelligence, vacancy safety checks and evidence-based interview preparation
 
@@ -16,7 +18,6 @@
 
 | Area | User benefit | Acceptance check |
 | --- | --- | --- |
-| Learning plan | Choose a useful skill to practise | Connect a recurring gap to dated vacancy evidence and a free exercise |
 | Feedback | Learn from application outcomes | Show sample size and avoid causal claims |
 
 Priorities may change. Share feedback with a fictional example. Privacy and consent checks apply to every milestone.
