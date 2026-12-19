@@ -56,6 +56,9 @@ def build(dest):
                 info.external_attr = 0o100644 << 16
                 z.writestr(info, text.encode("utf8"))
         outputs.append(sha256(path.read_bytes()).hexdigest() + "  " + path.name)
+    direct = dest / f"ApplyRivet-{VERSION}-standalone.md"
+    direct.write_bytes((standalone(core, refs) + "\n\n## Full licence\n\n" + licence).encode("utf8"))
+    outputs.append(sha256(direct.read_bytes()).hexdigest() + "  " + direct.name)
     calculator = dest / f"ApplyRivet-{VERSION}-calculator.html"
     calculator.write_bytes((ROOT/"docs/calculator.html").read_text("utf8").encode("utf8"))
     outputs.append(sha256(calculator.read_bytes()).hexdigest() + "  " + calculator.name)
