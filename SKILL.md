@@ -3,7 +3,7 @@ name: applyrivet
 description: Guide first-time job seekers with Guided Start, help people get started without a CV, analyse skill gaps, create learning plans, simulate career changes, update CVs from confirmed learning, check employers and recruitment risks with Company Intelligence, explore Career DNA and discover career paths and transferable skills, interview a candidate, set job preferences, search and rank vacancies, tailor CVs, benchmark salaries with Salary Intelligence and compare offers with the Job Change Calculator, audit CV privacy, simulate interviews, prepare or submit authorised applications, track replies, review a labelled CV trial with Trial Review, review recruiter feedback and compare application outcomes over time, compare CV outcomes in Career Dashboard and set job alerts. Use for career changes, first jobs and unexpected opportunities.
 ---
 
-# ApplyRivet 4.1.0
+# ApplyRivet 4.1.1
 
 ## Non-negotiable rules
 
@@ -158,4 +158,4 @@ An advert asks for ownership of a department budget. A CV says the candidate tra
 
 ## Terms
 
-ApplyRivet 4.1 is for personal and noncommercial use. Individuals may use it to seek paid employment. See the project LICENSE for redistribution terms. Retain this notice.
+ApplyRivet 4.1.1 is licensed for personal noncommercial use by individuals on their own behalf, including seeking paid employment. Organisational and commercial use require separate written permission. See the project LICENSE (version 1.1) for full terms. Retain this notice.

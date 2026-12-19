@@ -45,7 +45,7 @@ Porównaj dwie oferty na podstawie anonimowych warunków. Wskaż brakujące zał
 Pomóż mi przeanalizować zanonimizowane opinie rekruterów i zaplanować jedną zmianę na 14 dni. Nie wnioskuj z ciszy.
 Prywatność i licencja
 Ta strona działa w przeglądarce, nie zbiera CV, nie śledzi użytkowników ani nie wysyła aplikacji. Zewnętrzne aplikacje AI mają własne zasady. Każda wysyłka wymaga świeżej zgody po podglądzie.
-Użytek osobisty i niekomercyjny, w tym poszukiwanie płatnej pracy. Usługi komercyjne wymagają odrębnej zgody.
+Licencja 1.1 zezwala osobom prywatnym na własny użytek niekomercyjny, w tym szukanie płatnej pracy. Każda organizacja (także szkoła, fundacja i urząd pracy) oraz użytek komercyjny wymagają odrębnej pisemnej zgody właściciela.
 Dyskusje i opinie
 Kod i wydania na GitHubie""", "Odkrywaj zawody|Znajdź lub sprawdź pracę|Dopasuj CV|Przygotuj aplikację|Ćwicz rozmowę|Porównaj oferty|Przeanalizuj odpowiedzi",
 "Career DNA|Symulator kariery|Bezpieczeństwo ofert|Panel aplikacji|Informacje zwrotne|Ocena eksperymentu CV|Kalkulator zmiany pracy",
@@ -85,7 +85,7 @@ Compara dos ofertas con condiciones anónimas. Señala los datos que faltan ante
 Ayúdame a revisar comentarios anonimizados y a planear un cambio durante 14 días. No saques conclusiones del silencio.
 Privacidad y licencia
 Esta página funciona en el navegador, no recoge CV, no rastrea usuarios ni envía candidaturas. Las aplicaciones de IA externas tienen sus propias políticas. Cada envío necesita una nueva aprobación tras revisar la vista previa.
-Uso personal y no comercial, incluida la búsqueda de empleo remunerado. Los servicios comerciales necesitan permiso independiente.
+La licencia 1.1 permite el uso personal no comercial por particulares, incluida la búsqueda de empleo remunerado. Toda organización (incluidas escuelas, fundaciones y servicios públicos de empleo) y todo uso comercial requieren autorización escrita aparte.
 Debates y opiniones
 Código y versiones en GitHub""","Explorar profesiones|Buscar o comprobar empleo|Adaptar mi CV|Preparar una candidatura|Practicar una entrevista|Comparar ofertas|Revisar respuestas",
 "ADN profesional|Simulador de carrera|Seguridad de las ofertas|Panel de candidaturas|Comentarios de selección|Evaluación de una prueba de CV|Calculadora de cambio de empleo",
@@ -125,7 +125,7 @@ Vergleiche zwei Angebote anhand anonymisierter Bedingungen. Nenne fehlende Annah
 Hilf mir, anonymisiertes Feedback zu prüfen und eine Änderung für 14 Tage zu planen. Ziehe keine Schlüsse aus Schweigen.
 Datenschutz und Lizenz
 Diese Seite läuft im Browser, erfasst keine Lebensläufe, verfolgt keine Nutzer und sendet keine Bewerbungen. Externe KI-Apps haben eigene Regeln. Jeder Versand erfordert eine neue Zustimmung nach der Vorschau.
-Persönliche und nichtkommerzielle Nutzung, einschließlich der Suche nach bezahlter Arbeit. Kommerzielle Dienste brauchen eine gesonderte Erlaubnis.
+Lizenz 1.1 erlaubt Privatpersonen die persönliche nichtkommerzielle Nutzung einschließlich der Suche nach bezahlter Arbeit. Jede Organisation (auch Schulen, Stiftungen und Arbeitsämter) sowie jede kommerzielle Nutzung erfordern eine gesonderte schriftliche Genehmigung.
 Diskussionen und Feedback
 Code und Versionen auf GitHub""","Berufe entdecken|Stellen finden oder prüfen|Lebenslauf anpassen|Bewerbung vorbereiten|Interview üben|Angebote vergleichen|Antworten auswerten",
 "Karriere-DNA|Karrieresimulator|Sichere Stellenangebote|Bewerbungsübersicht|Bewerbungsfeedback|Auswertung eines Lebenslauf-Tests|Jobwechsel-Rechner",
@@ -165,7 +165,7 @@ Comparez deux offres aux conditions anonymisées. Signalez les hypothèses manqu
 Aidez-moi à examiner des retours anonymisés et à prévoir un changement pendant 14 jours. Ne tirez aucune conclusion du silence.
 Confidentialité et licence
 Cette page fonctionne dans le navigateur, ne collecte pas de CV, ne suit pas les utilisateurs et n’envoie pas de candidature. Les applications d’IA externes ont leurs propres règles. Chaque envoi exige un nouvel accord après aperçu.
-Usage personnel et non commercial, y compris la recherche d’un emploi rémunéré. Les services commerciaux nécessitent une autorisation distincte.
+La licence 1.1 autorise l’usage personnel non commercial par les particuliers, y compris la recherche d’emploi rémunéré. Tout organisme (y compris écoles, fondations et services publics de l’emploi) et tout usage commercial nécessitent une autorisation écrite distincte.
 Discussions et avis
 Code et versions sur GitHub""","Explorer les métiers|Trouver ou vérifier un emploi|Adapter mon CV|Préparer une candidature|S’entraîner à un entretien|Comparer des offres|Analyser les réponses",
 "ADN professionnel|Simulateur de carrière|Sécurité des offres|Tableau des candidatures|Retours sur les candidatures|Évaluation d’un essai de CV|Calculateur de changement d’emploi",
@@ -205,7 +205,7 @@ Compare duas ofertas com condições anônimas. Aponte as informações que falt
 Ajude-me a analisar comentários anonimizados e planejar uma mudança por 14 dias. Não tire conclusões do silêncio.
 Privacidade e licença
 Esta página funciona no navegador, não coleta currículos, não rastreia usuários nem envia candidaturas. Aplicativos externos de IA têm suas próprias políticas. Cada envio exige nova aprovação após a prévia.
-Uso pessoal e não comercial, inclusive para procurar emprego remunerado. Serviços comerciais exigem autorização separada.
+A licença 1.1 permite uso pessoal não comercial por indivíduos, inclusive a busca de emprego remunerado. Toda organização (inclusive escolas, fundações e serviços públicos de emprego) e todo uso comercial exigem autorização escrita separada.
 Discussões e opiniões
 Código e versões no GitHub""","Explorar profissões|Buscar ou verificar vagas|Adaptar meu currículo|Preparar candidatura|Praticar entrevista|Comparar ofertas|Analisar respostas",
 "DNA profissional|Simulador de carreira|Segurança das vagas|Painel de candidaturas|Retorno das candidaturas|Avaliação de teste de currículo|Calculadora de mudança de emprego",
@@ -245,7 +245,7 @@ Confronta due offerte con condizioni anonime. Indica i dati mancanti prima di ca
 Aiutami a esaminare feedback anonimizzati e a pianificare un cambiamento per 14 giorni. Non trarre conclusioni dal silenzio.
 Privacy e licenza
 Questa pagina funziona nel browser, non raccoglie CV, non traccia gli utenti e non invia candidature. Le app di IA esterne hanno regole proprie. Ogni invio richiede una nuova approvazione dopo l’anteprima.
-Uso personale e non commerciale, inclusa la ricerca di lavoro retribuito. I servizi commerciali richiedono un’autorizzazione separata.
+La licenza 1.1 consente l’uso personale non commerciale da parte di privati, inclusa la ricerca di lavoro retribuito. Ogni organizzazione (incluse scuole, fondazioni e servizi pubblici per l’impiego) e ogni uso commerciale richiedono un’autorizzazione scritta distinta.
 Discussioni e opinioni
 Codice e versioni su GitHub""","Esplorare professioni|Trovare o verificare offerte|Adattare il CV|Preparare una candidatura|Esercitarsi per un colloquio|Confrontare offerte|Esaminare le risposte",
 "DNA professionale|Simulatore di carriera|Sicurezza delle offerte|Pannello candidature|Feedback sulle candidature|Valutazione di una prova del CV|Calcolatore per il cambio di lavoro",
@@ -379,7 +379,7 @@ def render(lang):
 <p class="note"><a href="{base}templates.zip">{t["templates"]}</a> · <a href="{base}standalone.zip">{t["optional_zip"]}</a></p></div></section>
 <section id="start"><div class="wrap"><h2>{t["evidence"]}</h2><p>{t["choose_task"]}</p><div class="prompt"><label for="task">{t["start"]}</label><select id="task">{options}</select><div id="messages" aria-live="polite">{prompt_nodes}</div><button type="button" class="btn primary" id="copyTask">{t["use_prompt"]}</button><span role="status" class="notice" id="taskNotice"></span></div><details open><summary>{MENU_LABELS[lang]}</summary><div class="prompt"><select id="shortcut" aria-label="{MENU_LABELS[lang]}">{shortcut_options}</select><button class="btn primary" type="button" id="copyShortcut">{t["use_prompt"]}</button><span class="notice" role="status" id="shortcutNotice"></span></div></details></div></section>
 <section id="features"><div class="wrap"><h2>{t["features"]}</h2><p>{t["english_note"]}</p><div class="feature-list">{features}</div></div></section>
-<section><div class="wrap"><h2>{t["privacy_title"]}</h2><p>{t["privacy"]}</p><p>{t["licence"]} <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/LICENSE">LICENSE</a></p></div></section>{sponsor_markup(lang)}</main>
+<section><div class="wrap"><h2>{t["privacy_title"]}</h2><p>{t["privacy"]}</p><p>{t["licence"]} <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/LICENSE">LICENSE</a> · <a href="https://github.com/TomaszK00/ApplyRivet/discussions">GitHub Discussions</a></p></div></section>{sponsor_markup(lang)}</main>
 <footer><div class="wrap"><strong>ApplyRivet {build.VERSION}</strong><div class="links"><a href="https://github.com/TomaszK00/ApplyRivet/discussions">{t["discussion"]}</a><a href="https://github.com/TomaszK00/ApplyRivet">{t["github"]}</a><a href="{SPONSOR_URL}" rel="noreferrer">{SPONSOR_NAV[lang]}</a></div>{counter_markup(lang)}</div></footer>
 <script>
 (()=>{{const get=id=>document.getElementById(id),task=get('task'),messages=[...get('messages').children];

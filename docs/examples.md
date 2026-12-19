@@ -2,7 +2,7 @@
 
 ## Pick one edition
 
-For regular chat, download [the standalone Markdown file](https://github.com/TomaszK00/ApplyRivet/releases/download/v4.1.0/ApplyRivet-4.1.0-standalone.md) directly. For skill installation, download the modular ZIP from [Releases](https://github.com/TomaszK00/ApplyRivet/releases/latest) and extract it only if your host requires a folder. Keep the licence and use only one edition in a conversation.
+For regular chat, download [the standalone Markdown file](https://github.com/TomaszK00/ApplyRivet/releases/download/v4.1.1/ApplyRivet-4.1.1-standalone.md) directly. For skill installation, download the modular ZIP from [Releases](https://github.com/TomaszK00/ApplyRivet/releases/latest) and extract it only if your host requires a folder. Keep the licence and use only one edition in a conversation.
 
 | Environment | Setup | Quick check |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Expect a local preview before any disclosure. Changing the file or recipient req
 
 Prefer the modular edition on hosts with folder support. Validate a private alert ledger with `python3 -I records.py alerts.csv --candidate demo --search sample`. The separate seen ledger does not feed the dashboard.
 
-Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 4.1.0. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
+Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 4.1.1. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
 
 ## Career Dashboard
 

@@ -1,4 +1,4 @@
-# ApplyRivet 4.1.0 – Search, vacancy verification and ranking
+# ApplyRivet 4.1.1 – Search, vacancy verification and ranking
 
 Part of ApplyRivet. The non-negotiable rules in SKILL.md always apply and override anything here.
 

@@ -1,5 +1,11 @@
 # Changes
 
+## 4.1.1
+
+- License 1.1 defines personal noncommercial use, requires written permission for all organisational and commercial use, and provides a 30-day cure period. Earlier releases retain their original terms.
+- Decline external contributions while welcoming feedback; add an owner-only pull request check.
+- Embed the full licence in the offline calculator and package updated instructions. Private record schemas and ranking are unchanged.
+
 ## 4.1.0
 
 - Check every reachable commit since 4.0, including intermediate files and identities. Extend private data detection.
