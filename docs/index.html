@@ -29,6 +29,10 @@
 #growthRoles div{border-top:1px solid #cee1dc;padding:15px 0;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
 #growthRoles .met{color:var(--teal);font-weight:bold}
 @media(max-width:960px){nav .links{flex-wrap:wrap;gap:12px}.lab{grid-template-columns:1fr}}
+#feedback{background:#e1f0e9}#feedback .deck{max-width:760px;margin-bottom:24px}
+#feedbackCase{display:block;margin:8px 0 20px;max-width:100%}
+#feedback .decision{grid-template-columns:minmax(0,1fr) 2fr}
+@media(max-width:720px){#feedback .decision{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -36,7 +40,7 @@
 <nav aria-label="Main"><a class="brand" href="#"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M2 40 18 5h6L9 40M10 27h18" stroke="#3df1ce" stroke-width="4" fill="#3df1ce"/><path d="M20 7 35 40M21 12 31 2" stroke="white" stroke-width="5"/><circle cx="21" cy="27" r="3" fill="#ffc635"/></svg>ApplyRivet</a>
 <div class="links"><a href="#demo">Career DNA</a><a href="#growth">Simulator</a><a href="#company">Job safety</a><a href="#dashboard">Dashboard</a><a href="calculator.html">Calculator</a><a href="#install">Install</a><a href="https://github.com/TomaszK00/ApplyRivet">GitHub</a><a href="https://github.com/sponsors/TomaszK00">♡ Sponsor</a></div></nav>
 <div class="hero"><div>
-<div class="label">ApplyRivet &nbsp; / &nbsp; v3.6.0</div>
+<div class="label">ApplyRivet &nbsp; / &nbsp; v3.7.0</div>
 <h1>You are more<br>than your<br><em>job title.</em></h1>
 <p class="intro">Turn everyday experience into career ideas. Explore roles you might never search for, then try a small task before you commit.</p>
 <div class="cta"><a class="primary" href="#demo">Try Career DNA &nbsp; ↓</a><a href="#install">Get the skill</a></div></div>
@@ -120,7 +124,26 @@
 <div class="board"><div><h3>Replies within 14 days</h3><p class="rate" id="rate"></p>
 <div class="bar" aria-hidden="true"><span id="portion"></span></div><p id="coverage"></p><p class="note">A later reply counts in total replies. We exclude sends under 14 days old and older ones without enough evidence.</p></div>
 <div><h3>What needs attention?</h3><p class="try" id="action"></p><p id="advice"></p></div></div></div>
-<p class="note">Switch CV versions to compare the same time window. These examples cannot establish which CV caused more responses. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/docs/examples.md#career-dashboard">Use your private tracker</a></p>
+<p class="note"><a href="#feedback">Review application feedback ↓</a> · Switch CV versions to compare the same time window. These examples cannot establish which CV caused more responses. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/docs/examples.md#career-dashboard">Use your private tracker</a></p>
+</div></section>
+<section id="feedback"><div class="wrap">
+<div class="label">Application Feedback / Fictional examples</div>
+<h2>What should you try next?</h2>
+<p class="deck">Compare two groups of applications. Each had 14 days to receive a reply. Rejections count as replies. Automatic receipts do not.</p>
+<div class="review">
+<label for="feedbackCase">Choose a scenario</label>
+<select id="feedbackCase"><option>Two comparable groups</option><option>Small sample</option><option>Missing records</option></select>
+<noscript>Enable JavaScript to compare these examples.</noscript>
+<div id="feedbackReport" aria-live="polite" aria-atomic="true" hidden>
+<div class="findings">
+<article><div class="label">Previous · sent 28–41 days ago</div><h3 id="previousRate"></h3><p id="previousCount"></p></article>
+<article><div class="label">Recent · sent 14–27 days ago</div><h3 id="recentRate"></h3><p id="recentCount"></p></article>
+</div>
+<div class="decision"><strong id="change"></strong><span id="limits"></span></div>
+<h3>What the recruiter said</h3><p id="commentEvidence"></p>
+<h3>One change for 14 days</h3><p id="trial"></p>
+</div></div>
+<p class="note">Choose option 22 in ApplyRivet for a private review. This demo uses fixed examples and takes no personal data.</p>
 </div></section>
 <section class="wrap" id="compare"><div class="label">Salary Intelligence / Job Change Calculator</div>
 <h2>Is a raise worth the extra hours?</h2>
@@ -128,16 +151,16 @@
 <div class="cta"><a class="primary" href="calculator.html">Open the calculator →</a><a href="calculator.html#bands">Check salary ranges</a></div>
 <p class="note">Try a fictional example or enter rounded figures. Calculations run locally in your browser.</p></section>
 <section id="install"><div class="wrap"><div class="label">Get started / Personal use</div><h2>Choose your edition.</h2>
-<div class="grid"><article><div class="label">01 / Folder support</div><h3>Modular</h3><p>One short menu and six focused guides. Extract the applyrivet folder into your assistant’s skills directory.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.6.0/ApplyRivet-3.6.0-modular.zip">Download modular ZIP ↓</a></article>
-<article><div class="label">02 / One file</div><h3>Standalone</h3><p>All instructions in one SKILL.md. Extract it, attach it to a fresh chat and ask the assistant to follow it.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.6.0/ApplyRivet-3.6.0-standalone.zip">Download standalone ZIP ↓</a></article>
-<article><div class="label">Optional / Private records</div><h3>Templates</h3><p>Keep your profile, preferences and applications in your own files. Store completed copies outside public repositories.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.6.0/ApplyRivet-3.6.0-templates.zip">Download templates ZIP ↓</a></article></div>
+<div class="grid"><article><div class="label">01 / Folder support</div><h3>Modular</h3><p>One short menu and six focused guides. Extract the applyrivet folder into your assistant’s skills directory.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.7.0/ApplyRivet-3.7.0-modular.zip">Download modular ZIP ↓</a></article>
+<article><div class="label">02 / One file</div><h3>Standalone</h3><p>All instructions in one SKILL.md. Extract it, attach it to a fresh chat and ask the assistant to follow it.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.7.0/ApplyRivet-3.7.0-standalone.zip">Download standalone ZIP ↓</a></article>
+<article><div class="label">Optional / Private records</div><h3>Templates</h3><p>Keep your profile, preferences and applications in your own files. Store completed copies outside public repositories.</p><a href="https://github.com/TomaszK00/ApplyRivet/releases/download/v3.7.0/ApplyRivet-3.7.0-templates.zip">Download templates ZIP ↓</a></article></div>
 <p class="note">Choose one edition. Keep the included licence. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/docs/examples.md">Setup examples</a> · <a href="https://github.com/TomaszK00/ApplyRivet/releases/latest">Latest release and checksums</a></p></div></section>
 <section class="wrap"><div class="label">Using ApplyRivet</div><h2>Before you start.</h2>
 <details><summary>What can I ask after exploring careers?</summary><p>Try “Compare two vacancies against my requirements”, “Tailor my CV using only verified experience” or “Run a practice interview”. Live search, documents and scheduling depend on your assistant’s tools.</p></details>
 <details><summary>Where does my information go?</summary><p>This GitHub Pages demo uses fixed examples with no analytics or form. Your assistant and connected services have their own data policies. Review every preview before approving an upload, remote autosave or submission. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/PRIVACY.md">Privacy guide</a></p></details>
 <details><summary>Can I use it to find paid work?</summary><p>Yes. Personal job searches are covered by the noncommercial licence. Commercial services need separate permission. <a href="https://github.com/TomaszK00/ApplyRivet/blob/main/LICENSE">Licence terms</a></p></details>
 </section></main>
-<footer><div class="wrap"><div class="row"><strong>ApplyRivet 3.6.0</strong><div class="links"><a href="https://github.com/TomaszK00/ApplyRivet/discussions">Discussions</a><a href="https://github.com/TomaszK00/ApplyRivet/releases">Release history</a><a href="https://github.com/sponsors/TomaszK00">Sponsor</a></div></div><p>Use fictional examples in public conversations. Never post a CV or private records.</p></div></footer>
+<footer><div class="wrap"><div class="row"><strong>ApplyRivet 3.7.0</strong><div class="links"><a href="https://github.com/TomaszK00/ApplyRivet/discussions">Discussions</a><a href="https://github.com/TomaszK00/ApplyRivet/releases">Release history</a><a href="https://github.com/sponsors/TomaszK00">Sponsor</a></div></div><p>Use fictional examples in public conversations. Never post a CV or private records.</p></div></footer>
 <script>
 const el = id => document.getElementById(id);
 const choices = [...document.querySelectorAll('.tabs button')];
@@ -253,6 +276,42 @@ function growthScenario(skills){
    render();
  });
  render();
+})();
+</script>
+<script id="feedbackDemo">
+(()=>{
+ const cases=[
+  {previous:[2,8,0],recent:[4,8,1],pending:3,older:2,
+   limits:'The mix of roles may have changed. These figures cannot explain why replies changed.',
+   note:'Two of three distinct applications with specific comments mentioned difficulty finding project examples. The third mentioned timing.',
+   plan:'Move one verified project example higher in the CV. Keep the wording, role family and channel stable. Label the new version and check replies 14 days after the last send against the recent 4/8 baseline.'},
+  {previous:[1,4,0],recent:[2,3,0],pending:2,older:0,
+   limits:'Fewer than five eligible sends in one or both groups. A single reply can shift the rate sharply.',
+   note:'One interviewer asked what the candidate personally delivered. A duplicate note from that interview adds no new evidence.',
+   plan:'Practise one answer that distinguishes personal contributions from team results. At the start and on day 14, check whether the same answer names an action, a decision and a supported outcome.'},
+  {previous:[1,5,1],recent:[0,0,4],pending:1,older:3,
+   limits:'The recent group has no verified response histories. Unknown outcomes are not failures.',
+   note:'No specific reason was supplied. Silence does not establish why an employer made a decision.',
+   plan:'Review the four unresolved histories privately. Record only confirmed dates. Check the number still unresolved on day 14 before drawing conclusions.'}
+ ];
+ const get=id=>document.getElementById(id);
+ function show(){
+  const c=cases[get('feedbackCase').selectedIndex];
+  for(const key of ['previous','recent']){
+   const [hits,n,unknown]=c[key];
+   get(key+'Rate').textContent=n?hits+' / '+n+' replies · '+(100*hits/n).toFixed(1)+'%':'N/A · no eligible sends';
+   get(key+'Count').textContent=(n+unknown)+' sent · '+n+' eligible · '+unknown+' unknown';
+  }
+  const [a,b]=c.previous,[x,y]=c.recent;
+  const delta=Math.min(b,y)>=5?100*(x/y-a/b):null;
+  get('change').textContent=delta===null?(b&&y?'Small sample':'No comparison'):(delta>0?'+':'')+delta.toFixed(1)+' percentage points';
+  get('limits').textContent=c.limits+' Outside both groups: '+c.pending+' pending and '+c.older+' older.';
+  get('commentEvidence').textContent=c.note;
+  get('trial').textContent=c.plan;
+  get('feedbackReport').hidden=false;
+ }
+ get('feedbackCase').addEventListener('change',show);
+ show();
 })();
 </script>
 </body></html>

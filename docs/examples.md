@@ -34,7 +34,7 @@ Expect a local preview before any disclosure. Changing the file or recipient req
 
 ## Records and upgrades
 
-Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 3.6.0. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
+Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 3.7.0. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
 
 ## Career Dashboard
 
@@ -90,3 +90,11 @@ Use a redacted message. Omit personal names, contact details, private files and 
 > Simulate learning scheduling. Keep my actual CV unchanged. Show which requirements would still block me and which roles disclose pay.
 
 > I completed a practice project. Ask me for evidence before drafting CV and LinkedIn changes. Recheck my saved roles without contacting anyone.
+
+## Application Feedback
+
+> 22. Review my selected dated tracker as of 12 May. Compare applications sent 14–27 and 28–41 days ago. Separate unknowns, recent sends and older history. Suggest a single change without editing files or contacting anyone.
+
+> Two fictional interview notes mention unclear personal contributions. One is a duplicate for the same role. Separate specific feedback from assumptions and propose one practice exercise.
+
+The offline Career Dashboard command above also returns a feedback object for dated data. It reports recent and previous sends, eligible records, unknowns and timely replies. The comparison is unavailable for an empty denominator, small_sample below five eligible sends in either group, and descriptive_only otherwise. A null change_percentage_points means no comparison. Pending and older counts sit outside both groups. Basic and empty trackers return null for feedback. Recruiter comments stay separate from the CSV.
