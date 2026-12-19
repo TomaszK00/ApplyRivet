@@ -133,7 +133,7 @@ BODY_RULES = (
     "Never contact employers as part of monitoring.",
 )
 # Pin the reviewed text so changes outside the short list also require review.
-REVIEWED = "b87f2425b572005134a2c2ca8dd66bc6e3d582102a93b03d44486404fa48f2bf"
+REVIEWED = "71671d7d0ef42790859eedda3b50d353fc0205c4b292b83b196862132763067f"
 
 
 def check_policy(text):
@@ -568,10 +568,16 @@ assert.throws(()=>market([['','50']]));
     def test_license_and_contribution_policy(self):
         from html import escape
         licence = (BASE/"LICENSE").read_text("utf8")
-        for clause in ("License 1.1", "Any organisational use requires separate written permission",
+        for clause in ("License 1.2", "unpaid personal help", "with their permission",
+                       "free sharing between individuals", "original or modified materials",
+                       "3A. Name and logo", "distinct name", "clearly as unofficial", "Any organisational use requires separate written permission",
                        "30 days of discovering it", "GitHub Discussions",
                        "Materials previously obtained under another"):
             self.assertIn(clause, licence)
+        self.assertNotIn("providing services to others", licence)
+        self.assertNotIn("on their own behalf", licence)
+        self.assertIn("original branding in unmodified copies", licence)
+        self.assertIn("remove the original logo", licence)
         self.assertIn(escape(licence),(BASE/"docs/calculator.html").read_text("utf8"))
         self.assertIn("must not merge",(BASE/"CONTRIBUTING.md").read_text("utf8"))
         self.assertIn("contribution-policy:", (BASE/".github/workflows/tests.yml").read_text("utf8"))

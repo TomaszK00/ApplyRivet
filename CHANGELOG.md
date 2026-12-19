@@ -1,5 +1,10 @@
 # Changes
 
+## 4.1.2
+
+- License 1.2 explicitly permits unpaid personal help with consent and free sharing between individuals. Clarify the name, logo and unofficial modifications. Organisational and commercial restrictions remain in force.
+- Update all seven introductions, the calculator, examples and distribution tests. Earlier releases retain their original terms.
+
 ## 4.1.1
 
 - License 1.1 defines personal noncommercial use, requires written permission for all organisational and commercial use, and provides a 30-day cure period. Earlier releases retain their original terms.

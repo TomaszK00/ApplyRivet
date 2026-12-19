@@ -1,4 +1,4 @@
-ApplyRivet Noncommercial License 1.1
+ApplyRivet Noncommercial License 1.2
 Copyright (c) 2026 TomaszK00
 
 1. Scope and permission. You may use, copy, modify and redistribute
@@ -8,14 +8,25 @@ This permission lasts for the duration of the applicable copyright unless
 terminated under section 5. Materials previously obtained under another
 licence remain subject to that licence.
 
-2. Personal noncommercial use means use by an individual on their own
-behalf for private learning, exploring careers, finding paid employment,
-preparing their own applications or negotiating compensation, without
-selling the materials, providing services to others or acting for an
-organisation. Seeking paid employment does not itself constitute
-commercial use. You may use your own resulting CVs, letters and other
-personal application materials without restriction under this licence.
-This licence does not claim ownership of user data.
+2. Personal noncommercial use. Individuals may use these materials in
+a private capacity for learning, career exploration, seeking paid work,
+preparing applications and negotiating compensation. This includes:
+
+(a) use for yourself;
+(b) unpaid personal help for a family member, friend or acquaintance
+with their permission, including preparing their CV or practising an
+interview. Obtain permission before using their information. This
+licence does not authorise you to submit applications or disclose
+their data on their behalf without their specific approval;
+(c) free sharing between individuals under section 3.
+
+These permissions exclude acting for an organisation, offering a
+professional service, receiving payment or other compensation for help
+or copies, or using the project to promote a business. Seeking paid
+employment is permitted. Candidates may use their resulting CVs, letters
+and personal application materials without restriction under this
+licence, including when someone has helped prepare them. This licence
+does not claim ownership of user data.
 
 Any organisational use requires separate written permission, whether or
 not the organisation charges fees or makes a profit. This includes
@@ -25,12 +36,25 @@ sale, paid sublicense, paid access, integration into a commercial product,
 commercial recruitment or other use for commercial advantage or monetary
 compensation requires separate written permission, including by individuals.
 
-3. Redistribution. Keep this copyright notice and full licence with
-copies and modifications. Identify material changes and distribute
+3. Redistribution. Individuals may give other individuals free copies
+of the original or modified materials for the personal noncommercial
+uses in section 2. Recipients receive the same permissions and conditions.
+Do not include anyone's private records. Keep this copyright notice and
+full licence with every copy. Identify material changes and distribute
 modifications under these same terms. Do not imply endorsement by the
 original author. Third-party materials remain subject to their respective
 terms. This licence does not restrict rights which cannot lawfully be
 restricted, including applicable statutory exceptions.
+
+3A. Name and logo. You may refer to ApplyRivet by name to identify the
+project, link to it or acknowledge it as the source. You may retain its
+original branding in unmodified copies. For modified versions shared with
+others, use a distinct name, remove the original logo from the branding,
+use your own logo if any, and label the version clearly as unofficial.
+Keep the original copyright notice and licence. Do not imply sponsorship,
+approval, affiliation or official status. No other permission to use the
+name or logo as branding is granted without separate written consent.
+This clause does not limit rights available independently under law.
 
 4. Separate permissions. For organisational or commercial use, request
 written permission from the project owner via GitHub Discussions:

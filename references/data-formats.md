@@ -1,4 +1,4 @@
-# ApplyRivet 4.1.1 – Tracking and portable private records
+# ApplyRivet 4.1.2 – Tracking and portable private records
 
 Part of ApplyRivet. The non-negotiable rules in SKILL.md always apply and override anything here.
 
