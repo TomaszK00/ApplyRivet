@@ -20,6 +20,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 sys.path.insert(0, str(BASE))
 import build
+import localize
 import protect
 from dashboard import dashboard, trial_review
 from records import LEDGER, SEARCH, BANDS, vacancy_key
@@ -393,6 +394,28 @@ const navigator={clipboard:{writeText:async text=>copied.push(text)}};
         self.assertIn("default-src 'none'", page)
         self.assertNotRegex(page, r"(?i)<form|<input|<script [^>]*src=|fetch\(|localStorage|sessionStorage")
         self.assertIn("prefers-reduced-motion", page)
+
+    def test_localized_pages(self):
+        docs = BASE/"docs"
+        english = (docs/"index.html").read_text("utf8")
+        self.assertIn(localize.language_nav("en"),english)
+        for code in localize.DATA:
+            with self.subTest(language=code):
+                page = (docs/(code+".html")).read_text("utf8")
+                self.assertEqual(page,localize.render(code))
+                self.assertIn(f'<html lang="{code}">',page)
+                self.assertIn(localize.language_nav(code),page)
+                self.assertIn(f"ApplyRivet-{build.VERSION}-standalone.md",page)
+                self.assertNotRegex(page,r"(?i)<form|<input|<script [^>]*src=|fetch\(|localStorage|sessionStorage")
+                self.assertEqual(page.count('id="shortcut"'),1)
+                menu=page.split('id="shortcut"',1)[1].split('</select>',1)[0]
+                self.assertEqual(re.findall(r'<option value="(\d+)"',menu),[str(i) for i in range(1,24)])
+                self.assertEqual(len(re.findall(r'id="prompt-\d+"',page)),7)
+                for ident in ("install","start","features"):
+                    self.assertIn(f'id="{ident}"',page)
+                for path in re.findall(r'(?:href|src)="([^"]+)"',page):
+                    if not path.startswith(("https://","#")):
+                        self.assertTrue((docs/path.split("#")[0]).is_file(),path)
 
     def test_community_links(self):
         for doc in [BASE/"README.md", *BASE.glob("docs/*.md")]:
@@ -840,33 +863,45 @@ for(const [key,level,title,source] of [['fee','stop','High concern','E6'],['agen
         with TemporaryDirectory() as folder:
             root = Path(folder)
             shutil.copytree(BASE/"docs",root/"docs")
-            path = root/"docs/index.html"
-            page = path.read_text("utf8")
+            pages = ["index.html", *(lang+".html" for lang in localize.DATA)]
             # Test-only instrument. Keep the real CSP and all original scripts.
             probe = """<script>
 window.addEventListener('load', () => {
- const images = [...document.querySelectorAll('img.setup-visual')];
- const ok = images.length === 3 && images.every(img =>
+ const images = [...document.querySelectorAll('img.setup-visual, .visuals img')];
+ let ok = images.length === 3 && images.every(img =>
    img.complete && img.naturalWidth > 0 && img.naturalHeight > 0);
+ if (document.body.classList.contains('localized')) {
+   const task = document.getElementById('task');
+   task.value='3';
+   task.dispatchEvent(new Event('change'));
+   const visible=[...document.querySelectorAll('#messages p')].filter(p=>!p.hidden);
+   ok = ok && visible.length===1 && visible[0].id==='prompt-3' &&
+     document.getElementById('shortcut').options.length===23;
+ }
  document.body.dataset.imageTest = ok ? 'passed' : 'failed';
 });
 </script>"""
-            path.write_text(page.replace("</body>",probe+"</body>"),encoding="utf8")
+            for name in pages:
+                path = root/"docs"/name
+                page = path.read_text("utf8")
+                path.write_text(page.replace("</body>",probe+"</body>"),encoding="utf8")
             handler = functools.partial(SimpleHTTPRequestHandler,directory=str(root))
             with ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                 server.daemon_threads = True
                 thread = threading.Thread(target=server.serve_forever,daemon=True)
                 thread.start()
                 try:
-                    url = f"http://127.0.0.1:{server.server_port}/docs/index.html"
-                    result = subprocess.run([browser,"--headless","--disable-gpu",
-                                             "--disable-dev-shm-usage","--no-sandbox",
-                                             "--no-first-run","--no-default-browser-check",
-                                             "--user-data-dir="+str(root/"chrome"),
-                                             "--dump-dom","--virtual-time-budget=5000",url],
-                                            capture_output=True,text=True,timeout=45,check=True)
-                    self.assertIn('data-image-test="passed"',result.stdout,
-                                  "A setup image failed to load under the page CSP")
+                    for name in pages:
+                        with self.subTest(page=name):
+                            url = f"http://127.0.0.1:{server.server_port}/docs/{name}"
+                            result = subprocess.run([browser,"--headless","--disable-gpu",
+                                                     "--disable-dev-shm-usage","--no-sandbox",
+                                                     "--no-first-run","--no-default-browser-check",
+                                                     "--user-data-dir="+str(root/"chrome"),
+                                                     "--dump-dom","--virtual-time-budget=5000",url],
+                                                    capture_output=True,text=True,timeout=30,check=True)
+                            self.assertIn('data-image-test="passed"',result.stdout,
+                                          "Images or translated prompt selector failed")
                 finally:
                     server.shutdown()
                     thread.join(timeout=5)
