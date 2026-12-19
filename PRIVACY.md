@@ -25,3 +25,7 @@ Use your GitHub noreply address for both author and committer. Run `python3 -I p
 ## Salary comparisons
 
 The calculator runs locally without analytics, uploads or app storage. Clear the fields after use. Autofill, extensions and session recovery are controlled by your browser. For additional privacy download the HTML and open it offline. The host may process ordinary page requests. Figures shared in assistant conversations follow the host's data policies. Never post pay details in issues or screenshots.
+
+## Employer research
+
+Use public identifiers or redacted text. Remove private application links, personal contacts and tokens. The public demo has no submission field. A report is read-only and creates no authorisation to contact a recruiter or disclose a CV.

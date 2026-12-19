@@ -26,7 +26,7 @@ Choose modular for hosts supporting folders. Otherwise choose standalone. Both s
 
 ### Can I keep my 3.1.0 tracker?
 
-Yes. Release 3.4.0 reads basic 3.1.0 trackers and adds an optional dated CSV. Keep your files private.
+Yes. Release 3.5.0 reads basic 3.1.0 trackers and adds an optional dated CSV. Keep your files private.
 
 ### Why are some sent applications missing from the response rate?
 
@@ -43,3 +43,11 @@ Yes. Use the offline calculator with rounded amounts. It does not transmit figur
 ### Why can a raise reduce value per hour?
 
 Commutes and required unpaid work can increase the time you commit. Option 15 checks both annual and hourly value. Bonuses and joining payments are separate.
+
+### Is an employer report a guarantee?
+
+No. A registered business and a real opening can coexist with an unauthorised sender. Option 20 checks all three separately. Approval is still required before any disclosure.
+
+### Can I use the website to scan an advert?
+
+The website gives a fictional demonstration only. Ask your assistant for a Company Report using public details. Current checks require access to public sources.

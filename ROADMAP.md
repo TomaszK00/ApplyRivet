@@ -1,6 +1,8 @@
 # Roadmap
 
-## Available in 3.4
+## Available in 3.5
+
+- Company Intelligence, vacancy safety checks and evidence-based interview preparation
 
 - Salary Intelligence and Job Change Calculator
 

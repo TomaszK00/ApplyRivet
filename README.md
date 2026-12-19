@@ -1,4 +1,4 @@
-# <img src="logo.png" alt="" width="48"> ApplyRivet 3.4.0
+# <img src="logo.png" alt="" width="48"> ApplyRivet 3.5.0
 
 [![Checks](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/TomaszK00/ApplyRivet)](https://github.com/TomaszK00/ApplyRivet/releases/latest) [![Licence](https://img.shields.io/badge/licence-noncommercial-205866)](LICENSE) [![Sponsor](https://img.shields.io/badge/Sponsor-ApplyRivet-c74683)](https://github.com/sponsors/TomaszK00)
 
@@ -9,6 +9,14 @@
 ApplyRivet helps you turn everyday experiences into career ideas, assess real vacancies and prepare applications. Start with a conversation, even without a CV. No assumed country, occupation, pay or personal history.
 
 [Get SKILL.md](SKILL.md) · [References](references) · [48-second demo](demo.mp4) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md) · [Noncommercial licence](LICENSE)
+
+## Company Intelligence and Job Safety
+
+[Explore the fictional company report](https://tomaszk00.github.io/ApplyRivet/#company) · [Try the prompts](docs/examples.md#company-report)
+
+Choose **20** or ask for a Company Report. Start with a company and region, a public vacancy ID or a redacted advert. Compare business history, financial evidence, recruitment changes, employee reviews and development opportunities. Turn gaps into interview questions.
+
+The employer, job and recipient are checked separately. A real opening can still be used in an impersonation attempt. Unverified routes and high-concern requests block disclosure. A corroborated route still requires privacy checks and a fresh approval for each action. Live evidence requires web access.
 
 ## Salary Intelligence and Job Change Calculator
 
@@ -94,7 +102,7 @@ Download blank copies and keep completed files outside public repositories. Impo
 
 ## Build and test
 
-Choose one ZIP from the release. The modular edition uses five references. The standalone edition includes all instructions in one SKILL.md. Each ZIP includes the licence. Extract only the chosen edition into your skills directory. Keep optional templates separate.
+Choose one ZIP from the release. The modular edition uses six references. The standalone edition includes all instructions in one SKILL.md. Each ZIP includes the licence. Extract only the chosen edition into your skills directory. Keep optional templates separate.
 
 Run `python3 -I build.py` for deterministic ZIPs and SHA256SUMS in dist. To verify downloaded archives run `sha256sum -c SHA256SUMS` beside all three ZIPs and the calculator HTML. See [model scenarios](BEHAVIOR.md) and [local privacy checks](PRIVACY.md).
 
