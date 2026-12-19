@@ -1,8 +1,10 @@
-# ApplyRivet 3.9.0 – Career profile, interview and discovery
+# ApplyRivet 4.0.0 – Career profile, interview and discovery
 
 Part of ApplyRivet. The non-negotiable rules in SKILL.md always apply and override anything here.
 
-## First run and private profile
+## Private profile after Guided Start
+
+Use the questions below only for a requested profile or when needed for a specific task. Never run the full list as an introduction. During Guided Start ask one question at a time.
 
 - Start with the available CV, portfolio or a short account of work, study, volunteering, caregiving and projects.
 - No CV or employment history is required.

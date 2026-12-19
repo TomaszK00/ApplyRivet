@@ -1,4 +1,4 @@
-# ApplyRivet 3.9.0 – Compensation, interview practice, application packs and monitoring
+# ApplyRivet 4.0.0 – Compensation, interview practice, application packs and monitoring
 
 Part of ApplyRivet. The non-negotiable rules in SKILL.md always apply and override anything here.
 
