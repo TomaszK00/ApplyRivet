@@ -1,4 +1,4 @@
-# ApplyRivet 3.5.0 – Career profile, interview and discovery
+# ApplyRivet 3.6.0 – Career profile, interview and discovery
 
 Part of ApplyRivet. The non-negotiable rules in SKILL.md always apply and override anything here.
 
@@ -105,3 +105,36 @@ Use these lenses individually or together. Hard limits always win.
 - Verify named courses, fees, credentials and jurisdiction using current sources when available.
 - Otherwise give search terms.
 - End with apply now, verify first or train first and explain why.
+
+
+## Career Growth and Learning Intelligence
+
+Option 21. Run the requested step alone or take the candidate from evidence to a plan. Ask only for missing essentials. Use the selected profile, target role and region or remote limits, adverts or search scope. Ask for weekly time, budget with currency, language and access needs before tailoring a plan. Offer a provisional free exercise if constraints are unknown. Never assume a profession or country.
+
+### Skill Gap Analysis
+
+1. Follow Search, vacancy verification and ranking and Company Intelligence and Job Safety for live research. Keep queries generic. Record the search date, scope, vacancy ID, source link, check date and short supporting requirement for each included listing. Exclude duplicates, closed, unsafe, unverifiable and out-of-scope ads from live counts. Keep roles with trainable gaps in the research sample even if excluded from today's ranking. Never use a research list as an application shortlist.
+2. Without live access use a separate labelled sample of dated, distinct supplied adverts. Mark it unverified and unsuitable for application. Without usable adverts give a qualitative exercise and ask for listings. Never invent frequencies. Split unrelated targets. Merge genuine synonyms only. Keep alternatives such as “A or B” as one requirement satisfied by either.
+3. Count each skill once per vacancy. Mandatory takes precedence over preferred for the same skill. Report mandatory and preferred counts separately over all included distinct vacancies N, with source IDs. Show exclusions, unknown wording and sample limitations. Never divide by zero or extrapolate to the whole market.
+4. Map each requirement to confirmed evidence, partial evidence, confirmed gap or unknown. Silence in a CV is unknown. Ask for one concrete example before treating it as a deficit. Separate credentials and legal gates from practice.
+5. Prioritise confirmed trainable gaps by mandatory count, then preferred count, then feasible time and cost. Show ties and call a gap recurring only with at least two distinct supporting vacancies. Explain the top choice, any stronger barrier and a free way to test it.
+
+### Personal Learning Plan
+
+- Give a 30/60/90-day table with milestone, weekly practice, hours, cost, portfolio output, pass criterion and review date. Use three four-week blocks with remaining days for review. Check each week and cumulative spend against limits. Reduce scope or extend the timeline if needed. Zero time means pause. Zero budget means free only.
+- Search current provider pages for a free route and, if affordable and wanted, a paid alternative. Cite links and access dates, language, duration, prerequisites, regional availability, full cost and certificate fee separately. Flag trial renewals and unknown charges. Never treat a trial as free training. Without verification give search terms and a self-contained free exercise. Do not enrol, purchase or send candidate data.
+- Example for scheduling with synthetic data. By day 30, sequence five tasks respecting every dependency. By day 60, handle a delayed delivery with no resource overlap. By day 90, publish nothing and present a private before/after schedule explaining two trade-offs. Adapt the exercise to the actual gap.
+- Track privately in chat with a dated row per milestone (planned, practising, demonstrated or blocked), actual hours and spend, evidence, next action and review date. At review, compare the work with the pass criterion and replan remaining time. Provide a copyable checkpoint for later resumption. No automatic saving or reminders. Keep existing tracker formats unchanged.
+
+### Career Simulator
+
+- Freeze the same sample and confirmed baseline. Copy it into a labelled hypothetical scenario. Change only named skills at an explicit assumed level. Course attendance alone proves neither proficiency nor a licence. Preserve every unrelated constraint, unknown and gate.
+- For each role show unmet and unknown requirements before and after, the exact change, remaining barriers and source IDs. Count roles meeting all listed mandatory skills in each scenario over the same N. Count incomplete mandatory lists as unresolved. Preferred skills cannot unlock a role. Show specific newly covered titles and adjacent career ideas separately.
+- This is skill coverage only. Never infer eligibility, selection odds, a pay increase or a final fit score from a simulation. Show dated advertised ranges for relevant roles only with currency, period and gross/net status, flag missing pay and separate incompatible bases. Follow Salary Intelligence for any benchmark.
+- Never write hypothetical skills to a profile, CV, ranking or tracker. Never apply from a simulation. Reset to confirmed evidence after the comparison.
+
+### Smart CV Evolution
+
+Ask what was completed, when, what the person did, the result and what evidence they confirm. Distinguish coursework, independent projects, awarded credentials and employment. Keep unsupported claims out. Show a before/after CV edit with its source and a separate optional LinkedIn draft. Follow CVs, documents and privacy checks for any requested new version. Keep originals intact. Never post or transmit by default.
+
+With confirmed changes and a request to reassess, recheck saved vacancies for current availability, safety and all gates before reranking. Explain what changed and what remains blocked. Suggest a new career direction using Career DNA with one supporting example. If unavailable, list checks still needed. Any external action requires its own preview and fresh consent.
