@@ -4,7 +4,10 @@ import re
 import subprocess
 import sys
 
-MEDIA = {"banner.png": "352e986bb8e9e544c7894255c3a5df36faa7ff06",
+MEDIA = {"docs/setup-1.png": "2cbe3eaafca34b37d277586514aa81f6bf385a0f",
+         "docs/setup-2.png": "f0f453650c8692ed196ab0bac82e7b2177a104fa",
+         "docs/setup-3.png": "bd614845d5c6c3f28fb0059a05a7a6587e40e500",
+         "banner.png": "352e986bb8e9e544c7894255c3a5df36faa7ff06",
          "logo.png": "4f8433f7cc864f9205e21d52627716c636558abe",
          "demo.mp4": "e7afdcd87d501c88b827f49489abac6831754e85"}
 PUBLIC = set("""LICENSE .gitignore .github/FUNDING.yml .github/workflows/tests.yml

@@ -2,13 +2,13 @@
 
 ## Pick one edition
 
-Download a package from [Releases](https://github.com/TomaszK00/ApplyRivet/releases/latest). Extract it in a private folder. Keep the licence and use only one edition in a conversation.
+For regular chat, download [the standalone Markdown file](https://github.com/TomaszK00/ApplyRivet/releases/download/v4.1.0/ApplyRivet-4.1.0-standalone.md) directly. For skill installation, download the modular ZIP from [Releases](https://github.com/TomaszK00/ApplyRivet/releases/latest) and extract it only if your host requires a folder. Keep the licence and use only one edition in a conversation.
 
 | Environment | Setup | Quick check |
 | --- | --- | --- |
 | ChatGPT or Claude with custom skills enabled | Use the host's skill import control if available. Select the modular package if folders are supported. | Invoke ApplyRivet and ask for the version and menu. |
 | File-based agent with skill directories | Place the extracted applyrivet folder in the host's configured skill directory. Keep references beside SKILL.md. | Ask for Career DNA and check that the discovery reference loads. |
-| Chat with document context only | Attach the standalone SKILL.md and ask the assistant to use it for this conversation. | Start a fresh chat for a second candidate. |
+| Chat with document context only | Attach the downloaded standalone Markdown file and ask the assistant to use it for this conversation. | Start a fresh chat for a second candidate. |
 
 Availability depends on the host. If an import fails, use the standalone file as conversation context. A successful menu response alone cannot confirm web, file or scheduling access.
 

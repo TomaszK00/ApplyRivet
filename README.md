@@ -14,8 +14,8 @@ A skill is a set of instructions for your AI assistant. Choose **one** way to lo
 
 **If you use a regular chat or are unsure**
 
-1. [Download the standalone ZIP](https://github.com/TomaszK00/ApplyRivet/releases/download/v4.1.0/ApplyRivet-4.1.0-standalone.zip). Extract it and open the `applyrivet` folder.
-2. Start a new chat in your AI app. Use the attachment button (often **+** or a paperclip) to add **`SKILL.md`**. If attachments are unavailable, open it in a text editor and paste the entire text above the message below. If it does not fit, use a file or the modular option.
+1. [Download the standalone Markdown file (.md)](https://github.com/TomaszK00/ApplyRivet/releases/download/v4.1.0/ApplyRivet-4.1.0-standalone.md). No ZIP or extraction needed.
+2. Start a new chat in your AI app. Use the attachment button (often **+** or a paperclip) to add **`ApplyRivet-4.1.0-standalone.md`**. If attachments are unavailable, open it in a text editor and paste the entire text above the message below. If it does not fit, use a file or the modular option.
 3. Copy this message into the same chat and send it.
 
 ```text
@@ -23,6 +23,14 @@ Use ApplyRivet for this chat. Tell me which version you can read and show the ma
 ```
 
 Look for **4.1.0**, five tasks and **6. More options**. Then type **Guide me**. This loads instructions for that conversation only. A menu does not confirm access to websites or accounts.
+
+### Visual guide
+
+These illustrations show the general steps. Your AI app may look different.
+
+| Attach the file | Send the message | Check the menu |
+| --- | --- | --- |
+| ![Select the Markdown file from Downloads](docs/setup-1.png) | ![Send the first message](docs/setup-2.png) | ![Expected menu example](docs/setup-3.png) |
 
 **If your AI app supports importing skills (recommended)**
 
@@ -150,9 +158,9 @@ Download blank copies and keep completed files outside public repositories. Impo
 
 **Prefer modular** when your host supports folders. It loads only the relevant guides. Use standalone for single-file hosts. The modular edition uses six references. The standalone edition includes all instructions in one SKILL.md. Each ZIP includes the licence. Extract only the chosen edition into your skills directory. Keep optional templates separate.
 
-Run `python3 -I build.py` for deterministic ZIPs and SHA256SUMS in dist. To verify downloaded archives run `sha256sum -c SHA256SUMS` beside all three ZIPs and the calculator HTML. See [model scenarios](BEHAVIOR.md) and [local privacy checks](PRIVACY.md).
+Run `python3 -I build.py` for deterministic ZIPs and SHA256SUMS in dist. To verify downloaded archives run `sha256sum -c SHA256SUMS` beside all three ZIPs and the calculator HTML. The direct Markdown download includes the complete standalone instructions and licence. See [model scenarios](BEHAVIOR.md) and [local privacy checks](PRIVACY.md).
 
-GitHub Actions runs the suite on pushes and pull requests. Maintainers can run `python3 test_applyrivet.py` from a checkout using Python 3.10 or later and Node.js 18 or later. The offline tests check reference arithmetic, template consistency and policy mutations even after the review digest is refreshed, alert scope and intermediate commits. A SHA-256 review lock flags any other change to SKILL.md or the reference files. Review the full diff and update REVIEWED in test_applyrivet.py only after checking the rules. They do not exercise an AI model or submit applications. Use fictional cases in [issues](https://github.com/TomaszK00/ApplyRivet/issues). Include the prompt, expected behaviour and actual result with identifying details removed.
+GitHub Actions runs the suite on pushes and pull requests. Maintainers can run `python3 test_applyrivet.py` from a checkout using Python 3.10 or later and Node.js 18 or later. The offline tests check reference arithmetic, template consistency and policy mutations even after the review digest is refreshed, alert scope and intermediate commits. A SHA-256 review lock flags any other change to SKILL.md or the reference files. Review the full diff and update REVIEWED in test_applyrivet.py only after checking the rules. They do not exercise an AI model or submit applications. Model results and user feedback are welcome via [Discussions](https://github.com/TomaszK00/ApplyRivet/discussions). Share the model, edition, expected behaviour and actual result using fictional data only. No model pass rate or user endorsement is claimed. Use fictional cases in [issues](https://github.com/TomaszK00/ApplyRivet/issues). Include the prompt, expected behaviour and actual result with identifying details removed.
 
 ## Use and support
 
