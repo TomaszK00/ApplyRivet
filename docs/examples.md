@@ -34,7 +34,7 @@ Expect a local preview before any disclosure. Changing the file or recipient req
 
 ## Records and upgrades
 
-Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 3.9.0. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
+Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 4.0.0. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
 
 ## Career Dashboard
 
@@ -112,3 +112,23 @@ python3 -I dashboard.py /private/tracker.csv --candidate demo --trial 2026-05-01
 This selects Original sends on 17–30 April and ProjectFirst sends on 1–14 May. A final send on 14 May means waiting until 28 May. Use unique labels reserved for the planned applications. Selection is case-sensitive. Other confirmed sends are counted separately.
 
 Only append `--comparable` if you have checked that the roles, seniority, location, channel and other CV content are comparable. Without this flag the report returns counts and suppresses rates and the difference. Even with confirmation, waiting, empty groups, missing evidence or fewer than five eligible sends per group block the difference. A difference is descriptive only. The offline tool does not choose a CV or edit the tracker.
+
+## Guided Start
+
+**No CV**
+
+> Guide me. I have never had a paid job.
+
+One useful first question is “What is one thing you helped someone do at school, at home or in your community?” You can skip it and explore a fictional example.
+
+**A clear task**
+
+> Check this redacted advert for safety. Explain what I can verify before sharing any documents.
+
+Start with the advert. No profile interview is needed.
+
+**Returning user**
+
+> Show all options.
+
+The 23 shortcuts still work. Select the relevant private records explicitly when resuming. Earlier approvals do not carry over.

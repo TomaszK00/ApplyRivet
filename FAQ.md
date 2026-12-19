@@ -26,7 +26,7 @@ Choose modular for hosts supporting folders. Otherwise choose standalone. Both s
 
 ### Can I keep my 3.1.0 tracker?
 
-Yes. Release 3.9.0 reads basic 3.1.0 trackers and adds an optional dated CSV. Keep your files private.
+Yes. Release 4.0.0 reads basic 3.1.0 trackers and adds an optional dated CSV. Keep your files private.
 
 ### Why are some sent applications missing from the response rate?
 
@@ -63,3 +63,7 @@ Option 22 waits for a full 14-day observation window. It suppresses the differen
 ## How does Trial Review differ from Application Feedback?
 
 Option 22 compares rolling periods. Option 23 anchors two periods to your chosen start date and matches only the intended CV label in each. A substantive rejection counts as a reply. The tool cannot infer that a change caused more interviews.
+
+## Where did the menu go in version 4?
+
+Say “Menu” for the original five tasks and More, or “All options” for every number. You can still ask directly. The web guide only suggests a prompt. Copying it does not contact an employer.

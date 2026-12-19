@@ -85,6 +85,9 @@ RULES = (
     "Exclude a confirmed mandatory failure before scoring.",
 )
 BODY_RULES = (
+    "A choice of route is never permission to upload, save, schedule or send.",
+    "Never treat a skipped requirement as satisfied.",
+    "Do not chain external actions.",
     "Never choose records based on their outcomes.",
     "Never report a difference while any selected outcome is unknown.",
     "Do not automatically promote a CV version.",
@@ -109,7 +112,7 @@ BODY_RULES = (
     "Never contact employers as part of monitoring.",
 )
 # Pin the reviewed text so changes outside the short list also require review.
-REVIEWED = "455f06004a6f31fa920bc57075e494358a016e717d850d0a898eff714e8bf17a"
+REVIEWED = "9e894a261e51ee957e99aa56c11a5451bf08fa6182065ed24aa7fa7a6eaad8d1"
 
 
 def check_policy(text):
@@ -125,6 +128,68 @@ def check_policy(text):
 
 
 class Checks(unittest.TestCase):
+    def test_guided_shortcuts(self):
+        for text in (CORE,build.standalone(*build.sources())):
+            menu=text.split("Main menu\n",1)[1].split("## Capability check",1)[0]
+            self.assertEqual(re.findall(r"^(\d+)\. ",menu,re.M),list(map(str,range(1,24))))
+            self.assertIn("6. More options",menu)
+            self.assertIn("23. Trial Review",menu)
+
+    def test_guided_first_turn(self):
+        for text in (CORE,build.standalone(*build.sources())):
+            guide=text.split("## Guided Start")[1].split("Main menu")[0]
+            for clause in ("A clear request bypasses Guided Start","No full CV is required",
+                           "Ask at most one unanswered question per turn","a blank exercise",
+                           "Never require a number","Prioritise immediate safety concerns",
+                           "On “stop”, stop","Translate labels but preserve numbers"):
+                self.assertIn(clause,guide)
+
+    def test_guided_privacy(self):
+        page=(BASE/"docs/index.html").read_text("utf8")
+        self.assertIn('href="#start"',page)
+        js=page.split('<script id="guide40">')[1].split('</script>')[0]
+        self.assertNotRegex(js,r"(?i)readText|innerHTML|fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|window.open|indexedDB|document.cookie")
+        self.assertEqual(js.count("clipboard.writeText"),1)
+
+    def test_guided_routes_and_copy(self):
+        import subprocess
+        page=(BASE/"docs/index.html").read_text("utf8")
+        js=page.split('<script id="guide40">')[1].split('</script>')[0]
+        fixture="""
+const assert=require('node:assert/strict'), elements={};
+function Option(label,value){this.label=label;this.value=value}
+const document={getElementById:id=>elements[id]??={
+ replaceChildren(...options){this.options=options},addEventListener(k,f){this[k]=f}
+}};
+let copied=[];
+const navigator={clipboard:{writeText:async text=>copied.push(text)}};
+"""
+        checks=r"""
+(async()=>{
+ const {goal40:g,task40:t,prompt40:p,copy40:c,notice40:n}=elements;
+ assert(p.textContent.startsWith('Guide me'));
+ assert.equal(g.options.length,6);
+ const ids=[];
+ for(let i=0;i<g.options.length;i++){
+  g.selectedIndex=i;g.change();assert.equal(t.selectedIndex,0);
+  for(let j=0;j<t.options.length;j++){
+   t.selectedIndex=j;t.change();
+   assert(p.textContent.length>38);
+   ids.push(Number(p.textContent.match(/^Option (\d+)/)?.[1]||0));
+   assert.equal(n.textContent,'');
+  }
+ }
+ assert.deepEqual(ids.sort((a,b)=>a-b),Array.from({length:24},(_,i)=>i));
+ assert.equal(copied.length,0);
+ await c.click();assert.deepEqual(copied,[p.textContent]);
+ assert.equal(n.textContent,'Prompt copied');
+ g.selectedIndex=0;g.change();assert.equal(n.textContent,'');
+ navigator.clipboard=undefined;await c.click();
+ assert(n.textContent.includes('manually'));
+})().catch(err=>{console.error(err);process.exitCode=1});
+"""
+        subprocess.run(["node","-e",fixture+js+checks],check=True)
+
     def test_policy(self):
         check_policy(DOC)
 

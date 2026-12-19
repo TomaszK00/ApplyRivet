@@ -1,6 +1,8 @@
 # Roadmap
 
-## Available in 3.9
+## Available in 4.0
+
+- Guided Start with one question at a time and a browser guide for all 23 shortcuts
 
 - Trial Review for one labelled CV change with complete observation windows
 
@@ -18,10 +20,6 @@
 - Modular and standalone packages with shared safeguards
 - Interactive fictional demo and contributor documentation
 
-## Proposed next steps
+## Feedback
 
-| Area | User benefit | Acceptance check |
-| --- | --- | --- |
-| Guided onboarding | Find a useful starting point | Route a first-time user without requesting a full CV |
-
-Priorities may change. Share feedback with a fictional example. Privacy and consent checks apply to every milestone.
+Share a fictional first-use example in Discussions. Include what you wanted to do, which question appeared and where you got stuck. Leave out personal details, private links and real applications.
