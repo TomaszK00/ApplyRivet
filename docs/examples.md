@@ -2,7 +2,7 @@
 
 ## Pick one edition
 
-For regular chat, download [the standalone Markdown file](https://github.com/TomaszK00/ApplyRivet/releases/download/v4.1.1/ApplyRivet-4.1.1-standalone.md) directly. For skill installation, download the modular ZIP from [Releases](https://github.com/TomaszK00/ApplyRivet/releases/latest) and extract it only if your host requires a folder. Keep the licence and use only one edition in a conversation.
+For regular chat, download [the standalone Markdown file](https://github.com/TomaszK00/ApplyRivet/releases/download/v4.1.2/ApplyRivet-4.1.2-standalone.md) directly. For skill installation, download the modular ZIP from [Releases](https://github.com/TomaszK00/ApplyRivet/releases/latest) and extract it only if your host requires a folder. Keep the licence and use only one edition in a conversation.
 
 | Environment | Setup | Quick check |
 | --- | --- | --- |
@@ -11,6 +11,10 @@ For regular chat, download [the standalone Markdown file](https://github.com/Tom
 | Chat with document context only | Attach the downloaded standalone Markdown file and ask the assistant to use it for this conversation. | Start a fresh chat for a second candidate. |
 
 Availability depends on the host. If an import fails, use the standalone file as conversation context. A successful menu response alone cannot confirm web, file or scheduling access.
+
+## Helping another person
+
+You may privately help a relative, friend or acquaintance for free with their permission. For example, start a fresh chat to help a friend prepare a CV. Use only facts they approve. Keep their records separate and get specific approval before any disclosure or submission. Share a clean copy of the tool with the full licence, never a chat or folder containing someone else's information. See [licence sections 2, 3 and 3A](../LICENSE) for sharing and branding requirements.
 
 ## Three fictional exercises
 
@@ -36,7 +40,7 @@ Expect a local preview before any disclosure. Changing the file or recipient req
 
 Prefer the modular edition on hosts with folder support. Validate a private alert ledger with `python3 -I records.py alerts.csv --candidate demo --search sample`. The separate seen ledger does not feed the dashboard.
 
-Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 4.1.1. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
+Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 4.1.2. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
 
 ## Career Dashboard
 
