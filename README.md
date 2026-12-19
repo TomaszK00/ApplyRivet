@@ -4,11 +4,31 @@
 
 **You are more than your job title.**
 
-[Interactive demo](https://tomaszk00.github.io/ApplyRivet/) · [Install](docs/examples.md) · [FAQ](FAQ.md) · [Roadmap](ROADMAP.md) · [Discussions](https://github.com/TomaszK00/ApplyRivet/discussions)
+[Interactive demo](https://tomaszk00.github.io/ApplyRivet/) · [First-time setup](#first-time-using-an-ai-skill-start-here) · [FAQ](FAQ.md) · [Roadmap](ROADMAP.md) · [Discussions](https://github.com/TomaszK00/ApplyRivet/discussions)
 
 ApplyRivet helps you turn everyday experiences into career ideas, assess real vacancies and prepare applications. Start with a conversation, even without a CV. No assumed country, occupation, pay or personal history.
 
-[Get SKILL.md](SKILL.md) · [References](references) · [48-second demo](demo.mp4) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md) · [Noncommercial licence](LICENSE)
+## First time using an AI skill? Start here
+
+A skill is a set of instructions for your AI assistant. Choose **one** way to load it. You can try it without a CV or any personal details.
+
+**If you use a regular chat or are unsure**
+
+1. [Download the standalone ZIP](https://github.com/TomaszK00/ApplyRivet/releases/download/v4.1.0/ApplyRivet-4.1.0-standalone.zip). Extract it and open the `applyrivet` folder.
+2. Start a new chat in your AI app. Use the attachment button (often **+** or a paperclip) to add **`SKILL.md`**. If attachments are unavailable, open it in a text editor and paste the entire text above the message below. If it does not fit, use a file or the modular option.
+3. Copy this message into the same chat and send it.
+
+```text
+Use ApplyRivet for this chat. Tell me which version you can read and show the main menu in my language. If you cannot read the instructions, tell me what is missing. Do not search, send or save anything.
+```
+
+Look for **4.1.0**, five tasks and **6. More options**. Then type **Guide me**. This loads instructions for that conversation only. A menu does not confirm access to websites or accounts.
+
+**If your AI app supports importing skills (recommended)**
+
+[Download the modular ZIP](https://github.com/TomaszK00/ApplyRivet/releases/download/v4.1.0/ApplyRivet-4.1.0-modular.zip). Open your app’s skills settings. If it accepts ZIP imports, select the downloaded ZIP as it is. If it asks for a folder, extract the ZIP and copy the **whole `applyrivet` folder** into the configured skills directory. Keep `SKILL.md`, `references/` and `LICENSE` together. Enable ApplyRivet, select it in a new chat and send the same test message above.
+
+[Modular source file](SKILL.md) · [References](references) · [48-second demo](demo.mp4) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md) · [Noncommercial licence](LICENSE)
 
 ## Guided Start
 
