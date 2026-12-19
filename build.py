@@ -6,7 +6,7 @@ import re
 import json
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "3.3.0"
+VERSION = "3.4.0"
 
 
 def sources():
@@ -56,6 +56,9 @@ def build(dest):
                 info.external_attr = 0o100644 << 16
                 z.writestr(info, text.encode("utf8"))
         outputs.append(sha256(path.read_bytes()).hexdigest() + "  " + path.name)
+    calculator = dest / f"ApplyRivet-{VERSION}-calculator.html"
+    calculator.write_bytes((ROOT/"docs/calculator.html").read_text("utf8").encode("utf8"))
+    outputs.append(sha256(calculator.read_bytes()).hexdigest() + "  " + calculator.name)
     (dest/"SHA256SUMS").write_bytes(("\n".join(outputs)+"\n").encode())
 
 

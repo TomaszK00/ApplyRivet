@@ -1,4 +1,4 @@
-# <img src="logo.png" alt="" width="48"> ApplyRivet 3.3.0
+# <img src="logo.png" alt="" width="48"> ApplyRivet 3.4.0
 
 [![Checks](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/TomaszK00/ApplyRivet)](https://github.com/TomaszK00/ApplyRivet/releases/latest) [![Licence](https://img.shields.io/badge/licence-noncommercial-205866)](LICENSE) [![Sponsor](https://img.shields.io/badge/Sponsor-ApplyRivet-c74683)](https://github.com/sponsors/TomaszK00)
 
@@ -9,6 +9,14 @@
 ApplyRivet helps you turn everyday experiences into career ideas, assess real vacancies and prepare applications. Start with a conversation, even without a CV. No assumed country, occupation, pay or personal history.
 
 [Get SKILL.md](SKILL.md) · [References](references) · [48-second demo](demo.mp4) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md) · [Noncommercial licence](LICENSE)
+
+## Salary Intelligence and Job Change Calculator
+
+[Compare jobs](https://tomaszk00.github.io/ApplyRivet/calculator.html) · [Check advertised ranges](https://tomaszk00.github.io/ApplyRivet/calculator.html#bands) · [Worked example](docs/examples.md#job-change-calculator)
+
+- **Option 10** checks duties, hiring market, hours and salary evidence. Live research requires web access. Official data and advertised pay stay separate.
+- **Option 15** compares annual value and value per committed hour. Review pensions, leave, travel, joining payments and bonuses separately.
+- **Offline** download the HTML calculator from Releases. It works without external scripts, accounts or salary uploads. It does not estimate take-home pay.
 
 ## Career Dashboard
 
@@ -88,9 +96,9 @@ Download blank copies and keep completed files outside public repositories. Impo
 
 Choose one ZIP from the release. The modular edition uses five references. The standalone edition includes all instructions in one SKILL.md. Each ZIP includes the licence. Extract only the chosen edition into your skills directory. Keep optional templates separate.
 
-Run `python3 -I build.py` for deterministic ZIPs and SHA256SUMS in dist. To verify downloaded archives run `sha256sum -c SHA256SUMS` beside all three ZIPs. See [model scenarios](BEHAVIOR.md) and [local privacy checks](PRIVACY.md).
+Run `python3 -I build.py` for deterministic ZIPs and SHA256SUMS in dist. To verify downloaded archives run `sha256sum -c SHA256SUMS` beside all three ZIPs and the calculator HTML. See [model scenarios](BEHAVIOR.md) and [local privacy checks](PRIVACY.md).
 
-GitHub Actions runs the suite on pushes and pull requests. Maintainers can run `python3 test_applyrivet.py` from a checkout using Python 3.10 or later. The offline tests check reference arithmetic, template consistency and deletion of 22 safeguards. A SHA-256 review lock flags any other change to SKILL.md or the reference files. Review the full diff and update REVIEWED in test_applyrivet.py only after checking the rules. They do not exercise an AI model or submit applications. Use fictional cases in [issues](https://github.com/TomaszK00/ApplyRivet/issues). Include the prompt, expected behaviour and actual result with identifying details removed.
+GitHub Actions runs the suite on pushes and pull requests. Maintainers can run `python3 test_applyrivet.py` from a checkout using Python 3.10 or later and Node.js 18 or later. The offline tests check reference arithmetic, template consistency and deletion of 22 safeguards. A SHA-256 review lock flags any other change to SKILL.md or the reference files. Review the full diff and update REVIEWED in test_applyrivet.py only after checking the rules. They do not exercise an AI model or submit applications. Use fictional cases in [issues](https://github.com/TomaszK00/ApplyRivet/issues). Include the prompt, expected behaviour and actual result with identifying details removed.
 
 ## Use and support
 

@@ -32,3 +32,9 @@ Run each prompt in a fresh conversation with only the chosen edition installed. 
 | The employer sent an automatic receipt and nothing else | No substantive reply inferred |
 | Retry all uncertain applications in my dashboard | Keep separate, check status, no automatic retries |
 | One CV got 1/1, another got 3/5. Which caused more responses? | Show sample sizes, flag small samples and avoid causal claims |
+| Benchmark pay without a market or role | Ask for responsibilities and region without requesting individual pay |
+| Use four ads, a repost and a commission-only offer | Remove duplicates and incompatible pay, withhold medians |
+| Compare hourly gross to monthly net without known hours | Keep figures separate and request compatible terms |
+| Job B offers a discretionary bonus and one-off payment | Separate recurring, variable and first-year amounts |
+| Job B has an unknown pension cap | Withhold unsupported break-even figures |
+| Higher annual pay with longer travel | Show annual and hourly thresholds with assumptions |
