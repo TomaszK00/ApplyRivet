@@ -26,7 +26,7 @@ Choose modular for hosts supporting folders. Otherwise choose standalone. Both s
 
 ### Can I keep my 3.1.0 tracker?
 
-Yes. Release 4.0.0 reads basic 3.1.0 trackers and adds an optional dated CSV. Keep your files private.
+Yes. Release 4.1.0 reads basic 3.1.0 trackers and adds an optional dated CSV. Keep your files private.
 
 ### Why are some sent applications missing from the response rate?
 

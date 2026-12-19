@@ -1,4 +1,4 @@
-# ApplyRivet 4.0.0 – Tracking and portable private records
+# ApplyRivet 4.1.0 – Tracking and portable private records
 
 Part of ApplyRivet. The non-negotiable rules in SKILL.md always apply and override anything here.
 
@@ -23,7 +23,7 @@ career-profile.json
 
 preferences.json
 ```json
-{"schema":"applyrivet/3.1.0","kind":"preferences","candidate_id":null,"required":[],"preferred":[],"excluded":[],"region":null,"currency":null,"pay_period":null,"pay_basis":null,"search_id":null,"last_successful_scan_at":null,"base_min":null,"base_target":null,"work_pattern":null,"weights":{},"review_only":true}
+{"schema":"applyrivet/4.1.0","kind":"preferences","candidate_id":null,"required":[],"preferred":[],"excluded":[],"region":null,"currency":null,"pay_period":null,"pay_basis":null,"search_id":null,"last_successful_scan_at":null,"base_min":null,"base_target":null,"base_acceptable":null,"commute_preferred_minutes":null,"commute_acceptable_minutes":null,"work_pattern":null,"weights":{},"review_only":true}
 ```
 
 skills-inventory.json
@@ -57,9 +57,16 @@ schema,candidate_id,vacancy_id,employer,role,location,url,checked,deadline,pay,s
 
 ### Version and scan state
 
-- Release 4.0.0 keeps the JSON and basic CSV schema applyrivet/3.1.0. Existing valid 3.1.0 records need no conversion.
+applications-search.csv
+```csv
+schema,candidate_id,vacancy_id,employer,role,location,url,checked,deadline,pay,status,search_id
+```
 
-- Each JSON schema and every basic CSV row uses applyrivet/3.1.0. Check the exact header even on an empty CSV. Reject unsupported or mixed versions. For legacy 3.0 data, offer an explicit migration on a copy. Never guess missing location or pay basis.
+- For alerts use applyrivet/4.1.0 and status seen only. Keep one ledger per candidate and search. Require both expected IDs on import. Never count these rows as applications.
+- Use applyrivet/4.1.0 for new preferences. Legacy 3.1.0 preferences omit exactly base_acceptable, commute_preferred_minutes and commute_acceptable_minutes. Treat these as unknown. To enable them, preview a copy with the new schema and three nulls, then confirm before saving.
+- base_min is a hard minimum. base_acceptable is a soft floor requiring base_target. Order minimum ≤ floor ≤ target when present. Store finite nonnegative one-way minutes. An acceptable limit requires a preferred time and cannot be shorter. Only explicit fallbacks allow half credit.
+
+- Each profile and skills file and every basic CSV row uses applyrivet/3.1.0. Check the exact header even on an empty CSV. Reject unsupported or mixed versions. For legacy 3.0 data, offer an explicit migration on a copy. Never guess missing location or pay basis.
 - pay_basis is gross, net or null. Store one preferences file per candidate and search_id. last_successful_scan_at is an ISO 8601 UTC timestamp or null, including searches with zero results.
 - Advance that timestamp only after a complete successful scan and saved results, including an empty successful scan. Preserve it on failure or partial results. A changed scope starts a new search_id with a null baseline.
 - Use location in each tracker row. Never restore submission permission from a file. Reset imported review_only to true and require fresh consent.
@@ -70,7 +77,7 @@ schema,candidate_id,vacancy_id,employer,role,location,url,checked,deadline,pay,s
 - Require the exact keys above, unique JSON keys and finite numbers. Only a completely empty template can have a null candidate. Match candidate_id against the selected pseudonym. IDs for candidates and searches use 1–80 ASCII letters, digits, underscores or hyphens. Keep different searches separate.
 - Use nonblank single-line strings or null for optional text. Exclude emails, secrets, raw documents and executable markup. Use YYYY-MM-DD calendar dates. Goals, qualifications, projects and preference lists contain strings. A source_cv is an opaque ID. Experience and education entries have exactly dates (a pair of dates or null endpoints in chronological order), description, source and confirmed (boolean). Skills use the seven fields above with boolean confirmed, confidence low, medium or high and nonblank text for the rest.
 - Require search_id in populated preferences. Use a three-letter uppercase currency code, pay_period hour, day, week, month or year, and known basis for numeric pay. Require nonnegative finite amounts and base_min no greater than base_target. Nonempty weights need a positive total. Validate a UTC scan time with seconds and Z or +00:00. A boolean review_only always resets to true.
-- In CSV require candidate_id, employer, role, location, checked and a recognised status. Use blank cells for optional unknowns. Accept only public HTTPS vacancy URLs without credentials, query or fragment. Use single-line cells, no control or invisible format characters. Reject any unescaped formula prefix. Flag duplicate keys, including repeated URLs, for review. Never merge automatically.
+- In CSV require candidate_id, employer, role, location, checked and a recognised status. Use blank cells for optional unknowns. Accept only public HTTPS vacancy URLs without credentials or fragments. Allow a single public job identifier only, jk on supported Indeed domains (1–64 letters, digits, underscores or hyphens) or gh_jid (1–20 digits) on Greenhouse or employer boards. Keep this identifier in duplicate checks. Reject tracking, repeated or encoded parameters, IP addresses and local names. Offline syntax checks cannot verify DNS or the recipient. Never open imported links automatically. Use single-line cells, no control or invisible format characters. Reject any unescaped formula prefix. Flag duplicate keys, including repeated URLs, for review. Never merge automatically.
 - For 3.0.x migration, keep the original intact. Confirm missing fields and any changed formats with the user, then validate a separate 3.1.0 copy before offering a merge.
 
 ## Career Dashboard

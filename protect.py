@@ -16,6 +16,12 @@ references/company-intelligence.md references/profile-and-discovery.md reference
 references/documents-and-privacy.md references/compensation-interviews-monitoring.md
 references/search-and-ranking.md build.py dashboard.py records.py test_applyrivet.py protect.py""".split())
 RISK = re.compile(r"(?i)[\w.+-]+@[\w.-]+\.[a-z]{2,}|gh[pousr]_[\w]{24,}|github_pat_[\w]{20,}|sk-[\w-]{24,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:\+\d[ -]?)(?:\d[ -]?){9,14}\b|(?:salary|home address|phone|password|api_key)\s*[:=]\s*['\"]?[\w£$€]{4,}")
+RISK = re.compile(RISK.pattern +
+    r"|(?:AKIA|ASIA)[A-Z0-9]{16}|AIza[\w-]{35}|xox[baprs]-[\w-]{6,}"
+    r"|\b(?:access[_-]?token|token)['\"]?\s*[:=]\s*['\"]?[^\s'\"]+"
+    r"|\b[A-Z]{2}\d{2}(?:[ -]?[A-Z0-9]){11,30}\b"
+    r"|\b07(?:[ -]?\d){9}\b")
+BASELINE = "04e961549cbf579e385f7aed9fc5e390578d7a5c"
 NOREPLY = re.compile(r"[\w.+-]+@(?:users\.)?noreply\.github\.com")
 
 
@@ -23,31 +29,56 @@ def git(*args):
     return subprocess.check_output(["git", *args], stderr=subprocess.DEVNULL)
 
 
-def check():
-    for row in git("ls-files", "-s", "-z").decode().split("\0"):
+def files(entries, cache, tree=False):
+    for row in entries.decode().split("\0"):
         if not row:
             continue
         meta, name = row.split("\t", 1)
         mode, oid, stage = meta.split()
+        if tree:
+            oid, stage = stage, "0"
         if mode != "100644" or stage != "0":
             raise ValueError("unexpected index entry")
         if MEDIA.get(name) == oid:
             continue
         if name not in PUBLIC:
             raise ValueError("unexpected file or unreviewed media")
+        if oid in cache:
+            continue
+        cache.add(oid)
         data = git("cat-file", "blob", oid).decode()
         if "\0" in data or RISK.search(data):
             raise ValueError("review file privately")
-    if "--ci" in sys.argv:
-        identities = git("log", "-1", "--format=%ae%n%ce").decode().splitlines()
-        if identities[-1] == "noreply" + "@" + "github.com":
-            identities.pop()
-        message = git("log", "-1", "--format=%B").decode()
-        if RISK.search(NOREPLY.sub("", message)):
-            raise ValueError("review message")
+
+
+def history():
+    if git("rev-parse", "--is-shallow-repository").strip() != b"false":
+        raise ValueError("full checkout required")
+    # Recheck all post-4.0 trees including merge parents and reverted changes.
+    args = ["rev-list", "HEAD"]
+    try:
+        git("cat-file", "-e", BASELINE)
+    except subprocess.CalledProcessError:
+        pass  # Independent history: scan from the root.
     else:
-        identities = [git("var", "GIT_" + who + "_IDENT").decode().rsplit("<", 1)[1].split(">")[0]
-                      for who in ("AUTHOR", "COMMITTER")]
+        args.append("^" + BASELINE)
+    cache = set()
+    for rev in git(*args).decode().splitlines() or ["HEAD"]:
+        author, committer, rest = git("show", "-s", "--format=%ae%n%ce%n%an%n%cn%n%B", rev).decode().split("\n", 2)
+        if not NOREPLY.fullmatch(author) or not (NOREPLY.fullmatch(committer) or committer == "noreply" + "@" + "github.com"):
+            raise ValueError("review identities")
+        if RISK.search(NOREPLY.sub("", rest)):
+            raise ValueError("review metadata")
+        files(git("ls-tree", "-r", "-z", rev), cache, True)
+
+
+def check():
+    files(git("ls-files", "-s", "-z"), set())
+    if "--ci" in sys.argv:
+        history()
+        return
+    identities = [git("var", "GIT_" + who + "_IDENT").decode().rsplit("<", 1)[1].split(">")[0]
+                  for who in ("AUTHOR", "COMMITTER")]
     if not all(NOREPLY.fullmatch(x) for x in identities):
         raise ValueError("use GitHub noreply")
 

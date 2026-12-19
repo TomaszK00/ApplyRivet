@@ -34,7 +34,9 @@ Expect a local preview before any disclosure. Changing the file or recipient req
 
 ## Records and upgrades
 
-Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 4.0.0. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
+Prefer the modular edition on hosts with folder support. Validate a private alert ledger with `python3 -I records.py alerts.csv --candidate demo --search sample`. The separate seen ledger does not feed the dashboard.
+
+Back up private records before upgrading. Replace the previous instructions and references as a unit. Check that the assistant reports 4.1.0. Keep valid 3.1.0 records as they are. Read [record formats](../references/data-formats.md) before migrating older files. Never upload private records to a public issue.
 
 ## Career Dashboard
 

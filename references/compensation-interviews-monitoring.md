@@ -1,4 +1,4 @@
-# ApplyRivet 4.0.0 – Compensation, interview practice, application packs and monitoring
+# ApplyRivet 4.1.0 – Compensation, interview practice, application packs and monitoring
 
 Part of ApplyRivet. The non-negotiable rules in SKILL.md always apply and override anything here.
 
@@ -65,6 +65,7 @@ For option 15 compare two named scenarios A and B without requiring current earn
 
 - For monitoring confirm only missing details about scope, cadence, time zone, delivery, relevance threshold and follow-up intervals.
 - Support daily searches, exceptional matches, weekly digests and reminders.
+- Compare applications-search.csv within the same candidate_id and search_id using employer plus vacancy ID, then canonical URL including the job identifier, then employer plus role plus location. Suppress unchanged seen entries, report material changes separately and hold ambiguous matches for review. After a complete scan preview new and changed seen rows for authorised saving. Keep earlier rows. If the ledger is missing, disclose that repeats are possible.
 - Use only the authorised search’s saved identifiers and last_successful_scan_at to distinguish new, changed, closed and duplicate vacancies.
 - A first run establishes the baseline.
 - Avoid duplicate alerts and never convert a failed search into “no new results”.

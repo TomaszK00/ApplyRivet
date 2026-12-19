@@ -1,6 +1,6 @@
 # Roadmap
 
-## Available in 4.0
+## Available in 4.1
 
 - Guided Start with one question at a time and a browser guide for all 23 shortcuts
 

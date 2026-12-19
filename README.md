@@ -1,4 +1,4 @@
-# <img src="logo.png" alt="" width="48"> ApplyRivet 4.0.0
+# <img src="logo.png" alt="" width="48"> ApplyRivet 4.1.0
 
 [![Checks](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/TomaszK00/ApplyRivet/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/TomaszK00/ApplyRivet)](https://github.com/TomaszK00/ApplyRivet/releases/latest) [![Licence](https://img.shields.io/badge/licence-noncommercial-205866)](LICENSE) [![Sponsor](https://img.shields.io/badge/Sponsor-ApplyRivet-c74683)](https://github.com/sponsors/TomaszK00)
 
@@ -97,7 +97,7 @@ Scores describe fit against selected criteria. They cannot predict hiring outcom
 | Five perfect categories and partial growth | 100% | 91.7% if all required duties are directly supported. |
 | Only one of ten duties verified, other five categories fully known | 85% overall, 10% of duties | No final rating. Verify the other nine duties. |
 
-A confirmed essential gap excludes a role before scoring, even when skills carry zero weight. A soft preference can score zero without excluding it. A partial match requires an explicit fallback, such as a longer acceptable commute or a stated pay floor below the target.
+When the employer explicitly allows learning a duty after hire, score a confirmed gap once as a zero soft preference and show a learning step. A confirmed essential gap excludes a role before scoring, even when skills carry zero weight. A soft preference can score zero without excluding it. A partial match requires an explicit fallback, such as a longer acceptable commute or a stated pay floor below the target.
 
 ## Confirm every disclosure
 
@@ -122,17 +122,17 @@ This is an instruction file. Behaviour varies by assistant. Installation starts 
 
 For offline checks use `python3 -I records.py /private/file.csv --candidate demo` or `python3 -I records.py /private/file.json --candidate demo --kind preferences`. Substitute your own private path and pseudonym. The validator checks structure, never imports into an account and never sends data. Manually verify vacancy links, evidence and private content. A conversational installation uses instructions and does not automatically execute Python.
 
-Use `applyrivet/3.1.0` for the basic tracker and JSON. The optional dated tracker uses `applyrivet/3.3.0`. Never mix versions within one file. Preferences store gross/net pay basis and the last successful scan per search. Migrate older data on a separate copy.
+Use `applyrivet/3.1.0` for the basic tracker, profile, skills and legacy preferences. New preferences and the separate seen-vacancy ledger use `applyrivet/4.1.0`. The optional dated tracker uses `applyrivet/3.3.0`. Never mix versions within one file. Preferences store gross/net pay basis and the last successful scan per search. Migrate older data on a separate copy.
 
 Download blank copies and keep completed files outside public repositories. Import only the files you choose. A fresh start ignores the active profile but leaves saved files intact. See [privacy guidance](PRIVACY.md).
 
 ## Build and test
 
-Choose one ZIP from the release. The modular edition uses six references. The standalone edition includes all instructions in one SKILL.md. Each ZIP includes the licence. Extract only the chosen edition into your skills directory. Keep optional templates separate.
+**Prefer modular** when your host supports folders. It loads only the relevant guides. Use standalone for single-file hosts. The modular edition uses six references. The standalone edition includes all instructions in one SKILL.md. Each ZIP includes the licence. Extract only the chosen edition into your skills directory. Keep optional templates separate.
 
 Run `python3 -I build.py` for deterministic ZIPs and SHA256SUMS in dist. To verify downloaded archives run `sha256sum -c SHA256SUMS` beside all three ZIPs and the calculator HTML. See [model scenarios](BEHAVIOR.md) and [local privacy checks](PRIVACY.md).
 
-GitHub Actions runs the suite on pushes and pull requests. Maintainers can run `python3 test_applyrivet.py` from a checkout using Python 3.10 or later and Node.js 18 or later. The offline tests check reference arithmetic, template consistency and deletion of 22 safeguards. A SHA-256 review lock flags any other change to SKILL.md or the reference files. Review the full diff and update REVIEWED in test_applyrivet.py only after checking the rules. They do not exercise an AI model or submit applications. Use fictional cases in [issues](https://github.com/TomaszK00/ApplyRivet/issues). Include the prompt, expected behaviour and actual result with identifying details removed.
+GitHub Actions runs the suite on pushes and pull requests. Maintainers can run `python3 test_applyrivet.py` from a checkout using Python 3.10 or later and Node.js 18 or later. The offline tests check reference arithmetic, template consistency and policy mutations even after the review digest is refreshed, alert scope and intermediate commits. A SHA-256 review lock flags any other change to SKILL.md or the reference files. Review the full diff and update REVIEWED in test_applyrivet.py only after checking the rules. They do not exercise an AI model or submit applications. Use fictional cases in [issues](https://github.com/TomaszK00/ApplyRivet/issues). Include the prompt, expected behaviour and actual result with identifying details removed.
 
 ## Use and support
 
